@@ -774,7 +774,6 @@
       .search{border-radius:999px}
       .chat-item .last.typing-now{color:#00a884;font-weight:700}
       .chat-item .pin-ico,.chat-item .fav-ico,.chat-item .mute-ico{font-size:.82rem;color:var(--muted)}
-      .turbinar-btn{display:block;width:calc(100% - 2rem);margin:.1rem 1rem .55rem;border:1.5px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-weight:700;color:var(--green-dark);background:var(--surface)}
       .add-status-row{display:flex;justify-content:space-around;gap:.4rem;padding:.4rem 0 .2rem}
       .add-status-row button{display:flex;flex-direction:column;align-items:center;gap:.35rem;font-size:.82rem;font-weight:600;color:var(--muted);min-height:0;padding:.2rem}
       .round-ico{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:1.35rem;color:var(--ink)}
@@ -830,6 +829,27 @@
       .w2-grid .rc svg.wic,.w2-actions .rc svg.wic{width:1.55rem;height:1.55rem;stroke:#fff}
       .w2-grid .rc,.w2-actions .rc{color:#fff}
       .panel-tab svg.wic{width:1.15rem;height:1.15rem;vertical-align:-.2em;margin-right:.25rem}
+      .ceo-badge svg{width:.95rem;height:.95rem}
+      .crown svg{width:2.2rem;height:2.2rem}
+      .pres-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#8696a0;margin-right:.2rem}
+      .pres-dot.on{background:#25d366}
+      .w2-card .ico svg{width:1.35rem;height:1.35rem;vertical-align:-.2em}
+      .w2-card b svg{width:1.05rem;height:1.05rem;vertical-align:-.18em;margin-right:.15rem}
+      .sticker-tile .del svg{width:.9rem;height:.9rem}
+      .st-fav{display:inline-flex}
+      .st-fav svg{width:.95rem;height:.95rem}
+      .st-fav.on svg{fill:#ffd54a;stroke:#ffd54a}
+      #w2InfoBtn svg{width:1.3rem;height:1.3rem}
+      #hubTitle svg{width:1.3rem;height:1.3rem;vertical-align:-.25em;margin-right:.3rem}
+      #notifBanner{position:fixed;top:.6rem;left:50%;transform:translate(-50%,-160%);z-index:1200;display:flex;align-items:center;gap:.6rem;width:min(26rem,calc(100vw - 1.2rem));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:.3rem solid var(--green);border-radius:.7rem;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.25);padding:.65rem .8rem;cursor:pointer;transition:transform .25s ease}
+      #notifBanner.show{transform:translate(-50%,0)}
+      #notifBanner .nb-ico{color:var(--green);flex:0 0 auto}
+      #notifBanner .nb-ico svg{width:1.4rem;height:1.4rem}
+      #notifBanner .nb-mid{flex:1;min-width:0}
+      #notifBanner .nb-mid b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #notifBanner .nb-mid span{display:block;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #notifBanner .nb-x{background:none;border:0;color:var(--muted);padding:.2rem;flex:0 0 auto}
+      #notifBanner .nb-x svg{width:1.1rem;height:1.1rem}
       .icon-btn svg.wic{width:1.5rem;height:1.5rem}
       .sv-icon svg.wic{width:1.5rem;height:1.5rem}
       .call-overlay button svg.wic{width:1.6rem;height:1.6rem}
@@ -899,7 +919,7 @@
           </button>
           <button type="button" id="menuCeo" style="display:none">
             <svg viewBox="0 0 24 24"><path d="M12 1 9 9H2l5.6 4.1L5.5 21 12 16.8 18.5 21l-2.1-7.9L22 9h-7l-3-8z"/></svg>
-            <span>Painel do CEO 👑<span class="sub">Só você tem esse poder, Benny</span></span>
+            <span>Painel do CEO <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg><span class="sub">Só você tem esse poder, Benny</span></span>
           </button>
           <button type="button" id="menuSettings">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.49.49 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.47-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.03 7.03 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.84a.48.48 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.14.24.42.34.59.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7.03 7.03 0 0 0 1.62-.94l2.39.96c.22.1.49 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
@@ -918,7 +938,7 @@
         <div class="announce" id="announceBox" role="status">
           <span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
           <span class="txt"><strong>Aviso do CEO:</strong> <span id="announceText"></span></span>
-          <button type="button" id="announceClose" aria-label="Fechar aviso">✕</button>
+          <button type="button" id="announceClose" aria-label="Fechar aviso"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="pane-view" id="chatsView">
@@ -947,7 +967,6 @@
           </div>
           <div class="status-cards" id="statusRow" aria-label="Status dos amigos"></div>
           <div class="status-hint" id="statusHint"></div>
-          <button type="button" class="turbinar-btn" id="turbinarBtn"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8 4.8 1.9-4.8 1.9L12 16.4l-1.9-4.8-4.8-1.9 4.8-1.9L12 3z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg> Turbinar status</button>
           <div class="status-actions" aria-label="Adicionar status">
             <button type="button" id="addStatusOpenBtn">＋ Adicionar status</button>
             <button type="button" id="statusPrivacyQuickBtn"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Privacidade do Status</button>
@@ -972,7 +991,7 @@
 
         <nav class="tab-bar" aria-label="Abas do WispChat">
           <button type="button" class="tab-btn active" id="tabChats" aria-pressed="true">
-            <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-9 9H7V9h4v2zm6 0h-4V9h4v2zM7 13h10v2H7v-2z"/></svg></span>
+            <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-9 9H7V9h4v2zm6 0h-4V9h4v2zM7 13h10v2H7v-2z"/></svg><i class="tab-badge" id="chatsBadge" hidden></i></span>
             Conversas
           </button>
           <button type="button" class="tab-btn" id="tabCalls" aria-pressed="false">
@@ -1031,7 +1050,7 @@
             <span class="q-title" id="replyTitle"></span>
             <span class="q-text" id="replyText"></span>
           </span>
-          <button class="reply-cancel" id="replyCancelBtn" type="button" aria-label="Cancelar resposta">✕</button>
+          <button class="reply-cancel" id="replyCancelBtn" type="button" aria-label="Cancelar resposta"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
         <div class="composer">
@@ -1101,17 +1120,17 @@
         <p><strong>Pra entrar:</strong> só e-mail e senha. Quem é novo toca em “Sou novo aqui”, escolhe um nome e cria a conta. Não precisa colar chave nenhuma — ela já está dentro do aplicativo.</p>
         <ol>
           <li>Toca numa conversa e manda mensagem, emoji ou foto.</li>
-          <li>🎤 Áudio: toca no microfone e fala. Quando o arquivo é aberto por outro aplicativo (WhatsApp, Arquivos, ZArchiver), o Chrome bloqueia o microfone aqui dentro — aí o gravador do celular abre direto, você grava, confirma, e o áudio entra na conversa do mesmo jeito.</li>
-          <li>👤 Toca no nome ou na foto da pessoa (no grupo também) pra ver o perfil, a bio, se está <strong>online</strong> ou o <strong>visto por último</strong>, e conversar no privado.</li>
-          <li>⭕ <strong>Status:</strong> na aba <strong>Atualizações</strong> (embaixo) ficam os status igual no WhatsApp: toca num cartão pra ver em tela cheia, responde ou reage com ❤️ 😂 😮, e posta o seu no “Adicionar status”. Cada status fica 24 horas e dá pra postar vários.</li>
+          <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg> Áudio: toca no microfone e fala. Quando o arquivo é aberto por outro aplicativo (WhatsApp, Arquivos, ZArchiver), o Chrome bloqueia o microfone aqui dentro — aí o gravador do celular abre direto, você grava, confirma, e o áudio entra na conversa do mesmo jeito.</li>
+          <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Toca no nome ou na foto da pessoa (no grupo também) pra ver o perfil, a bio, se está <strong>online</strong> ou o <strong>visto por último</strong>, e conversar no privado.</li>
+          <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="12" r="3.5"/></svg> <strong>Status:</strong> na aba <strong>Atualizações</strong> (embaixo) ficam os status igual no WhatsApp: toca num cartão pra ver em tela cheia, responde ou reage com ❤️ 😂 😮, e posta o seu no “Adicionar status”. Cada status fica 24 horas e dá pra postar vários.</li>
           <li>✓✓ Nos seus balões: <strong>✓</strong> enviada, <strong>✓✓ cinza</strong> entregue, <strong>✓✓ azul</strong> lida.</li>
-          <li>🖼️ <strong>Papel de parede:</strong> nos três pontinhos ⋮ da conversa (ou do topo da lista) dá pra trocar o fundo, com cor ou foto da galeria.</li>
-          <li>Figurinha: toca no 😀 da barra, depois em “Figurinhas”. Dá pra criar a sua de uma foto ou de uma frase (brat).</li>
+          <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> <strong>Papel de parede:</strong> nos três pontinhos ⋮ da conversa (ou do topo da lista) dá pra trocar o fundo, com cor ou foto da galeria.</li>
+          <li>Figurinha: toca no botão de emoji da barra, depois em “Figurinhas”. Dá pra criar a sua de uma foto ou de uma frase (brat).</li>
           <li>Cria conversa nova e grupo no botão verde.</li>
-          <li>↩️ <strong>Arrasta uma mensagem pro lado</strong> pra responder citando ela, igual no WhatsApp. Tocar numa mensagem abre as reações ❤️.</li>
+          <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <strong>Arrasta uma mensagem pro lado</strong> pra responder citando ela, igual no WhatsApp. Tocar numa mensagem abre as reações ❤️.</li>
           <li>Nos <strong>três pontinhos ⋮</strong> no topo da lista ficam seu <strong>perfil</strong> (foto, nome e bio) e os <strong>créditos do criador</strong>.</li>
         </ol>
-        <p class="muted">O WispChat foi criado pelo <strong>Benny</strong>, o CEO do aplicativo 👑. Só ele tem poderes de administração — todo mundo usa o chat normalmente, igual no WhatsApp.</p>
+        <p class="muted">O WispChat foi criado pelo <strong>Benny</strong>, o CEO do aplicativo <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg>. Só ele tem poderes de administração — todo mundo usa o chat normalmente, igual no WhatsApp.</p>
         <p class="muted">Se você abrir esta página no Chrome do celular, dá pra tocar nos três pontinhos do Chrome e em “Adicionar à tela inicial” — ela fica com ícone na tela, igual um aplicativo.</p>
         <p class="muted"><strong>Recebeu o arquivo pelo WhatsApp?</strong> Não entra por dentro do visualizador do WhatsApp, porque lá o login fica bloqueado. Toca nos três pontinhos ⋮ do arquivo, em “Abrir com”, e escolhe o Chrome. Se não tiver essa opção, salva o arquivo e abre ele pela pasta Downloads escolhendo o Chrome.</p>
         <div class="sheet-actions">
@@ -1182,7 +1201,7 @@
         <button class="menu-item" id="menuSearchBtn" type="button"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>Pesquisar na conversa</span></button>
         <button class="menu-item danger" id="deleteChatBtn" type="button" style="display:none">
           <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
-          Apagar esta conversa pra todo mundo 👑
+          Apagar esta conversa pra todo mundo <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg>
         </button>
         <button class="menu-item danger" id="clearBtn" type="button">
           <svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
@@ -1213,7 +1232,7 @@
         <label for="profileUsernameInput">Nome de usuário (@)</label>
         <input type="text" id="profileUsernameInput" placeholder="Ex.: benny" maxlength="24" autocomplete="username" />
         <label for="profileBioInput">Bio (recado)</label>
-        <textarea class="bio" id="profileBioInput" maxlength="140" placeholder="Ex.: ✨ Criador do WispChat"></textarea>
+        <textarea class="bio" id="profileBioInput" maxlength="140" placeholder="Ex.: Criador do WispChat"></textarea>
         <label for="profilePixInput">Pix (chave pra receber)</label>
         <input type="text" id="profilePixInput" placeholder="Ex.: seu e-mail ou celular" maxlength="80" autocomplete="off" />
         <label for="profileAddressInput">Endereço</label>
@@ -1233,13 +1252,13 @@
     <div class="overlay" id="creditsOverlay" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
       <div class="sheet">
         <div class="credits-box">
-          <div class="crown" aria-hidden="true">👑</div>
+          <div class="crown" aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg></div>
           <h2 id="creditsTitle" style="margin:.2rem 0">WispChat</h2>
           <p class="muted">Criado e comandado por</p>
-          <p class="big">Benny ⚔️</p>
-          <p><span class="ceo-badge">👑 CEO e criador</span></p>
+          <p class="big">Benny</p>
+          <p><span class="ceo-badge"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg> CEO e criador</span></p>
           <p class="muted">O Benny é o dono e o CEO deste aplicativo. Só ele tem poderes de administração aqui dentro — todo mundo usa o chat normalmente, igual no WhatsApp.</p>
-          <p class="muted">Feito com carinho pra conversar com os amigos. 💬</p>
+          <p class="muted">Feito com carinho pra conversar com os amigos.</p>
         </div>
         <div class="sheet-actions">
           <button class="btn primary" data-close type="button">Fechar</button>
@@ -1250,11 +1269,11 @@
     <!-- Painel do CEO (só o Benny) -->
     <div class="overlay" id="ceoOverlay" role="dialog" aria-modal="true" aria-labelledby="ceoTitle">
       <div class="sheet">
-        <h2 id="ceoTitle">Painel do CEO 👑</h2>
+        <h2 id="ceoTitle">Painel do CEO <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg></h2>
         <p class="muted" id="ceoStats">Só você vê esta tela, Benny.</p>
         <h3><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Aviso pra todo mundo</h3>
         <p class="muted">Escreve um aviso e ele aparece no topo do chat de todo mundo.</p>
-        <textarea class="bio" id="announceInput" maxlength="200" placeholder="Ex.: Hoje tem jogo novo no grupo! ⚔️"></textarea>
+        <textarea class="bio" id="announceInput" maxlength="200" placeholder="Ex.: Hoje tem jogo novo no grupo!"></textarea>
         <div class="sheet-actions">
           <button class="btn" id="clearAnnounceBtn" type="button">Apagar aviso</button>
           <button class="btn primary" id="sendAnnounceBtn" type="button">Enviar aviso</button>
@@ -1263,7 +1282,7 @@
         <p class="muted">Banir tira a pessoa do chat: ela não consegue mais entrar com aquela conta.</p>
         <div id="ceoUserList"></div>
         <h3><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Seus outros poderes</h3>
-        <p class="muted">Você também pode apagar qualquer mensagem (toca nela e no 🗑️) e apagar qualquer conversa pra todo mundo (três pontinhos dentro da conversa).</p>
+        <p class="muted">Você também pode apagar qualquer mensagem (toca nela e no ícone da lixeira) e apagar qualquer conversa pra todo mundo (três pontinhos dentro da conversa).</p>
         <div class="sheet-actions">
           <button class="btn primary" data-close type="button">Fechar</button>
         </div>
@@ -1345,7 +1364,7 @@
         <input type="file" id="statusCameraInput" accept="image/*" capture="environment" class="sr-only" aria-label="Tirar foto pro status" />
         <input type="file" id="statusVoiceInput" accept="audio/*,.m4a,.mp3,.ogg,.opus,.wav,.aac,.3gp,.amr,.webm" capture class="sr-only" aria-label="Gravar status de voz" />
         <button type="button" class="menu-item" id="statusPrivacyBtn">
-          <span aria-hidden="true">🔒</span>
+          <span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
           <span class="mid">Quem pode ver<span class="sub" id="statusPrivacyLabel">Meus contatos</span></span>
           <span class="val">›</span>
         </button>
@@ -1447,7 +1466,7 @@
           <button class="pass-toggle" id="showPassBtn" type="button" aria-pressed="false">Mostrar senha</button>
         </div>
         <div class="viewer-box" id="viewerBox" style="display:none">
-          <strong>⚠️ Abre o arquivo no Chrome pra entrar</strong>
+          <strong><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Abre o arquivo no Chrome pra entrar</strong>
           <div class="sheet-actions" style="margin-top:.5rem">
             <button class="btn primary" id="openChromeBtn" type="button">Abrir no Chrome</button>
             <button class="btn" id="testConnBtn" type="button">Testar conexão</button>
@@ -1461,7 +1480,7 @@
         <div class="sheet-actions" id="forgotRow" style="margin-top:.4rem">
           <button class="btn ghost" id="forgotBtn" type="button">Esqueci minha senha</button>
         </div>
-        <p class="muted" style="text-align:center;margin-top:1rem">WispChat · criado pelo <strong>Benny</strong> <span class="ceo-badge">👑 CEO</span></p>
+        <p class="muted" style="text-align:center;margin-top:1rem">WispChat · criado pelo <strong>Benny</strong> <span class="ceo-badge"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg> CEO</span></p>
       </div>
     </div>
 
@@ -1575,7 +1594,7 @@
     <div class="camera-overlay" id="cameraOverlay" role="dialog" aria-modal="true" aria-label="Câmera">
       <video class="cam-video" id="camVideo" autoplay playsinline muted></video>
       <div class="cam-top">
-        <button type="button" id="camCloseBtn" aria-label="Fechar câmera">✕</button>
+        <button type="button" id="camCloseBtn" aria-label="Fechar câmera"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         <span id="camTimer" aria-live="polite"></span>
         <button type="button" id="camFlipBtn" aria-label="Virar a câmera"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
       </div>
@@ -1594,6 +1613,7 @@
       <input type="file" id="camFileInput" accept="image/*,video/*" class="sr-only" aria-label="Escolher foto ou vídeo da galeria" />
     </div>
     <div class="toast" id="toast" role="status"></div>
+    <div id="notifBanner" role="button" tabindex="0" aria-label="Abrir conversa com nova mensagem"><span class="nb-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span class="nb-mid"><b id="notifBannerName"></b><span id="notifBannerText"></span></span><button type="button" class="nb-x" id="notifBannerX" aria-label="Fechar notificação"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
 
     <script>
       "use strict";
@@ -1670,12 +1690,17 @@
         'users': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
         'video': '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>',
         'x': '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
-        'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>'
+        'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+        'micoff': '<line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>',
+        'videooff': '<path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/>',
+        'alert': '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        'tag': '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>'
       };
       function wic(n) {
         return '<svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (WICONS[n] || WICONS.help) + '</svg>';
       }
-      var SWORD = '<span style="font-size:1.45rem;line-height:1" aria-hidden="true">✨</span>';
+      var SWORD = wic("sparkles");
       var PEOPLE = '<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05A4.22 4.22 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>';
 
       function nowTime(offsetMin) {
@@ -1797,7 +1822,7 @@
           " às " + fmtClock(u.lastSeen);
       }
       function presenceShort(u) {
-        return isOnlineUser(u) ? "🟢 online" : "⚪ " + lastSeenText(u);
+        return isOnlineUser(u) ? '<span class="pres-dot on"></span>online' : '<span class="pres-dot"></span>' + lastSeenText(u);
       }
       function isCeoUser(u) {
         return !!(u && u.role === "ceo");
@@ -1820,9 +1845,15 @@
       function chatDisplayName(chat) {
         if (chat.otherUid) {
           var u = userByUid(chat.otherUid);
-          if (u) return u.name + (isCeoUser(u) ? " 👑" : "");
+          if (u) return u.name;
         }
         return chat.name;
+      }
+      /* Coroa do CEO em SVG (o nome em si fica só texto, sem emoji) */
+      function ceoCrownFor(chat) {
+        if (!chat || !chat.otherUid) return "";
+        var u = userByUid(chat.otherUid);
+        return (u && isCeoUser(u)) ? " " + wic("crown") : "";
       }
       var activeId = null;
       var filter = "all";
@@ -1848,16 +1879,119 @@
         toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 3200);
       }
 
+      /* ---------- Notificações de mensagem nova ----------
+         Quando chega mensagem numa conversa que não está aberta: faixa no
+         topo (tocar abre a conversa), som curto sintetizado (WebAudio, sem
+         arquivo), selo de não lidas na conversa e na aba Conversas.
+         Respeita "Silenciar notificações" da conversa e o liga/desliga
+         geral em Configurações (prefs.notifs). No app instalado, dispara
+         também a notificação do sistema via Capacitor LocalNotifications,
+         se o plugin existir — tudo com try/catch, sem quebrar a versão
+         arquivo. */
+      var notifTimer = null, notifChatId = null, notifAudioCtx = null;
+      function stripEmojiText(s) {
+        return String(s || "").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu, "").replace(/\s+/g, " ").trim();
+      }
+      function notifPreviewFor(m) {
+        if (!m) return "";
+        if (m.deleted) return "Mensagem apagada";
+        if (m.type === "image") return "Foto";
+        if (m.type === "video") return "Vídeo";
+        if (m.type === "audio") return "Áudio";
+        if (m.type === "sticker") return "Figurinha" + (m.kind === "brat" && m.text ? ": " + m.text : "");
+        if (m.type === "doc" || (m.extra && m.extra.kind === "doc")) return "Documento";
+        if (m.extra && m.extra.kind === "poll") return "Enquete";
+        if (m.extra && m.extra.kind === "location") return "Localização";
+        if (m.extra && m.extra.kind === "contact") return "Contato";
+        return (m.text || "").replace(/\n/g, " ");
+      }
+      function notifSound() {
+        try {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!notifAudioCtx) notifAudioCtx = new AC();
+          var ctx = notifAudioCtx;
+          if (ctx.state === "suspended") ctx.resume().catch(function () {});
+          var now = ctx.currentTime;
+          [[880, 0], [1174.66, 0.11]].forEach(function (n) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.value = n[0];
+            g.gain.setValueAtTime(0.0001, now + n[1]);
+            g.gain.exponentialRampToValueAtTime(0.25, now + n[1] + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + n[1] + 0.16);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + n[1]); o.stop(now + n[1] + 0.18);
+          });
+        } catch (e) {}
+      }
+      function notifSystem(title, body) {
+        try {
+          var LN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+          if (!LN || !LN.schedule) return;
+          LN.schedule({ notifications: [{ id: (Date.now() % 2147483647), title: title, body: body, schedule: { at: new Date(Date.now() + 300) } }] }).catch(function () {});
+        } catch (e) {}
+      }
+      function showNotifBanner(chat, preview) {
+        var bar = $("notifBanner");
+        if (!bar) return;
+        $("notifBannerName").textContent = chatDisplayName(chat);
+        $("notifBannerText").textContent = preview;
+        notifChatId = chat.id;
+        bar.classList.add("show");
+        clearTimeout(notifTimer);
+        notifTimer = setTimeout(function () { bar.classList.remove("show"); }, 4500);
+      }
+      function notifyMessage(chat, preview) {
+        if (!chat) return;
+        if (prefs.notifs === false) return;
+        if (typeof isMutedChat === "function" && isMutedChat(chat.id)) return;
+        if (chat.id === activeId && app.classList.contains("chat-open")) return;
+        var text = stripEmojiText(preview || "").slice(0, 90) || "Nova mensagem";
+        showNotifBanner(chat, text);
+        notifSound();
+        notifSystem(chatDisplayName(chat), text);
+      }
+      function updateChatsBadge() {
+        var b = $("chatsBadge");
+        if (!b) return;
+        var total = 0;
+        chats.forEach(function (c) { total += c.unread || 0; });
+        b.hidden = !total;
+        b.textContent = total > 99 ? "99+" : String(total);
+      }
+      (function () {
+        var bar = $("notifBanner");
+        if (!bar) return;
+        bar.addEventListener("click", function (e) {
+          if (e.target.closest("#notifBannerX")) return;
+          bar.classList.remove("show");
+          if (notifChatId && chatById(notifChatId)) openChat(notifChatId);
+        });
+        $("notifBannerX").addEventListener("click", function (e) {
+          e.stopPropagation();
+          bar.classList.remove("show");
+        });
+        /* O som do navegador só toca depois de um toque do usuário: deixa
+           o contexto de áudio pronto no primeiro toque na tela. */
+        document.addEventListener("pointerdown", function () {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC && !notifAudioCtx) notifAudioCtx = new AC();
+            if (notifAudioCtx && notifAudioCtx.state === "suspended") notifAudioCtx.resume().catch(function () {});
+          } catch (e) {}
+        }, { passive: true });
+      })();
+
       /* ---------- Lista ---------- */
       function lastPreview(chat) {
         for (var i = chat.messages.length - 1; i >= 0; i--) {
           var m = chat.messages[i];
           if (m.from === "sys") continue;
           var prefix = m.from === "me" ? "Você: " : (m.sender ? m.sender + ": " : "");
-          if (m.deleted) return prefix + "🚫 Mensagem apagada";
-          if (m.type === "image") return prefix + "📷 Foto";
-          if (m.type === "audio") return prefix + "🎤 Mensagem de voz" + (m.dur ? " (" + fmtDur(m.dur) + ")" : "");
-          if (m.type === "video") return prefix + "🎥 Vídeo" + (m.dur ? " (" + fmtDur(m.dur) + ")" : "");
+          if (m.deleted) return prefix + "Mensagem apagada";
+          if (m.type === "image") return prefix + "Foto";
+          if (m.type === "audio") return prefix + "Mensagem de voz" + (m.dur ? " (" + fmtDur(m.dur) + ")" : "");
+          if (m.type === "video") return prefix + "Vídeo" + (m.dur ? " (" + fmtDur(m.dur) + ")" : "");
           if (m.type === "sticker") return prefix + "Figurinha" + (m.kind === "brat" || (!m.kind && m.text) ? ": " + m.text : "");
           return prefix + m.text.replace(/\n/g, " ");
         }
@@ -1871,6 +2005,7 @@
         return chat.lastTimeText || "";
       }
       function renderList() {
+        updateChatsBadge();
         var visible = chats.filter(function (c) {
           if (filter === "group" && c.type !== "group") return false;
           if (filter === "unread" && !c.unread) return false;
@@ -1883,7 +2018,7 @@
         if (!visible.length) {
           chatListEl.innerHTML = '<div class="list-empty">' + (mode === "real"
             ? "Nenhuma conversa aqui.<br>Toque no botão verde pra criar uma."
-            : "✨") + "</div>";
+            : "Nenhuma conversa aqui.") + "</div>";
           return;
         }
         chatListEl.innerHTML = visible.map(function (c) {
@@ -1892,7 +2027,7 @@
             '<span class="avatar-wrap"><span class="avatar" style="background:' + esc(c.color) + '">' + avatarHtml(c) + "</span>" +
             (c.otherUid && isOnlineUser(userByUid(c.otherUid))
               ? '<i class="presence-dot" aria-label="online agora"></i>' : "") + "</span>" +
-            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + "</span>" +
+            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + ceoCrownFor(c) + "</span>" +
             '<span class="last">' + esc(lastPreview(c)) + "</span></span>" +
             '<span class="side"><span class="time">' + esc(lastTime(c)) + "</span>" +
             (c.unread ? '<span class="badge">' + c.unread + "</span>" : "") +
@@ -1916,7 +2051,7 @@
         var av = $("headAvatar");
         av.style.background = c.color;
         av.innerHTML = avatarHtml(c);
-        $("headName").textContent = chatDisplayName(c);
+        $("headName").innerHTML = esc(chatDisplayName(c)) + ceoCrownFor(c);
         var status = c.status.split("·")[0].trim();
         if (c.otherUid) {
           var ou = userByUid(c.otherUid);
@@ -2013,7 +2148,7 @@
           var dl = x.data && /^data:/.test(x.data)
             ? '<a href="' + esc(x.data) + '" download="' + esc(x.name || "documento") +
               '" style="color:var(--green);font-weight:700">Baixar</a>' : "";
-          return '<span class="w2-card w2-doc"><span class="ico">📄</span><span>' +
+          return '<span class="w2-card w2-doc"><span class="ico">' + wic("file") + "</span><span>" +
             "<b>" + esc(x.name || "Documento") + "</b><small>" +
             esc((x.ext || "") + (x.size ? " · " + x.size : "")) + "</small>" +
             dl + "</span></span>";
@@ -2025,11 +2160,11 @@
           });
           var total = counts.reduce(function (a, b) { return a + b; }, 0);
           var mine = fbUser ? votes[fbUser.uid] : votes.me;
-          return '<span class="w2-card"><b>📊 ' + esc(x.q || "Enquete") + "</b>" +
+          return '<span class="w2-card"><b>' + wic("poll") + " " + esc(x.q || "Enquete") + "</b>" +
             (x.opts || []).map(function (o, i) {
               var pct = total ? Math.round(counts[i] * 100 / total) : 0;
               return '<button type="button" class="w2-poll-opt" data-w2poll="' + i +
-                '" data-w2msg="' + idx + '"><span>' + (mine === i ? "☑️" : "⬜") +
+                '" data-w2msg="' + idx + '"><span>' + (mine === i ? "✓" : "○") +
                 "</span><span style=\"flex:1\">" + esc(o) +
                 '<span class="bar" style="display:block;margin-top:.25rem"><i style="width:' +
                 pct + '%"></i></span></span><small>' + counts[i] + "</small></button>";
@@ -2042,18 +2177,18 @@
             ? '<a href="https://www.google.com/maps?q=' + esc(x.lat) + "," + esc(x.lng) +
               '" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">Abrir no mapa</a>'
             : "";
-          return '<span class="w2-card"><b>📍 ' + esc(x.label || "Localização") +
+          return '<span class="w2-card"><b>' + wic("mappin") + " " + esc(x.label || "Localização") +
             "</b>" + link + "</span>";
         }
         if (x.kind === "contact") {
-          return '<span class="w2-card"><b>👤 ' + esc(x.name || "Contato") + "</b>" +
+          return '<span class="w2-card"><b>' + wic("user") + " " + esc(x.name || "Contato") + "</b>" +
             (x.bio ? "<small>" + esc(x.bio) + "</small>" : "") +
             (x.uid ? '<button type="button" data-w2opencontact="' + esc(x.uid) +
               '" style="color:var(--green);font-weight:700;padding:.35rem 0">Conversar</button>' : "") +
             "</span>";
         }
         if (x.kind === "catalog") {
-          return '<span class="w2-card"><b>🛍️ ' + esc(x.name || "Item") + "</b>" +
+          return '<span class="w2-card"><b>' + wic("bag") + " " + esc(x.name || "Item") + "</b>" +
             (x.price ? "<small><strong>" + esc(x.price) + "</strong></small>" : "") +
             (x.desc ? "<small>" + esc(x.desc) + "</small>" : "") + "</span>";
         }
@@ -2064,7 +2199,7 @@
         if (m.deleted) {
           var dMine = m.from === "me";
           var dBubble = '<div class="bubble" data-msg="' + idx + '">' +
-            '<span class="text deleted-msg">🚫 ' +
+            '<span class="text deleted-msg">' +
             (m.deletedByAdmin
               ? (m.deletedBy && fbUser && m.deletedBy === fbUser.uid
                   ? "Mensagem apagada por um admin (você)" : "Mensagem apagada por um admin")
@@ -2093,7 +2228,7 @@
           inner += '<div class="sticker-meta">' + esc(m.time) +
             (mine ? " " + ticksHtml(m, chat) : "") + "</div>";
           var sBubble = '<div class="bubble sticker-bubble" data-msg="' + idx + '">' +
-            (m.forwarded ? '<span class="fwd-label">↪️ Encaminhada</span>' : "") +
+            (m.forwarded ? '<span class="fwd-label">Encaminhada</span>' : "") +
             quoteHtml(m) + inner +
             (m.reaction ? '<span class="reaction">' + esc(m.reaction) + "</span>" : "") + "</div>";
           return '<div class="msg-row ' + (mine ? "me" : "them") +
@@ -2105,8 +2240,8 @@
           var senderUser = m.senderId ? userByUid(m.senderId) : null;
           var sName = m.sender || (senderUser ? senderUser.name : (chat ? chatDisplayName(chat) : ""));
           if (sName) {
-            var sLabel = esc(sName.replace(/ 👑$/, "")) +
-              (isCeoUser(senderUser) ? " 👑 CEO" : "");
+            var sLabel = esc(sName) +
+              (isCeoUser(senderUser) ? " " + wic("crown") + " CEO" : "");
             /* Tocar no nome da pessoa no grupo abre o perfil dela */
             inner += m.senderId
               ? '<button type="button" class="sender-btn" data-sender="' + esc(m.senderId) +
@@ -2115,20 +2250,20 @@
           }
         }
         if (m.temp && m.ts && Date.now() - m.ts > 24 * 60 * 60 * 1000) {
-          inner += '<span class="text deleted-msg">⏳ Mensagem temporária apagada</span>';
+          inner += '<span class="text deleted-msg">Mensagem temporária apagada</span>';
           inner += '<span class="meta">' + esc(m.time) + "</span>";
           var tBubble = '<div class="bubble" data-msg="' + idx + '">' + inner + "</div>";
           return '<div class="msg-row ' + (mine ? "me" : "them") + '" data-row-idx="' + idx + '">' +
             SWIPE_ICO + (mine ? tBubble + ava : ava + tBubble) + "</div>";
         }
-        if (m.forwarded) inner += '<span class="fwd-label">↪️ Encaminhada</span>';
+        if (m.forwarded) inner += '<span class="fwd-label">Encaminhada</span>';
         inner += quoteHtml(m);
         if (m.type === "audio" && m.src && /^data:audio\//.test(m.src)) {
           var key = m.id || ((chat ? chat.id : "") + "-" + idx);
           var playing = playingKey === key && audioEl && !audioEl.paused;
           inner += '<div class="audio-row" data-audio-row="' + idx + '">' +
             '<button type="button" class="audio-play" data-audio="' + idx + '" aria-label="' +
-            (playing ? "Pausar áudio" : "Ouvir áudio") + '">' + (playing ? "⏸" : "▶") + "</button>" +
+            (playing ? "Pausar áudio" : "Ouvir áudio") + '">' + (playing ? wic("pause") : wic("play")) + "</button>" +
             '<span class="audio-bars">' + audioBarsHtml(m, key) + "</span>" +
             '<span class="audio-dur" data-audio-dur="' + idx + '">' + fmtDur(m.dur) + "</span></div>";
         } else if (m.type === "image" && m.src &&
@@ -2159,7 +2294,7 @@
           var m = c && c.messages[idx];
           var key = m ? (m.id || (c.id + "-" + idx)) : null;
           var playing = key && playingKey === key && audioEl && !audioEl.paused;
-          btn.textContent = playing ? "⏸" : "▶";
+          btn.innerHTML = playing ? wic("pause") : wic("play");
           btn.setAttribute("aria-label", playing ? "Pausar áudio" : "Ouvir áudio");
           if (m && key && playingKey === key && audioEl) {
             var row = messagesEl.querySelector('[data-audio-row="' + idx + '"]');
@@ -2364,7 +2499,7 @@
               chat.messages.push(r);
               if (chat.id !== activeId || !app.classList.contains("chat-open")) {
                 if (window.innerWidth > 760 && chat.id === activeId) { /* visível no desktop */ }
-                else chat.unread++;
+                else { chat.unread++; notifyMessage(chat, notifPreviewFor(r)); }
               }
               renderAll();
             }, i * 650);
@@ -2379,8 +2514,8 @@
          aquela mensagem, com a barrinha em cima do compositor. */
       var replyTo = null, lastSwipeAt = 0;
       function quoteTextFor(m) {
-        if (m.type === "image") return "📷 Foto";
-        if (m.type === "audio") return "🎤 Áudio";
+        if (m.type === "image") return "Foto";
+        if (m.type === "audio") return "Áudio";
         if (m.type === "sticker") {
           return "Figurinha" + (m.kind === "brat" ? ": " + m.text
             : m.kind === "emoji" ? " " + m.text : "");
@@ -2395,7 +2530,7 @@
         else {
           var u = m.senderId ? userByUid(m.senderId) : null;
           title = (m.sender || (u ? u.name : "") ||
-            (chat ? chatDisplayName(chat) : "Mensagem")).replace(/ 👑$/, "");
+            (chat ? chatDisplayName(chat) : "Mensagem"));
         }
         replyTo = { title: title, text: quoteTextFor(m).slice(0, 180) };
         $("replyTitle").textContent = replyTo.title;
@@ -2585,7 +2720,7 @@
         var html = '<button type="button" class="sticker-tile create" id="createStickerBtn">' +
           '<span class="plus">＋</span>Criar de foto</button>' +
           '<button type="button" class="sticker-tile create" id="createBratBtn">' +
-          '<span class="plus">✍️</span>Criar de frase</button>';
+          '<span class="plus">' + wic("edit") + '</span>Criar de frase</button>';
         html += mine.map(function (st, i) {
           var inner = st.kind === "img"
             ? '<img src="' + esc(st.src) + '" alt="Minha figurinha" />'
@@ -2594,7 +2729,7 @@
             '<button type="button" data-my-sticker="' + i + '" aria-label="Mandar minha figurinha" ' +
             'style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;min-height:0">' +
             inner + "</button>" +
-            '<button type="button" class="del" data-del-sticker="' + i + '" aria-label="Apagar esta figurinha">✕</button></span>';
+            '<button type="button" class="del" data-del-sticker="' + i + '" aria-label="Apagar esta figurinha">' + wic("x") + '</button></span>';
         }).join("");
         html += stickerEmojis.map(function (e) {
           return '<button type="button" class="sticker-tile" data-emoji-sticker="' + e +
@@ -2661,11 +2796,11 @@
           var arr = loadMyStickers();
           arr.unshift({ kind: "img", src: dataUrl });
           if (!saveMyStickers(arr)) {
-            toast("Sem espaço pra guardar mais figurinhas. Apaga alguma no ✕.");
+            toast("Sem espaço pra guardar mais figurinhas. Apaga alguma no X.");
             return;
           }
           renderStickerGrid();
-          toast("Figurinha criada! Toca nela pra mandar 🎉");
+          toast("Figurinha criada! Toca nela pra mandar");
         };
         img.onerror = function () {
           URL.revokeObjectURL(url);
@@ -2765,7 +2900,7 @@
           /* content:// (WhatsApp/Arquivos/ZArchiver): o microfone da pagina
              nunca abre. Em vez de mostrar a mesma tela toda vez, o toque
              abre direto o gravador do celular. */
-          toast("Grava com o gravador do celular e confirma 🎤");
+          toast("Grava com o gravador do celular e confirma");
           $("audioFileInput").click();
           return;
         }
@@ -2791,7 +2926,7 @@
             var send = recSendOnStop;
             stopRecUi();
             if (!send) { toast("Áudio cancelado."); return; }
-            if (blob.size < 800) { toast("Áudio curtinho demais. Grava de novo 🎤"); return; }
+            if (blob.size < 800) { toast("Áudio curtinho demais. Grava de novo"); return; }
             var reader = new FileReader();
             reader.onload = function () { sendAudio(String(reader.result), dur); };
             reader.onerror = function () { toast("Não consegui preparar o áudio."); };
@@ -2840,7 +2975,7 @@
       function processAudioFile(file) {
         closeOverlays();
         if (file.size > 700000) {
-          toast("Esse áudio ficou grande demais. Grava um mais curtinho 🎤");
+          toast("Esse áudio ficou grande demais. Grava um mais curtinho");
           return;
         }
         var reader = new FileReader();
@@ -2874,7 +3009,7 @@
       }
       function sendAudio(dataUrl, dur) {
         if (dataUrl.length > 950000) {
-          toast("Esse áudio ficou grande demais. Grava um mais curtinho 🎤");
+          toast("Esse áudio ficou grande demais. Grava um mais curtinho");
           return;
         }
         if (mode === "real") { sendRealAudio(dataUrl, dur); return; }
@@ -2891,7 +3026,7 @@
       $("reactionBar").innerHTML = reactions.map(function (r) {
         return '<button type="button" data-reaction="' + r + '" aria-label="Reagir com ' + r + '">' + r + "</button>";
       }).join("") +
-        '<button type="button" id="deleteMsgBtn" aria-label="Apagar esta mensagem" title="Apagar mensagem">🗑️</button>';
+        '<button type="button" id="deleteMsgBtn" aria-label="Apagar esta mensagem" title="Apagar mensagem">' + wic("trash") + '</button>';
       $("deleteMsgBtn").addEventListener("click", function () {
         if (!selectedMsg) return;
         var chat = chatById(activeId);
@@ -2962,7 +3097,7 @@
       /* ---------- Folhas ---------- */
       function openOverlay(id) { if (!$(id).classList.contains("open")) navPush({ t: "ov", id: id }); $(id).classList.add("open"); }
       function closeOverlays() {
-        navPrune(function (e) { return e.t === "ov"; });
+        navDiscard(function (e) { return e.t === "ov"; });
         if (typeof statusTimer !== "undefined" && statusTimer) {
           clearTimeout(statusTimer); statusTimer = null;
         }
@@ -2987,7 +3122,7 @@
 
       /* ---------- Menu de três pontinhos ⋮ ---------- */
       function closeDotsMenu() {
-        navPrune(function (e) { return e.t === "dots"; });
+        navDiscard(function (e) { return e.t === "dots"; });
         $("dotsMenu").classList.remove("open");
         $("dotsBtn").setAttribute("aria-expanded", "false");
       }
@@ -3004,6 +3139,7 @@
       });
       $("menuStatus").addEventListener("click", function () {
         closeDotsMenu();
+        navDiscard(function (e) { return e.t === "chat"; });
         app.classList.remove("chat-open");
         showTab("updates");
       });
@@ -3047,7 +3183,7 @@
           ? '<img src="' + esc(photo) + '" alt="" />'
           : esc(initials($("profileNameInput").value.trim() || myName));
         $("profileCeoBadge").innerHTML = isCEO()
-          ? '<span class="ceo-badge">👑 CEO e criador do WispChat</span>' : "";
+          ? '<span class="ceo-badge">' + wic("crown") + ' CEO e criador do WispChat</span>' : "";
       }
       function openProfile() {
         pendingPhoto = null;
@@ -3142,7 +3278,7 @@
           closeOverlays();
           updateChrome();
           renderAll(true);
-          toast("Perfil salvo! 📷");
+          toast("Perfil salvo!");
         }).catch(function () {
           btn.disabled = false;
           btn.textContent = "Salvar perfil";
@@ -3165,12 +3301,12 @@
           var photo = safePhoto(u.photo);
           var avatar = photo ? '<img src="' + esc(photo) + '" alt="" />' : esc(initials(u.name));
           var action = "";
-          if (isCeoUser(u)) action = '<span class="ceo-badge">👑 CEO</span>';
+          if (isCeoUser(u)) action = '<span class="ceo-badge">' + wic("crown") + ' CEO</span>';
           else if (u.banned) action = '<button type="button" class="mini-btn" data-unban="' + esc(u.uid) + '">Desbanir</button>';
           else action = '<button type="button" class="mini-btn danger" data-ban="' + esc(u.uid) + '">Banir</button>';
           return '<div class="user-pick">' +
             '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
-            '<span class="grow">' + esc(u.name) + (u.banned ? " 🚫 banido" : "") +
+            '<span class="grow">' + esc(u.name) + (u.banned ? " · banido" : "") +
             '<span class="sub">' + esc(presenceShort(u) + (u.bio ? " · " + u.bio : "")) + "</span></span>" +
             action + "</div>";
         }).join("");
@@ -3186,7 +3322,7 @@
         firebase.firestore().collection("users").doc(uid)
           .set({ banned: banned }, { merge: true })
           .then(function () {
-            toast(banned ? "Pessoa banida do WispChat 🚫" : "Banimento retirado. A pessoa pode voltar.");
+            toast(banned ? "Pessoa banida do WispChat" : "Banimento retirado. A pessoa pode voltar.");
             setTimeout(renderCeoPanel, 400);
           })
           .catch(function () { toast("Não consegui agora. Confere a internet."); });
@@ -3197,7 +3333,7 @@
         if (!text) { toast("Escreve o aviso primeiro."); return; }
         firebase.firestore().collection("app").doc("announcement")
           .set({ text: text, by: myName, ts: Date.now() })
-          .then(function () { toast("Aviso enviado pra todo mundo 📢"); })
+          .then(function () { toast("Aviso enviado pra todo mundo"); })
           .catch(function () { toast("Não consegui enviar. Confere a internet."); });
       });
       $("clearAnnounceBtn").addEventListener("click", function () {
@@ -3242,11 +3378,11 @@
         paintContactPresence(u);
         $("contactBio").textContent = (u.bio || "Sem bio ainda.") +
           (u.username ? "\n@" + u.username : "") +
-          (u.hours ? "\n🕐 " + u.hours : "") +
-          (u.address ? "\n📍 " + u.address : "") +
-          (u.pix ? "\n💠 Pix: " + u.pix : "");
+          (u.hours ? "\nHorário: " + u.hours : "") +
+          (u.address ? "\n" + u.address : "") +
+          (u.pix ? "\nPix: " + u.pix : "");
         $("contactCeoBadge").innerHTML = isCeoUser(u)
-          ? '<span class="ceo-badge">👑 CEO e criador do WispChat</span>' : "";
+          ? '<span class="ceo-badge">' + wic("crown") + ' CEO e criador do WispChat</span>' : "";
         $("contactStatusBtn").style.display = statusOfUser(target) ? "" : "none";
         openOverlay("contactOverlay");
       }
@@ -3286,7 +3422,7 @@
             (!me && u && isOnlineUser(u) ? '<i class="presence-dot"></i>' : "") +
             "</span>" +
             '<span class="grow">' + esc(name) +
-            (isCeoUser(u) || (me && isCEO()) ? " 👑" : "") +
+            (isCeoUser(u) || (me && isCEO()) ? " " + wic("crown") : "") +
             '<span class="sub">' + esc(sub + (bio ? " · " + bio : "")) + "</span></span></button>";
         }).join("");
         Array.prototype.forEach.call($("groupMembers").querySelectorAll("[data-member]"), function (btn) {
@@ -3368,11 +3504,11 @@
         if (c.otherUid) {
           var u = userByUid(c.otherUid);
           if (u && u.bio) info += " · Bio: " + u.bio;
-          if (isCeoUser(u)) info += " · 👑 CEO e criador do WispChat";
+          if (isCeoUser(u)) info += " · CEO e criador do WispChat";
         }
         $("menuInfo").textContent = info;
         $("menuInfoLabel").textContent = c.type === "group"
-          ? "👥 Dados do grupo" : "👤 Ver perfil";
+          ? "Dados do grupo" : "Ver perfil";
         /* Apagar pra todo mundo é poder só do CEO */
         $("deleteChatBtn").style.display = (mode === "real" && isCEO()) ? "" : "none";
         $("clearBtn").style.display = mode === "real" ? "none" : "";
@@ -3393,8 +3529,9 @@
             return batch.commit();
           })
           .then(function () {
+            navDiscard(function (e) { return e.t === "chat"; });
             app.classList.remove("chat-open");
-            toast("Conversa apagada pra todo mundo 👑");
+            toast("Conversa apagada pra todo mundo");
           })
           .catch(function () { toast("Não consegui apagar. Confere a internet."); });
       });
@@ -3632,7 +3769,7 @@
         prev.style.background = statusColor;
         if (statusVideo) {
           prev.style.backgroundImage = "";
-          prev.textContent = "🎥 " + (text || "Status de vídeo pronto");
+          prev.textContent = text || "Status de vídeo pronto";
           $("statusRemovePhotoBtn").style.display = "none";
           return;
         }
@@ -3739,7 +3876,7 @@
           btn.textContent = "Postar status";
           closeOverlays();
           showTab("updates");
-          toast("Status postado! Fica no ar por 24 horas 🎉");
+          toast("Status postado! Fica no ar por 24 horas");
         }).catch(function () {
           btn.disabled = false;
           btn.textContent = "Postar status";
@@ -3873,7 +4010,7 @@
         } else if (st.type === "audio" && st.audio) {
           box.style.backgroundColor = safeStatusBg(st.bg);
           box.style.backgroundImage = "";
-          $("statusViewerText").textContent = "🎤 " + (st.text || "Status de voz");
+          $("statusViewerText").textContent = st.text || "Status de voz";
           cap.hidden = true;
           playStatusAudio(st);
         } else if (st.type === "image" && safePhoto(st.image)) {
@@ -4017,7 +4154,7 @@
           temp: (typeof prefs !== "undefined" && !!prefs.tempMsgs),
           type: "text", text: text,
           quoteTitle: "Status de " + otherName,
-          quoteText: st.type === "image" ? (st.text || "📷 Foto") : (st.text || "")
+          quoteText: st.type === "image" ? (st.text || "Foto") : (st.text || "")
         };
         db.collection("chats").doc(chatId).set({
           type: "direct", members: ids, memberNames: names, createdBy: fbUser.uid
@@ -4030,7 +4167,7 @@
             lastSenderId: fbUser.uid
           }, { merge: true });
         }).then(function () {
-          toast(isReaction ? "Reação enviada " + text : "Resposta enviada 💬");
+          toast(isReaction ? "Reação enviada " + text : "Resposta enviada");
         }).catch(function () {
           toast("Não consegui enviar. Confere a internet.");
         });
@@ -4200,7 +4337,7 @@
         }
         applyWallpaper();
         paintWallGrid();
-        toast(value ? "Papel de parede aplicado 🖼️" : "Papel de parede padrão de volta.");
+        toast(value ? "Papel de parede aplicado" : "Papel de parede padrão de volta.");
       }
       function openWallpaper(scopeAll) {
         var c = chatById(activeId);
@@ -4245,7 +4382,7 @@
       function updateChrome() {
         var nameEl = $("profileName"), statusEl = $("profileStatus"), av = $("profileAvatar");
         if (mode === "real" && fbUser) {
-          nameEl.textContent = "Olá, " + myName + (isCEO() ? " 👑" : "");
+          nameEl.innerHTML = "Olá, " + esc(myName) + (isCEO() ? " " + wic("crown") : "");
           statusEl.textContent = isCEO()
             ? "online · CEO do WispChat"
             : (myBio || "online · conectado de verdade");
@@ -4257,7 +4394,7 @@
           nameEl.textContent = "WispChat";
           statusEl.textContent = "entra pra conversar";
           av.style.background = "#111b21";
-          av.textContent = "✨";
+          av.textContent = "W";
         }
         $("menuCeo").style.display = isCEO() ? "" : "none";
         $("menuAuthLabel").textContent = mode === "real" ? "Sair da conta" : "Entrar";
@@ -4988,7 +5125,7 @@
         $("authTabSignup").setAttribute("aria-pressed", signup ? "true" : "false");
         $("authNameRow").style.display = signup ? "" : "none";
         $("forgotRow").style.display = signup ? "none" : "";
-        $("authTitle").textContent = signup ? "Criar conta ✨" : "WispChat ✨";
+        $("authTitle").textContent = signup ? "Criar conta" : "WispChat";
         $("authPass").setAttribute("autocomplete", signup ? "new-password" : "current-password");
         if (!authInFlight) $("authSubmitBtn").textContent = signup ? "Criar conta" : "Entrar";
         $("authError").classList.remove("show");
@@ -5049,7 +5186,7 @@
           (IS_APP_WEBVIEW ? " (dentro de outro aplicativo)" : "")];
         var run = function (i) {
           if (i >= tests.length) {
-            lines.push("Pronto! Manda um print disto pro Benny 👑");
+            lines.push("Pronto! Manda um print disto pro Benny");
             out.textContent = lines.join("\n");
             btn.disabled = false;
             btn.textContent = "Testar conexão";
@@ -5062,15 +5199,15 @@
             out.textContent = lines.join("\n");
             run(i + 1);
           };
-          var timer = setTimeout(function () { done("sem resposta ❌"); }, 10000);
+          var timer = setTimeout(function () { done("sem resposta"); }, 10000);
           try {
             fetch(t[1], t[2]).then(function (res) {
               clearTimeout(timer);
               /* Qualquer resposta (mesmo erro 400/403) prova que o
                  caminho está aberto: o teste não usa conta nenhuma. */
-              done("respondeu ✅");
-            }, function () { clearTimeout(timer); done("bloqueado/sem resposta ❌"); });
-          } catch (e) { clearTimeout(timer); done("bloqueado ❌"); }
+              done("respondeu");
+            }, function () { clearTimeout(timer); done("bloqueado/sem resposta"); });
+          } catch (e) { clearTimeout(timer); done("bloqueado"); }
         };
         run(0);
       });
@@ -5085,7 +5222,7 @@
           return "Esse e-mail já tem conta. É só entrar com a sua senha.";
         if (code.indexOf("weak-password") !== -1) return "Senha curta: pelo menos 6 letras ou números.";
         if (code.indexOf("user-disabled") !== -1)
-          return "Conta desativada. Fala com o Benny 👑";
+          return "Conta desativada. Fala com o Benny";
         if (code.indexOf("too-many-requests") !== -1) return "Muitas tentativas. Espera um pouquinho.";
         if (code.indexOf("ackerman/timeout") !== -1) {
           showViewerBox();
@@ -5181,8 +5318,8 @@
           authBusy(false);
           closeOverlays();
           toast(signup
-            ? "Conta criada, " + f.name + "! Bem-vindo ao WispChat ✨"
-            : "Bem-vindo de volta ✨");
+            ? "Conta criada, " + f.name + "! Bem-vindo ao WispChat"
+            : "Bem-vindo de volta");
         }).catch(function (err) {
           authBusy(false);
           if (signup && err && (err.code || "").indexOf("email-already-in-use") !== -1) {
@@ -5256,6 +5393,7 @@
         mode = "login";
         chats = [];
         activeId = null;
+        NAVSTACK = [];
         app.classList.remove("chat-open");
         renderAll();
         updateChrome();
@@ -5303,10 +5441,10 @@
             if (!doc.exists) return;
             var d = doc.data();
             if (d.banned && !isCEO()) {
-              toast("Sua conta foi bloqueada pelo CEO do WispChat 🚫");
+              toast("Sua conta foi bloqueada pelo CEO do WispChat");
               if (window.firebase) firebase.auth().signOut().catch(function () {});
               setTimeout(function () {
-                showAuthError("Conta bloqueada pelo CEO 👑 Fala com o Benny.");
+                showAuthError("Conta bloqueada pelo CEO. Fala com o Benny.");
               }, 600);
               return;
             }
@@ -5396,7 +5534,7 @@
           otherUid: otherUid,
           members: d.members || [],
           memberNames: d.memberNames || {},
-          unread: 0, replies: 0, quick: [],
+          unread: old ? (old.unread || 0) : 0, replies: 0, quick: [],
           messages: old ? old.messages : [],
           lastPreviewText: d.lastMessage || "",
           lastTimeText: d.lastTime || "",
@@ -5408,6 +5546,7 @@
           perms: d.perms || {}
         };
       }
+      var lastNotifMsg = {};
       function listenChats() {
         if (unsubChats) unsubChats();
         var q = firebase.firestore().collection("chats")
@@ -5419,6 +5558,23 @@
           snap.forEach(function (doc) { next.push(mapChatDoc(doc, oldById[doc.id])); });
           next.sort(function (a, b) { return (b.lastAt || 0) - (a.lastAt || 0); });
           chats = next;
+          /* Notificação de mensagem nova (modo real): o Firestore avisa que
+             a conversa mudou. Se a última mensagem é de outra pessoa, não é
+             a primeira leitura e a conversa não está aberta, avisa e soma
+             uma não lida. */
+          if (!window.__wispNotifSeen) {
+            window.__wispNotifSeen = true;
+            next.forEach(function (c) { if (c.lastMessageId) lastNotifMsg[c.id] = c.lastMessageId; });
+          } else {
+            next.forEach(function (c) {
+              if (!c.lastMessageId || !c.lastSenderId || c.lastSenderId === fbUser.uid) return;
+              if (lastNotifMsg[c.id] === c.lastMessageId) return;
+              lastNotifMsg[c.id] = c.lastMessageId;
+              if (c.id === activeId && app.classList.contains("chat-open")) return;
+              c.unread = (c.unread || 0) + 1;
+              notifyMessage(c, stripEmojiText((c.lastPreviewText || "").replace(/^Você:\s*/, "")) || "Nova mensagem");
+            });
+          }
           chats.forEach(function (c) {
             if (c.lastMessageId && c.lastSenderId && c.lastSenderId !== fbUser.uid) {
               markReceipt(c.id, c.lastMessageId, "delivered");
@@ -5500,9 +5656,9 @@
           clearReply();
         }
         var db = firebase.firestore();
-        var preview = data.type === "image" ? "📷 Foto"
-          : data.type === "video" ? "🎥 Vídeo"
-          : data.type === "audio" ? "🎤 Mensagem de voz" + (data.dur ? " (" + fmtDur(data.dur) + ")" : "")
+        var preview = data.type === "image" ? "Foto"
+          : data.type === "video" ? "Vídeo"
+          : data.type === "audio" ? "Mensagem de voz" + (data.dur ? " (" + fmtDur(data.dur) + ")" : "")
           : data.type === "sticker" ? "Figurinha" + (data.kind === "brat" ? ": " + data.text : "")
           : data.text;
         db.collection("chats").doc(chat.id).collection("messages").add(data)
@@ -5620,7 +5776,7 @@
           var sub = presenceShort(u) + (u.bio ? " · " + u.bio : "");
           return '<button type="button" class="user-pick" data-uid="' + esc(u.uid) + '">' +
             '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
-            '<span class="grow">' + esc(u.name) + (isCeoUser(u) ? " 👑" : "") +
+            '<span class="grow">' + esc(u.name) + (isCeoUser(u) ? " " + wic("crown") : "") +
             (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") +
             "</span></button>";
         }).join("");
@@ -5673,7 +5829,7 @@
           lastTime: nowTime(0), lastAt: Date.now()
         }).then(function () {
           closeOverlays();
-          toast("Grupo criado com todo mundo que já tem conta ⚔️");
+          toast("Grupo criado com todo mundo que já tem conta");
         }).catch(function () {
           pendingOpenId = null;
           toast("Não consegui criar o grupo. Confere a internet.");
@@ -5695,6 +5851,34 @@
       var NAVSTACK = [];
       var NAV_HIST_OK = null;
       var NAV_BACKING = false;
+      var NAV_DISCARD = 0;
+      var NAV_DISCARD_SEQ = 0;
+      var NAV_DISCARD_PENDING = {};
+      /* Consome uma entrada do histórico real (o voltar do navegador). O
+         popstate correspondente é engolido pelo contador NAV_DISCARD, pois
+         a pilha interna já foi atualizada por quem pediu o descarte. Se o
+         voltar não tinha pra onde ir (nada pra consumir), o crédito é
+         devolvido depois de 400 ms pra não engolir um voltar de verdade. */
+      function navConsumeHistory() {
+        if (!NAV_HIST_OK) return;
+        var seq = ++NAV_DISCARD_SEQ;
+        NAV_DISCARD++;
+        NAV_DISCARD_PENDING[seq] = true;
+        try { history.back(); } catch (e) { NAV_DISCARD--; delete NAV_DISCARD_PENDING[seq]; return; }
+        setTimeout(function () {
+          if (NAV_DISCARD_PENDING[seq]) { delete NAV_DISCARD_PENDING[seq]; if (NAV_DISCARD > 0) NAV_DISCARD--; }
+        }, 400);
+      }
+      /* Tira entradas da pilha interna E consome a entrada correspondente
+         do histórico real — é o que faltava: antes, fechar por botão só
+         tirava da pilha interna, o histórico ficava mais fundo, e o
+         próximo voltar do celular comia o nível errado (ou nenhum) e o
+         seguinte já saía do app. */
+      function navDiscard(pred) {
+        var removed = 0;
+        NAVSTACK = NAVSTACK.filter(function (e) { if (pred(e)) { removed++; return false; } return true; });
+        for (var i = 0; i < removed; i++) navConsumeHistory();
+      }
       function navPush(entry) {
         if (NAV_BACKING) return;
         NAVSTACK.push(entry);
@@ -5735,10 +5919,11 @@
         var o = $(id);
         if (o) o.classList.remove("open");
         if (id === "statusViewerOverlay") { try { stopStatusTimer(); } catch (e) {} }
-        navPrune(function (e) { return e.t === "ov" && e.id === id; });
+        if (NAV_BACKING) navPrune(function (e) { return e.t === "ov" && e.id === id; });
+        else navDiscard(function (e) { return e.t === "ov" && e.id === id; });
       }
       function navBack(fromPop) {
-        if (closeTransient()) { if (fromPop) navHistRepush(); return true; }
+        if (closeTransient()) { if (fromPop) navHistRepush(); return "transient"; }
         if (!NAVSTACK.length) { if (!fromPop) closeChatUI(); return false; }
         var e = NAVSTACK.pop();
         NAV_BACKING = true;
@@ -5748,9 +5933,32 @@
           else if (e.t === "ov") { closeOneOverlay(e.id); }
           else if (e.t === "dots") { closeDotsMenu(); }
         } finally { NAV_BACKING = false; }
-        return true;
+        return "popped";
       }
-      window.addEventListener("popstate", function () { navBack(true); });
+      window.addEventListener("popstate", function () {
+        if (NAV_DISCARD > 0) {
+          NAV_DISCARD--;
+          var keys = Object.keys(NAV_DISCARD_PENDING);
+          if (keys.length) delete NAV_DISCARD_PENDING[keys[0]];
+          return;
+        }
+        navBack(true);
+      });
+      /* Botão voltar do celular no app instalado (Capacitor): o WebView não
+         dispara o voltar sozinho quando há telas empilhadas — o app assume
+         o botão. Se não há mais nada pra voltar, sai do app. */
+      (function () {
+        try {
+          var CapApp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App;
+          if (!CapApp || !CapApp.addListener) return;
+          CapApp.addListener("backButton", function () {
+            var handled = false;
+            try { handled = navBack(false); } catch (e) { handled = false; }
+            if (!handled) { try { CapApp.exitApp(); } catch (e2) {} return; }
+            if (handled === "popped") navConsumeHistory();
+          });
+        } catch (e) {}
+      })();
 
       var TAB_ORDER = ["chats", "calls", "updates", "tools"];
       var currentTab = "chats";
@@ -5759,6 +5967,7 @@
       function showTab(which) {
         if (TAB_ORDER.indexOf(which) === -1) which = "chats";
         if (which !== currentTab && which !== "chats") navPush({ t: "tab" });
+        if (which === "chats" && !NAV_BACKING) navDiscard(function (e) { return e.t === "tab"; });
         var dir = TAB_ORDER.indexOf(which) - TAB_ORDER.indexOf(currentTab);
         currentTab = which;
         TAB_ORDER.forEach(function (t) {
@@ -5918,7 +6127,7 @@
       function openSettings() { renderSettings(); openOverlay("settingsOverlay"); }
       function renderSettings() {
         var logged = mode === "real" && fbUser;
-        $("setName").textContent = logged ? myName + (isCEO() ? " 👑" : "") : "WispChat";
+        $("setName").innerHTML = logged ? esc(myName) + (isCEO() ? " " + wic("crown") : "") : "WispChat";
         $("setSub").textContent = logged
           ? ((myUsername ? "@" + myUsername + " · " : "") + (myBio || "online · conectado de verdade"))
           : "Entra pra conversar";
@@ -5935,22 +6144,28 @@
           [wic("chat"), "Conversas", "Tema, papel de parede, histórico de conversas", themeLabel(), function () { openChatsSettings(); }],
           [wic("sliders"), "Aparência", "Tema da conversa e tema do app", themeLabel(), cycleTheme],
           [wic("calendar"), "Eventos", "Veja e gerencie eventos", "", function () { openEvents(); }],
-          [wic("bell"), "Notificações", "Mensagens, grupos, ligações", notif === "granted" ? "Ligadas" : "", function () {
-            if (!("Notification" in window)) { toast("Este navegador não tem notificações."); return; }
-            Notification.requestPermission().then(function (perm) {
-              toast(perm === "granted" ? "Notificações ligadas 🔔" : "Notificação não liberada.");
-              renderSettings();
-            });
+          [wic("bell"), "Notificações", "Aviso, som e selo de não lidas", prefs.notifs === false ? "Desligadas" : "Ligadas", function () {
+            prefs.notifs = prefs.notifs === false;
+            savePrefs(prefs);
+            if (prefs.notifs) {
+              try { if ("Notification" in window) Notification.requestPermission().catch(function () {}); } catch (e) {}
+              try {
+                var LN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
+                if (LN && LN.requestPermissions) LN.requestPermissions().catch(function () {});
+              } catch (e) {}
+              toast("Notificações ligadas.");
+            } else toast("Notificações desligadas.");
+            renderSettings();
           }],
           [wic("db"), "Armazenamento e dados", "Uso de rede, download automático e limpar dados", "", function () { openStorage(); }],
           [wic("link"), "Facebook e Instagram", "Conecte suas contas (links do seu perfil)", "", function () { openSocialLinks(); }],
           [wic("user"), "Acessibilidade", "Aumente o contraste, animação e tamanho da letra", "", function () { openAccessibility(); }],
-          [wic("globe"), "Idioma do app", "Português (Brasil) (idioma do dispositivo)", "", function () { toast("Idioma do app: Português (Brasil) 🌐"); }],
+          [wic("globe"), "Idioma do app", "Português (Brasil) (idioma do dispositivo)", "", function () { toast("Idioma do app: Português (Brasil)"); }],
           [wic("help"), "Ajuda e feedback", "Central de Ajuda, fale conosco", "", function () { closeOverlays(); openOverlay("helpOverlay"); }],
           [wic("userplus"), "Convidar contatos", "Manda o WispChat pros amigos", "", function () { inviteFriends(); }],
           [wic("sticker"), "Minhas figurinhas", loadMyStickers().length + " guardadas neste celular", "", function () {
             closeOverlays(); showTab("chats");
-            toast("Abre uma conversa e toca no 😀 pra ver suas figurinhas.");
+            toast("Abre uma conversa e toca no botão de emoji pra ver suas figurinhas.");
           }],
           [wic("crown"), "Créditos do criador", "Benny, CEO do WispChat", "", function () { closeOverlays(); openOverlay("creditsOverlay"); }]
         ];
@@ -6185,14 +6400,14 @@
         $("statusShareSwitch").addEventListener("click", function () {
           prefs.statusShare = !(prefs.statusShare !== false);
           savePrefs(prefs); renderPrivacy();
-          toast(prefs.statusShare ? "Compartilhamento do status permitido 🔁" : "Compartilhamento do status desligado 🔒");
+          toast(prefs.statusShare ? "Compartilhamento do status permitido" : "Compartilhamento do status desligado");
         });
       }
       $("statusPrivacyBtn").addEventListener("click", openPrivacy);
       if ($("statusPrivacyQuickBtn")) $("statusPrivacyQuickBtn").addEventListener("click", openPrivacy);
       $("privacyDoneBtn").addEventListener("click", function () {
         closeOverlays();
-        toast("Privacidade do status: " + statusPrivacyLabel() + " 🔒");
+        toast("Privacidade do status: " + statusPrivacyLabel());
         if (currentTab === "tools") renderTools();
       });
 
@@ -6235,14 +6450,14 @@
       $("statusVoiceInput").addEventListener("change", function () {
         var file = this.files && this.files[0]; this.value = "";
         if (!file) return;
-        if (file.size > 650000) { toast("Esse áudio ficou grande demais. Grava um mais curtinho 🎤"); return; }
+        if (file.size > 650000) { toast("Esse áudio ficou grande demais. Grava um mais curtinho"); return; }
         var reader = new FileReader();
         reader.onload = function () {
           statusAudio = String(reader.result || "");
           statusPhoto = "";
-          if (!$("statusTextInput").value.trim()) $("statusTextInput").value = "🎤 Status de voz";
+          if (!$("statusTextInput").value.trim()) $("statusTextInput").value = "Status de voz";
           paintStatusPreview();
-          toast("Áudio pronto! Toca em Postar status 🎤");
+          toast("Áudio pronto! Toca em Postar status");
         };
         reader.onerror = function () { toast("Não consegui ler esse áudio."); };
         reader.readAsDataURL(file);
@@ -6323,7 +6538,7 @@
         var people = $("callPeople"), hist = $("callHistory");
         if (!people || !hist) return;
         if (mode !== "real") {
-          people.innerHTML = '<div class="empty-note">Entra com e-mail e senha pra ligar 📞</div>';
+          people.innerHTML = '<div class="empty-note">Entra com e-mail e senha pra ligar</div>';
           hist.innerHTML = '<div class="empty-note">Suas ligações vão aparecer aqui.</div>';
           return;
         }
@@ -6332,13 +6547,13 @@
           return '<div class="row-item">' +
             '<span class="avatar" style="background:' + colorFor(u.uid) + '">' +
             (safePhoto(u.photo) ? '<img src="' + esc(u.photo) + '" alt="" />' : esc(initials(u.name))) + "</span>" +
-            '<span class="mid"><span class="name">' + esc(u.name) + (isCeoUser(u) ? " 👑" : "") + "</span>" +
+            '<span class="mid"><span class="name">' + esc(u.name) + (isCeoUser(u) ? " " + wic("crown") : "") + "</span>" +
             '<span class="sub">' + esc(u.username ? "@" + u.username : (isOnlineUser(u) ? "online" : lastSeenText(u))) + "</span></span>" +
             '<span class="call-actions">' +
             '<button type="button" data-call-voice="' + esc(u.uid) + '" aria-label="Ligar pra ' + esc(u.name) + '"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></button>' +
             '<button type="button" data-call-video="' + esc(u.uid) + '" aria-label="Chamada de vídeo com ' + esc(u.name) + '"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>' +
             "</span></div>";
-        }).join("") : '<div class="empty-note">Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos 📞</div>';
+        }).join("") : '<div class="empty-note">Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos</div>';
         Array.prototype.forEach.call(people.querySelectorAll("[data-call-voice]"), function (btn) {
           btn.addEventListener("click", function () { startCall(userByUid(btn.getAttribute("data-call-voice")), "voice"); });
         });
@@ -6370,7 +6585,8 @@
         $("callCamBtn").hidden = !!incoming || kind !== "video";
       }
       function hideCallOverlay() {
-        navPrune(function (e) { return e.t === "ov" && e.id === "callOverlay"; });
+        if (NAV_BACKING) navPrune(function (e) { return e.t === "ov" && e.id === "callOverlay"; });
+        else navDiscard(function (e) { return e.t === "ov" && e.id === "callOverlay"; });
         $("callOverlay").classList.remove("open", "has-video");
         $("callRemote").srcObject = null;
         $("callLocal").srcObject = null;
@@ -6421,7 +6637,7 @@
         pc.onconnectionstatechange = function () {
           if (pc.connectionState === "connected") startCallTimer(call);
           if (pc.connectionState === "failed") {
-            toast("A ligação não conectou. Mandei um convite na conversa 📞");
+            toast("A ligação não conectou. Mandei um convite na conversa");
             if (call.role === "caller") sendCallInvite(call.peer, call.kind);
             endCall(true);
           }
@@ -6512,7 +6728,7 @@
                 firebase.firestore().collection("calls").doc(call.id)
                   .update({ status: "missed" }).catch(function () {});
                 sendCallInvite(user, kind);
-                toast(user.name + " não atendeu. Mandei um convite na conversa 📞");
+                toast(user.name + " não atendeu. Mandei um convite na conversa");
                 endCall(false);
               }
             }, 45000);
@@ -6520,7 +6736,7 @@
         }).catch(function () {
           hideCallOverlay();
           toast("Não consegui abrir o microfone" + (kind === "video" ? "/câmera" : "") +
-            ". Mandei um convite na conversa 📞");
+            ". Mandei um convite na conversa");
           sendCallInvite(user, kind);
         });
       }
@@ -6586,11 +6802,12 @@
         var chat = chatById(activeId);
         if (mode !== "real" || !chat || !chat.otherUid) {
           if (chat && chat.type === "group") {
-            toast("Num grupo não dá pra ligar direto. Escolhe a pessoa na aba Ligações 📞");
+            toast("Num grupo não dá pra ligar direto. Escolhe a pessoa na aba Ligações");
+            navDiscard(function (e) { return e.t === "chat"; });
             app.classList.remove("chat-open");
             showTab("calls");
           } else {
-            toast("Abre a conversa de uma pessoa pra ligar 📞");
+            toast("Abre a conversa de uma pessoa pra ligar");
           }
           return;
         }
@@ -6613,7 +6830,7 @@
         if (!track) return;
         track.enabled = !track.enabled;
         this.classList.toggle("off", !track.enabled);
-        this.textContent = track.enabled ? "🎤" : "🔇";
+        this.innerHTML = track.enabled ? wic("mic") : wic("micoff");
         this.setAttribute("aria-pressed", track.enabled ? "false" : "true");
       });
       $("callCamBtn").addEventListener("click", function () {
@@ -6622,7 +6839,7 @@
         if (!track) return;
         track.enabled = !track.enabled;
         this.classList.toggle("off", !track.enabled);
-        this.textContent = track.enabled ? "📷" : "🚫";
+        this.innerHTML = track.enabled ? wic("video") : wic("videooff");
         this.setAttribute("aria-pressed", track.enabled ? "false" : "true");
       });
 
@@ -6646,8 +6863,9 @@
       function isBlockedUid(uid) { return !!uid && prefList("blockedUids").indexOf(uid) !== -1; }
 
       /* Lista igual no vídeo: fixadas no topo, digitando em verde,
-         📌 fixada, ⭐ favorita, 🔕 silenciada, selo de não lidas. */
+         fixada, favorita, silenciada, selo de não lidas. */
       function renderList() {
+        updateChatsBadge();
         var visible = chats.filter(function (c) {
           if (c.otherUid && isBlockedUid(c.otherUid)) return false;
           if (filter === "group" && c.type !== "group") return false;
@@ -6671,7 +6889,7 @@
         if (!visible.length) {
           chatListEl.innerHTML = '<div class="list-empty">' + (mode === "real"
             ? "Nenhuma conversa aqui.<br>Toque no botão verde pra criar uma."
-            : "✨") + "</div>";
+            : "Nenhuma conversa aqui.") + "</div>";
           return;
         }
         chatListEl.innerHTML = visible.map(function (c) {
@@ -6681,13 +6899,13 @@
             '<span class="avatar-wrap"><span class="avatar" style="background:' + esc(c.color) + '">' + avatarHtml(c) + "</span>" +
             (c.otherUid && isOnlineUser(userByUid(c.otherUid))
               ? '<i class="presence-dot" aria-label="online agora"></i>' : "") + "</span>" +
-            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + "</span>" +
+            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + ceoCrownFor(c) + "</span>" +
             '<span class="last' + (typing ? " typing-now" : "") + '">' +
             esc(typing ? "digitando…" : lastPreview(c)) + "</span></span>" +
             '<span class="side"><span class="time">' + esc(lastTime(c)) + "</span>" +
-            '<span>' + (isMutedChat(c.id) ? '<span class="mute-ico" title="Silenciada">🔕</span> ' : "") +
-            (isFavChat(c.id) ? '<span class="fav-ico" title="Favorita">⭐</span> ' : "") +
-            (isPinned(c.id) ? '<span class="pin-ico" title="Fixada">📌</span> ' : "") +
+            '<span>' + (isMutedChat(c.id) ? '<span class="mute-ico" title="Silenciada">' + wic("belloff") + "</span> " : "") +
+            (isFavChat(c.id) ? '<span class="fav-ico" title="Favorita">' + wic("star") + "</span> " : "") +
+            (isPinned(c.id) ? '<span class="pin-ico" title="Fixada">' + wic("pin") + "</span> " : "") +
             (c.unread ? '<span class="badge">' + c.unread + "</span>" : "") + "</span>" +
             "</span></button>";
         }).join("");
@@ -6698,7 +6916,7 @@
 
       /* ---------- Tela genérica (hub) ---------- */
       function openHub(title, html, wire) {
-        $("hubTitle").textContent = title;
+        $("hubTitle").innerHTML = title;
         $("hubBody").innerHTML = html;
         openOverlay("hubOverlay");
         if (wire) wire($("hubBody"));
@@ -6735,9 +6953,10 @@
           Array.prototype.forEach.call(document.querySelectorAll(".filter"), function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-filter") === "fav" ? "true" : "false");
           });
+          navDiscard(function (e) { return e.t === "chat"; });
           app.classList.remove("chat-open");
           showTab("chats"); renderList();
-          toast("⭐ Conversas favoritas");
+          toast("Conversas favoritas");
         });
       });
       $("menuMarkRead").addEventListener("click", function () {
@@ -6801,7 +7020,7 @@
             var all = prefList("chatLists").slice();
             all.push({ id: "l" + Date.now(), name: name, chats: chosen });
             prefs.chatLists = all; savePrefs(prefs);
-            toast("Lista “" + name + "” criada 🗂️");
+            toast("Lista “" + name + "” criada");
             openLists();
           });
           Array.prototype.forEach.call(body.querySelectorAll("[data-open-list]"), function (btn) {
@@ -6809,9 +7028,9 @@
               var l = prefList("chatLists")[Number(btn.getAttribute("data-open-list"))];
               if (!l) return;
               filter = "list:" + l.id;
-              closeOverlays(); app.classList.remove("chat-open");
+              closeOverlays(); navDiscard(function (e) { return e.t === "chat"; }); app.classList.remove("chat-open");
               showTab("chats"); renderList();
-              toast("🗂️ Lista: " + l.name);
+              toast("Lista: " + l.name);
             });
           });
           Array.prototype.forEach.call(body.querySelectorAll("[data-del-list]"), function (btn) {
@@ -6839,7 +7058,7 @@
           '<p class="muted">Sua conta do WispChat aberta neste aparelho:</p>' +
           '<div class="hub-row"><span style="font-size:1.6rem">' + wic(deviceIcon) + "</span>" +
           '<span class="mid">' + esc(device) + '<span class="sub">' + esc(browser) +
-          " · " + (mode === "real" ? "conectado agora 🟢" : "sem login neste aparelho") +
+          " · " + (mode === "real" ? "conectado agora" : "sem login neste aparelho") +
           "</span></span></div>" +
           '<p class="muted">Pra usar em outro celular, manda o arquivo do WispChat pra lá e entra com o mesmo e-mail e senha. As conversas são as mesmas.</p>' +
           '<div class="sheet-actions"><button class="btn primary" id="hubInvite" type="button">Convidar contatos</button></div>',
@@ -6853,7 +7072,7 @@
           navigator.share({ title: "WispChat", text: text }).catch(function () {});
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
-            toast("Convite copiado! Cola onde quiser 📋");
+            toast("Convite copiado! Cola onde quiser");
           }).catch(function () { toast(text); });
         } else toast(text);
       }
@@ -6870,7 +7089,7 @@
             '<button type="button" class="mini-btn danger" data-del-event="' + i + '">Apagar</button></div>';
         }).join("") : '<p class="muted">Nenhum evento ainda.</p>';
         html += '<label for="hubEventTitle">Evento novo</label>' +
-          '<input class="hub-input" id="hubEventTitle" type="text" maxlength="60" placeholder="Ex.: Jogo no grupo ⚔️" />' +
+          '<input class="hub-input" id="hubEventTitle" type="text" maxlength="60" placeholder="Ex.: Jogo no grupo" />' +
           '<input class="hub-input" id="hubEventWhen" type="datetime-local" aria-label="Data e hora do evento" />' +
           '<div class="sheet-actions"><button class="btn primary" id="hubCreateEvent" type="button">Criar evento</button></div>';
         openHub("Eventos", html, function (body) {
@@ -6881,7 +7100,7 @@
             var all = prefList("events").slice();
             all.push({ title: title, ts: new Date(when).getTime() });
             prefs.events = all; savePrefs(prefs);
-            toast("Evento criado 📅");
+            toast("Evento criado");
             openEvents();
           });
           Array.prototype.forEach.call(body.querySelectorAll("[data-del-event]"), function (btn) {
@@ -6920,13 +7139,13 @@
             function readKey() { return body.querySelector("#hubPixKey").value.trim(); }
             body.querySelector("#hubPixSave").addEventListener("click", function () {
               prefs.pixKey = readKey(); savePrefs(prefs);
-              toast(prefs.pixKey ? "Chave Pix salva 💠" : "Chave Pix apagada.");
+              toast(prefs.pixKey ? "Chave Pix salva" : "Chave Pix apagada.");
             });
             body.querySelector("#hubPixCopy").addEventListener("click", function () {
               var k = readKey();
               if (!k) { toast("Escreve sua chave Pix primeiro."); return; }
               if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(k).then(function () { toast("Chave Pix copiada 📋"); })
+                navigator.clipboard.writeText(k).then(function () { toast("Chave Pix copiada"); })
                   .catch(function () { toast(k); });
               } else toast(k);
             });
@@ -6953,8 +7172,8 @@
           if (extra.forwarded) data.forwarded = true;
           if (extra.extra) data.extra = typeof extra.extra === "string" ? extra.extra : JSON.stringify(extra.extra);
           if (extra.channelId) { data.channelId = extra.channelId; data.channelName = extra.channelName || ""; }
-          var preview = data.type === "image" ? "📷 Foto"
-            : data.type === "audio" ? "🎤 Mensagem de voz"
+          var preview = data.type === "image" ? "Foto"
+            : data.type === "audio" ? "Mensagem de voz"
             : data.type === "sticker" ? "Figurinha" : data.text;
           var db = firebase.firestore();
           return db.collection("chats").doc(chat.id).collection("messages").add(data)
@@ -6981,7 +7200,7 @@
       function openBroadcast() {
         var html = '<p class="muted">Transmissão: a mesma mensagem vai pra todas as conversas que você marcar, igual no zap.</p>' +
           '<label for="hubBroadcastText">Mensagem</label>' +
-          '<textarea class="bio" id="hubBroadcastText" maxlength="500" placeholder="Ex.: Hoje tem novidade no WispChat ✨"></textarea>' +
+          '<textarea class="bio" id="hubBroadcastText" maxlength="500" placeholder="Ex.: Hoje tem novidade no WispChat"></textarea>' +
           '<h3>Mandar pra</h3><div>' + chats.map(function (c) {
             return '<button type="button" class="check-row" role="checkbox" aria-checked="false" data-broadcast-chat="' + esc(c.id) + '">' +
               '<span class="avatar small" style="background:' + esc(c.color) + '">' + avatarHtml(c) + "</span>" +
@@ -7009,7 +7228,7 @@
             });
             Promise.all(jobs).then(function () {
               closeOverlays(); renderAll(true);
-              toast("Transmissão enviada pra " + chosen.length + " conversa(s) 📢");
+              toast("Transmissão enviada pra " + chosen.length + " conversa(s)");
             }).catch(function () { toast("Não consegui enviar tudo. Confere a internet."); });
           });
         });
@@ -7041,7 +7260,7 @@
                 if (m.type === "audio") extra.audio = m.src;
                 sendTextToChat(c, m.text || "", extra).then(function () {
                   closeOverlays(); renderAll(true);
-                  toast("Mensagem encaminhada ↪️");
+                  toast("Mensagem encaminhada");
                 }).catch(function () { toast("Não consegui encaminhar. Confere a internet."); });
               });
             });
@@ -7053,7 +7272,7 @@
         var html = '<button type="button" class="hub-row" id="hubStatusPrivacy"><span>' + wic("status") + '</span>' +
           '<span class="mid">Privacidade do Status<span class="sub">' + esc(statusPrivacyLabel()) +
           '</span></span><span>›</span></button>' +
-          '<div class="hub-row"><span>⏳</span><span class="mid">Mensagens temporárias' +
+          '<div class="hub-row"><span>' + wic("clock") + '</span><span class="mid">Mensagens temporárias' +
           '<span class="sub">Suas mensagens novas somem depois de 24 horas</span></span>' +
           '<button type="button" class="switch" id="hubTempSwitch" role="switch" aria-checked="' +
           !!prefs.tempMsgs + '" aria-label="Mensagens temporárias"></button></div>' +
@@ -7073,14 +7292,14 @@
           });
           body.querySelector("#hubTempSwitch").addEventListener("click", function () {
             prefs.tempMsgs = !prefs.tempMsgs; savePrefs(prefs);
-            toast(prefs.tempMsgs ? "Mensagens temporárias ligadas ⏳" : "Mensagens temporárias desligadas.");
+            toast(prefs.tempMsgs ? "Mensagens temporárias ligadas" : "Mensagens temporárias desligadas.");
             openPrivacyHub();
           });
           Array.prototype.forEach.call(body.querySelectorAll("[data-block]"), function (btn) {
             btn.addEventListener("click", function () {
               var on = togglePrefList("blockedUids", btn.getAttribute("data-block"));
               renderList();
-              toast(on ? "Conta bloqueada neste celular 🚫" : "Conta desbloqueada.");
+              toast(on ? "Conta bloqueada neste celular" : "Conta desbloqueada.");
               openPrivacyHub();
             });
           });
@@ -7092,7 +7311,7 @@
           '<span class="sub">' + esc(themeLabel()) + '</span></span><span>›</span></button>' +
           '<button type="button" class="hub-row" id="hubWallpaper"><span>' + wic("image") + '</span><span class="mid">Papel de parede' +
           '<span class="sub">Fundo das conversas</span></span><span>›</span></button>' +
-          '<div class="hub-row"><span>⏎</span><span class="mid">Enter envia a mensagem' +
+          '<div class="hub-row"><span>' + wic("reply") + '</span><span class="mid">Enter envia a mensagem' +
           '<span class="sub">Desligado, Enter só pula de linha</span></span>' +
           '<button type="button" class="switch" id="hubEnterSwitch" role="switch" aria-checked="' +
           (prefs.enterSend !== false) + '" aria-label="Enter envia a mensagem"></button></div>' +
@@ -7159,7 +7378,7 @@
               savePrefs(prefs);
             }
             body.querySelector("#hubSocialSave").addEventListener("click", function () {
-              save(); toast("Links salvos 🔗");
+              save(); toast("Links salvos");
             });
             body.querySelector("#hubSocialSend").addEventListener("click", function () {
               save();
@@ -7234,25 +7453,25 @@
         var c = chatById(activeId); if (!c) return;
         var on = togglePrefList("pinnedChats", c.id);
         closeOverlays(); renderList();
-        toast(on ? "Conversa fixada no topo 📌" : "Conversa desafixada.");
+        toast(on ? "Conversa fixada no topo" : "Conversa desafixada.");
       });
       $("menuFavBtn").addEventListener("click", function () {
         var c = chatById(activeId); if (!c) return;
         var on = togglePrefList("favChats", c.id);
         closeOverlays(); renderList();
-        toast(on ? "Adicionada às favoritas ⭐" : "Tirada das favoritas.");
+        toast(on ? "Adicionada às favoritas" : "Tirada das favoritas.");
       });
       $("menuMuteBtn").addEventListener("click", function () {
         var c = chatById(activeId); if (!c) return;
         var on = togglePrefList("mutedChats", c.id);
         closeOverlays(); renderList();
-        toast(on ? "Conversa silenciada 🔕" : "Notificações reativadas 🔔");
+        toast(on ? "Conversa silenciada" : "Notificações reativadas");
       });
 
       $("menuSearchBtn").addEventListener("click", function () {
         var c = chatById(activeId); if (!c) return;
         closeOverlays();
-        openHub("Pesquisar na conversa 🔍",
+        openHub(wic("search") + " Pesquisar na conversa",
           '<input class="hub-input" id="hubChatSearch" type="search" placeholder="Pesquisar…" aria-label="Pesquisar na conversa" />' +
           '<div id="hubChatResults"><p class="muted">Escreve uma palavra pra achar nas mensagens.</p></div>',
           function (body) {
@@ -7290,7 +7509,7 @@
 
       /* Atualizações: busca e ⋮ no topo, igual no vídeo */
       if ($("updatesSearchBtn")) $("updatesSearchBtn").addEventListener("click", function () {
-        openHub("Pesquisar 🔍",
+        openHub(wic("search") + " Pesquisar",
           '<input class="hub-input" id="hubUpdatesSearch" type="search" placeholder="Pesquisar status…" aria-label="Pesquisar status" />' +
           '<div id="hubUpdatesResults"></div>',
           function (body) {
@@ -7360,7 +7579,8 @@
         $("camVideo").srcObject = null;
       }
       function closeCamera() {
-        navPrune(function (e) { return e.t === "ov" && e.id === "cameraOverlay"; });
+        if (NAV_BACKING) navPrune(function (e) { return e.t === "ov" && e.id === "cameraOverlay"; });
+        else navDiscard(function (e) { return e.t === "ov" && e.id === "cameraOverlay"; });
         if (camRecorder && camRecorder.state !== "inactive") {
           camRecorder.onstop = null;
           try { camRecorder.stop(); } catch (e) {}
@@ -7374,7 +7594,7 @@
       }
       function startCamStream() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          camHint("A câmera não abriu aqui dentro. Toca em 🖼️ pra escolher da galeria, ou abre o arquivo no Chrome.");
+          camHint("A câmera não abriu aqui dentro. Toca no botão da galeria, ou abre o arquivo no Chrome.");
           return;
         }
         stopCamStream();
@@ -7384,7 +7604,7 @@
           camStream = stream;
           $("camVideo").srcObject = stream;
         }).catch(function () {
-          camHint("Não consegui abrir a câmera (permissão negada ou arquivo aberto por outro app). Toca em 🖼️ pra escolher da galeria.");
+          camHint("Não consegui abrir a câmera (permissão negada ou arquivo aberto por outro app). Toca no botão da galeria.");
         });
       }
       function openCamera(target) {
@@ -7411,7 +7631,7 @@
           openStatusComposer(false);
           statusPhoto = dataUrl; statusAudio = "";
           paintStatusPreview();
-          toast("Foto pronta pro status 📷");
+          toast("Foto pronta pro status");
           return;
         }
         if (mode === "real") {
@@ -7428,7 +7648,7 @@
       function camDeliverVideo(blob, dur) {
         closeCamera();
         if (blob.size > 650000) {
-          toast("Esse vídeo ficou grande demais. Grava um mais curtinho 🎥");
+          toast("Esse vídeo ficou grande demais. Grava um mais curtinho");
           return;
         }
         var reader = new FileReader();
@@ -7447,10 +7667,10 @@
             openStatusComposer(false);
             statusVideo = dataUrl; statusPhoto = ""; statusAudio = "";
             if (!$("statusTextInput").value.trim()) {
-              $("statusTextInput").value = camMode === "note" ? "🎥 Recado de vídeo" : "🎥 Status de vídeo";
+              $("statusTextInput").value = camMode === "note" ? "Recado de vídeo" : "Status de vídeo";
             }
             paintStatusPreview();
-            toast("Vídeo pronto pro status 🎥");
+            toast("Vídeo pronto pro status");
             return;
           }
           if (mode === "real") {
@@ -7470,7 +7690,7 @@
       function camTakePhoto() {
         var video = $("camVideo");
         if (!camStream || !video.videoWidth) {
-          camHint("A câmera ainda não abriu. Espera um pouquinho ou toca em 🖼️ pra galeria.");
+          camHint("A câmera ainda não abriu. Espera um pouquinho ou toca no botão da galeria.");
           return;
         }
         var max = 900;
@@ -7489,7 +7709,7 @@
           return;
         }
         if (!camStream || !window.MediaRecorder) {
-          camHint("Gravar vídeo não funcionou aqui. Toca em 🖼️ e escolhe um vídeo da galeria.");
+          camHint("Gravar vídeo não funcionou aqui. Toca no botão da galeria e escolhe um vídeo.");
           return;
         }
         camChunks = [];
@@ -7500,7 +7720,7 @@
         try {
           camRecorder = mime ? new MediaRecorder(camStream, { mimeType: mime }) : new MediaRecorder(camStream);
         } catch (e) {
-          camHint("Gravar vídeo não funcionou aqui. Toca em 🖼️ e escolhe um vídeo da galeria.");
+          camHint("Gravar vídeo não funcionou aqui. Toca no botão da galeria e escolhe um vídeo.");
           return;
         }
         camRecorder.ondataavailable = function (e) { if (e.data && e.data.size) camChunks.push(e.data); };
@@ -7542,11 +7762,11 @@
       $("camFlashBtn").addEventListener("click", function () {
         var track = camStream && camStream.getVideoTracks()[0];
         var caps = track && track.getCapabilities ? track.getCapabilities() : {};
-        if (!track || !caps.torch) { toast("Flash não disponível nesta câmera ⚡"); return; }
+        if (!track || !caps.torch) { toast("Flash não disponível nesta câmera"); return; }
         var on = this.getAttribute("aria-pressed") !== "true";
         this.setAttribute("aria-pressed", on ? "true" : "false");
         track.applyConstraints({ advanced: [{ torch: on }] }).catch(function () {
-          toast("Não consegui ligar o flash ⚡");
+          toast("Não consegui ligar o flash");
         });
       });
       $("camGalleryBtn").addEventListener("click", function () { $("camFileInput").click(); });
@@ -7579,7 +7799,7 @@
         var el = $("statusAudience");
         if (!el) return;
         var others = realUsers.filter(function (u) { return !fbUser || u.uid !== fbUser.uid; }).length;
-        el.textContent = "👁️ Status · " + statusPrivacyLabel() +
+        el.innerHTML = wic("eye") + " Status · " + statusPrivacyLabel() +
           (others ? " (" + others + (others === 1 ? " contato" : " contatos") + ")" : "");
       }
       var paintPrivacyBase = paintStatusPrivacyLabel;
@@ -7587,21 +7807,6 @@
       $("addStatusOpenBtn").addEventListener("click", function () {
         if (mode !== "real") { toast("Entra primeiro pra postar status."); openAuth(); return; }
         openOverlay("addStatusOverlay");
-      });
-      $("turbinarBtn").addEventListener("click", function () {
-        if (mode !== "real" || !fbUser) { toast("Entra primeiro pra turbinar seu status."); openAuth(); return; }
-        var mine = realStatuses.filter(function (st) { return st.uid === fbUser.uid && st.id; })
-          .sort(function (a, b) { return b.ts - a.ts; })[0];
-        if (!mine) {
-          toast("Posta um status primeiro, depois turbina ✨");
-          openOverlay("addStatusOverlay");
-          return;
-        }
-        var now = Date.now();
-        firebase.firestore().collection("statuses").doc(mine.id)
-          .update({ ts: now, expiresAt: now + 24 * 60 * 60 * 1000 })
-          .then(function () { toast("Status turbinado! Voltou pro topo por mais 24h ✨"); })
-          .catch(function () { toast("Não consegui turbinar agora. Confere a internet."); });
       });
       $("statusAddVideo").addEventListener("click", function () {
         closeOverlays();
@@ -7711,7 +7916,7 @@
       $("statusAddAi").addEventListener("click", function () {
         closeOverlays();
         openStatusComposer(false);
-        var phrase = $("statusTextInput").value.trim() || "WispChat ✨";
+        var phrase = $("statusTextInput").value.trim() || "WispChat";
         var canvas = document.createElement("canvas");
         canvas.width = 800; canvas.height = 1000;
         var ctx = canvas.getContext("2d");
@@ -7746,7 +7951,7 @@
         statusPhoto = canvas.toDataURL("image/jpeg", 0.8);
         statusAudio = ""; statusVideo = "";
         paintStatusPreview();
-        toast("Arte de IA criada aqui no celular ✨ Escreve a frase e toca de novo pra mudar.");
+        toast("Arte de IA criada aqui no celular. Escreve a frase e toca de novo pra mudar.");
       });
 
       /* ---------- Figurinhas: pacotes, favoritas e Gerenciar, igual no vídeo ---------- */
@@ -7786,7 +7991,7 @@
           '" style="width:100%;height:100%;font-size:2.7rem;padding:0;min-height:0">' + e + "</button>" +
           '<button type="button" class="del" data-fav-sticker="' + e + '" aria-label="' +
           (fav ? "Tirar das favoritas" : "Favoritar figurinha") + '" style="background:rgba(0,0,0,.35)">' +
-          (fav ? "⭐" : "☆") + "</button></span>";
+          '<span class="st-fav' + (fav ? " on" : "") + '">' + wic("star") + "</span>" + "</button></span>";
       }
       function renderStickerGrid() {
         renderStickerPacks();
@@ -7797,7 +8002,7 @@
           html += '<button type="button" class="sticker-tile create" id="createStickerBtn">' +
             '<span class="plus">＋</span>Criar de foto</button>' +
             '<button type="button" class="sticker-tile create" id="createBratBtn">' +
-            '<span class="plus">✍️</span>Criar de frase</button>';
+            '<span class="plus">' + wic("edit") + '</span>Criar de frase</button>';
           html += mine.map(function (st, i) {
             if (q && st.kind !== "img" && (st.text || "").toLowerCase().indexOf(q) === -1) return "";
             var inner = st.kind === "img"
@@ -7807,7 +8012,7 @@
               '<button type="button" data-my-sticker="' + i + '" aria-label="Mandar minha figurinha" ' +
               'style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0;min-height:0">' +
               inner + "</button>" +
-              '<button type="button" class="del" data-del-sticker="' + i + '" aria-label="Apagar esta figurinha">✕</button></span>';
+              '<button type="button" class="del" data-del-sticker="' + i + '" aria-label="Apagar esta figurinha">' + wic("x") + '</button></span>';
           }).join("");
         }
         var emojis = stickerPack === 0 ? favStickers()
@@ -7825,7 +8030,7 @@
         html += emojis.map(stickerTileHtml).join("");
         if (!emojis.length && stickerPack === 0 && !q) {
           html += '<span style="grid-column:1/-1;text-align:center;color:var(--muted);padding:1rem">' +
-            "Nenhuma favorita ainda. Toca na ☆ de uma figurinha pra favoritar ⭐</span>";
+            "Nenhuma favorita ainda. Toca na estrela de uma figurinha pra favoritar</span>";
         }
         $("stickerGrid").innerHTML = html;
         wireStickerGrid();
@@ -7850,7 +8055,7 @@
             e.stopPropagation();
             var on = togglePrefList("favStickers", btn.getAttribute("data-fav-sticker"));
             renderStickerGrid();
-            toast(on ? "Figurinha favoritada ⭐" : "Tirada das favoritas.");
+            toast(on ? "Figurinha favoritada" : "Tirada das favoritas.");
           });
         });
         Array.prototype.forEach.call($("stickerGrid").querySelectorAll("[data-my-sticker]"), function (btn) {
@@ -7872,7 +8077,7 @@
       }
       $("stickerManageBtn").addEventListener("click", function () {
         var mine = loadMyStickers();
-        openHub("Gerenciar figurinhas 🎨",
+        openHub(wic("sticker") + " Gerenciar figurinhas",
           "<h3>Pacotes</h3>" + STICKER_PACKS.map(function (p, i) {
             var n = i === 0 ? favStickers().length : i === 1 ? mine.length : p[2].length;
             return '<div class="hub-row"><span style="font-size:1.4rem">' + p[0] + "</span>" +
@@ -7880,9 +8085,9 @@
           }).join("") +
           '<div class="sheet-actions">' +
           '<button class="btn" id="hubStickerPhoto" type="button">＋ Criar de foto</button>' +
-          '<button class="btn" id="hubStickerBrat" type="button">✍️ Criar de frase</button></div>' +
-          '<div class="sheet-actions"><button class="btn" id="hubClearFavs" type="button">Limpar favoritas ⭐</button></div>' +
-          '<p class="muted">Pra apagar uma figurinha sua, toca no ✕ dela no pacote Minhas figurinhas.</p>',
+          '<button class="btn" id="hubStickerBrat" type="button">' + wic("edit") + ' Criar de frase</button></div>' +
+          '<div class="sheet-actions"><button class="btn" id="hubClearFavs" type="button">Limpar favoritas</button></div>' +
+          '<p class="muted">Pra apagar uma figurinha sua, toca no X dela no pacote Minhas figurinhas.</p>',
           function (body) {
             body.querySelector("#hubStickerPhoto").addEventListener("click", function () {
               closeOverlays(); $("stickerFileInput").click();
@@ -7896,7 +8101,7 @@
             body.querySelector("#hubClearFavs").addEventListener("click", function () {
               prefs.favStickers = []; savePrefs(prefs);
               renderStickerGrid();
-              toast("Favoritas limpas ⭐");
+              toast("Favoritas limpas");
               closeOverlays();
             });
           });
@@ -7910,14 +8115,14 @@
         var btn = document.createElement("button");
         btn.type = "button";
         btn.id = "statusMenuRepost";
-        btn.textContent = "🔁 Repostar no meu status";
+        btn.innerHTML = wic("refresh") + " Repostar no meu status";
         menu.appendChild(btn);
         btn.addEventListener("click", function () {
           var st = currentStatus();
           $("statusMenu").hidden = true;
           if (!st || !fbUser) return;
-          if (st.uid === fbUser.uid) { toast("Esse status já é seu 😄"); return; }
-          if (st.share === false) { toast("Essa pessoa não permitiu compartilhar o status 🔒"); return; }
+          if (st.uid === fbUser.uid) { toast("Esse status já é seu"); return; }
+          if (st.share === false) { toast("Essa pessoa não permitiu compartilhar o status"); return; }
           var now = Date.now();
           firebase.firestore().collection("statuses").add({
             uid: fbUser.uid, name: myName, type: st.type || "text",
@@ -7925,7 +8130,7 @@
             image: st.image || "", audio: st.audio || "", video: st.video || "",
             privacy: "all", audience: [], share: prefs.statusShare !== false,
             repostOf: st.name || "", ts: now, expiresAt: now + 24 * 60 * 60 * 1000
-          }).then(function () { toast("Status repostado no seu 🔁"); })
+          }).then(function () { toast("Status repostado no seu"); })
             .catch(function () { toast("Não consegui repostar. Confere a internet."); });
         });
       })();
@@ -8056,13 +8261,13 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <input type="file" id="w2DocInput" class="sr-only" aria-label="Escolher documento" />
 <input type="file" id="w2GroupPhotoInput" accept="image/*" class="sr-only" aria-label="Foto do grupo" />
 <div id="w2Update" role="dialog" aria-label="Atualizando o WispChat">
- <div class="logo">✨</div><h2>Atualizando o WispChat…</h2>
+ <div class="logo"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h2>Atualizando o WispChat…</h2>
  <div id="w2UpBarWrap"><div id="w2UpBar"></div></div>
  <div id="w2UpPct">0%</div><p class="muted" id="w2UpHint">Buscando as funções novas…</p>
 </div>
-<div id="w2Banner"><span style="flex:1">✨ Tem versão nova do WispChat!</span>
+<div id="w2Banner"><span style="flex:1">Tem versão nova do WispChat!</span>
  <button type="button" id="w2BannerBtn">Atualizar</button>
- <button type="button" id="w2BannerX" aria-label="Fechar" style="background:transparent;color:#fff">✕</button></div>
+ <button type="button" id="w2BannerX" aria-label="Fechar" style="background:transparent;color:#fff"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
 <div id="w2GroupImg" role="dialog" aria-label="Imagem do grupo">
  <div class="top"><button type="button" id="w2GiBack" aria-label="Voltar" style="color:#fff;font-size:1.3rem"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
  <strong style="flex:1">Imagem do grupo</strong>
@@ -8124,7 +8329,7 @@ function doUpdate(){
      var u=new URL(location.href);u.searchParams.set("v",Date.now());
      location.replace(u.toString());
     }else{
-     toast2("✅ WispChat atualizado! Você está na versão "+W2_VERSION+
+     toast2("WispChat atualizado! Você está na versão "+W2_VERSION+
       ". No link (hospedado), ele atualiza sozinho sem mandar arquivo novo.");
     }
    },450);
@@ -8214,16 +8419,16 @@ el("w2DocInput").addEventListener("change",function(){
   w2SendExtra("📄 "+f.name,{type:"doc",extra:{kind:"doc",name:f.name,
    size:fmtSize(f.size),ext:(f.name.split(".").pop()||"").toUpperCase(),
    data:r.result}});
-  toast("Documento enviado 📄");
+  toast("Documento enviado");
  };
  r.readAsDataURL(f);
 });
 function catalogForm(){
- hub("Catálogo 🛍️",
+ hub(wic("bag") + " Catálogo",
  '<p class="muted">Monta um item do seu catálogo e manda na conversa.</p>'+
  '<label>Nome do item</label><input class="hub-input" id="w2CatName" maxlength="60" placeholder="Ex.: Figurinha personalizada" />'+
  '<label>Preço</label><input class="hub-input" id="w2CatPrice" maxlength="20" placeholder="Ex.: R$ 5,00" />'+
- '<label>Descrição</label><input class="hub-input" id="w2CatDesc" maxlength="120" placeholder="Ex.: Faço do seu jeito ✨" />'+
+ '<label>Descrição</label><input class="hub-input" id="w2CatDesc" maxlength="120" placeholder="Ex.: Faço do seu jeito" />'+
  '<div class="sheet-actions"><button class="btn primary" id="w2CatSend" type="button">Mandar no catálogo</button></div>',
  function(body){body.querySelector("#w2CatSend").addEventListener("click",function(){
   var n=body.querySelector("#w2CatName").value.trim();
@@ -8262,7 +8467,7 @@ window.w2QuickList=quickList;
 function sendLocation(){
  closeAttach();
  function manual(){
-  openHub("Localização 📍",
+  openHub(wic("mappin") + " Localização",
   '<p class="muted">Escreve o lugar pra mandar na conversa.</p>'+
   '<input class="hub-input" id="w2LocText" maxlength="100" placeholder="Ex.: Muaná, PA" />'+
   '<div class="sheet-actions"><button class="btn primary" id="w2LocSend" type="button">Mandar localização</button></div>',
@@ -8271,7 +8476,7 @@ function sendLocation(){
    w2SendExtra("📍 "+v,{type:"location",extra:{kind:"location",label:v}})})});
  }
  if(navigator.geolocation){
-  toast("Pegando sua localização… 📍");
+  toast("Pegando sua localização…");
   navigator.geolocation.getCurrentPosition(function(pos){
    var la=pos.coords.latitude.toFixed(5),lo=pos.coords.longitude.toFixed(5);
    w2SendExtra("📍 Minha localização",{type:"location",
@@ -8282,7 +8487,7 @@ function sendLocation(){
 function contactPick(){
  var users=(typeof realUsers!=="undefined"?realUsers:[])
   .filter(function(u){return !fbUser||u.uid!==fbUser.uid});
- hub("Enviar contato 👤",
+ hub(wic("user") + " Enviar contato",
   users.length?users.map(function(u){
    return '<button type="button" class="hub-row" data-w2contact="'+esc(u.uid)+'">'+
    '<span class="avatar small" style="background:'+colorFor(u.uid)+'">'+
@@ -8383,7 +8588,7 @@ function dadosMensagem(m){
  var readN=others.filter(function(u){return m.readBy&&m.readBy[u]}).length;
  var rest=others.length-readN;
  openHub("Dados da mensagem",
-  '<div class="w2-chan-post" style="margin:.4rem 0 .8rem">'+esc(m.text||"📎 Mídia")+
+  '<div class="w2-chan-post" style="margin:.4rem 0 .8rem">'+esc(m.text||"Mídia")+
   '<span class="when">'+esc(m.time||"")+'</span></div>'+
   '<h3>Lida por <span style="color:#53bdeb">✓✓</span></h3>'+rows(m.readBy,"Ninguém leu ainda.")+
   (rest>0?'<p class="muted">'+rest+' restante'+(rest>1?"s":"")+'</p>':"")+
@@ -8395,7 +8600,7 @@ window.w2Dados=dadosMensagem;
 var rb=el("reactionBar");
 if(rb&&!el("w2InfoBtn")){
  var ib=document.createElement("button");ib.type="button";ib.id="w2InfoBtn";
- ib.textContent="ℹ️";ib.title="Dados da mensagem";
+ ib.innerHTML=wic("info");ib.title="Dados da mensagem";
  ib.setAttribute("aria-label","Dados da mensagem");
  ib.addEventListener("click",function(){
   var m=selectedMsg;hideReaction();if(m)dadosMensagem(m)});
@@ -8414,7 +8619,7 @@ function selAction(e){
  if(k==="info"){closeSel();dadosMensagem(m);return}
  if(k==="copy"){closeSel();
   if(navigator.clipboard)navigator.clipboard.writeText(m.text||"");
-  toast("Mensagem copiada 📋");return}
+  toast("Mensagem copiada");return}
  if(k==="del"){closeSel();selectedMsg=m;
   var d=el("deleteMsgBtn");if(d)d.click();return}
  if(k==="fwd"){closeSel();selectedMsg=m;
@@ -8426,33 +8631,33 @@ function selAction(e){
   if(i===-1)pins.push(key);else pins.splice(i,1);
   prefs.pinnedMsgs=prefs.pinnedMsgs||{};prefs.pinnedMsgs[activeId]=pins;
   savePrefs(prefs);closeSel();
-  toast(i===-1?"Mensagem fixada 📌":"Mensagem desafixada.");return}
+  toast(i===-1?"Mensagem fixada":"Mensagem desafixada.");return}
  if(k==="fav"){
   var favs=prefs.favMsgs||[];var fk=(activeId||"")+"|"+(m.id||m.ts||selIdx);
   var fi=-1;favs.forEach(function(f,j){if(f&&f.k===fk)fi=j});
-  if(fi===-1)favs.push({k:fk,text:m.text||"📎 Mídia",chat:chatDisplayName(chatById(activeId)||{name:""})});
+  if(fi===-1)favs.push({k:fk,text:m.text||"Mídia",chat:chatDisplayName(chatById(activeId)||{name:""})});
   else favs.splice(fi,1);
   prefs.favMsgs=favs;savePrefs(prefs);closeSel();
-  toast(fi===-1?"Adicionada às favoritas ⭐":"Tirada das favoritas.");return}
+  toast(fi===-1?"Adicionada às favoritas":"Tirada das favoritas.");return}
  if(k==="quick"){
   var list=prefs.quickReplies||[];
   if(m.text&&list.indexOf(m.text)===-1)list.push(m.text);
   prefs.quickReplies=list;savePrefs(prefs);closeSel();
-  toast("Salva nas respostas rápidas ⚡");return}
+  toast("Salva nas respostas rápidas");return}
  if(k==="translate"){closeSel();translateMsg(m);return}
 }
 function translateMsg(m){
  var t=(m.text||"").trim();if(!t){toast("Nada pra traduzir.");return}
- openHub("Traduzir 🌐",'<p class="muted">Traduzindo…</p>');
+ openHub(wic("globe") + " Traduzir",'<p class="muted">Traduzindo…</p>');
  fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(t.slice(0,400))+
   "&langpair=autodetect|pt")
   .then(function(r){return r.json()})
   .then(function(j){
    var out=j&&j.responseData&&j.responseData.translatedText;
-   openHub("Traduzir 🌐",'<p class="muted">Original:</p><p>'+esc(t)+'</p>'+
+   openHub(wic("globe") + " Traduzir",'<p class="muted">Original:</p><p>'+esc(t)+'</p>'+
     '<p class="muted">Tradução:</p><p><strong>'+esc(out||"Não consegui traduzir.")+'</strong></p>');
   }).catch(function(){
-   openHub("Traduzir 🌐",'<p>Não consegui traduzir agora. Confere a internet.</p>')});
+   openHub(wic("globe") + " Traduzir",'<p>Não consegui traduzir agora. Confere a internet.</p>')});
 }
 /* Cliques nos cartões: enquete, contato, documento, localização */
 document.addEventListener("click",function(e){
@@ -8512,24 +8717,24 @@ function mediaHub(){
    var u=(m.text.match(/https?:\/\/\S+/)||[])[0];
    return '<p><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a></p>'}).join(""):"")+
   (docs.length?'<h3>Documentos</h3>'+docs.map(function(m){
-   return '<p>📄 '+esc(m.text||"Documento")+'</p>'}).join(""):""));
+   return '<p>' + wic("file") + " " + esc(m.text||"Documento") + "</p>"}).join(""):""));
 }
 window.w2MediaHub=mediaHub;
 function addToList(){
  var c=chatById(activeId);if(!c)return;
  var lists=prefs.chatLists||[];
- openHub("Adicionar à lista 🗂️",
+ openHub(wic("list") + " Adicionar à lista",
   (lists.length?lists.map(function(l,i){
    var inside=(l.chats||[]).indexOf(c.id)!==-1;
    return '<button type="button" class="check-row" data-w2list="'+i+'" aria-checked="'+inside+'">'+
-   '<span class="mid">🗂️ '+esc(l.name)+'<span class="sub">'+(l.chats||[]).length+' conversa(s)</span></span>'+
+   '<span class="mid">' + wic("list") + " " + esc(l.name) +'<span class="sub">'+(l.chats||[]).length+' conversa(s)</span></span>'+
    '<span class="check-mark">'+(inside?"✓":"")+'</span></button>'}).join("")
   :'<p class="muted">Nenhuma lista ainda. Cria uma no menu ⋮ da lista de conversas.</p>'),
   function(body){body.querySelectorAll("[data-w2list]").forEach(function(btn){
    btn.addEventListener("click",function(){
     var l=lists[Number(btn.getAttribute("data-w2list"))];
     l.chats=l.chats||[];var i=l.chats.indexOf(c.id);
-    if(i===-1){l.chats.push(c.id);toast("Adicionada à lista "+l.name+" 🗂️")}
+    if(i===-1){l.chats.push(c.id);toast("Adicionada à lista "+l.name)}
     else{l.chats.splice(i,1);toast("Tirada da lista "+l.name+".")}
     prefs.chatLists=lists;savePrefs(prefs);addToList();
    })})});
@@ -8540,29 +8745,29 @@ function tempToggle(){
  var on=!prefs.tempChats[c.id];
  prefs.tempChats[c.id]=on;savePrefs(prefs);
  closeOverlays();
- toast(on?"⏳ Mensagens temporárias ligadas: somem depois de 24 horas."
+ toast(on?"Mensagens temporárias ligadas: somem depois de 24 horas."
          :"Mensagens temporárias desligadas.");
 }
 function exportChat(){
  var c=chatById(activeId);if(!c)return;
  var lines=c.messages.filter(function(m){return m.from!=="sys"}).map(function(m){
   var who=m.from==="me"?"Você":(m.sender||chatDisplayName(c));
-  return "["+(m.time||"")+"] "+who+": "+(m.deleted?"Mensagem apagada":(m.text||"📎 Mídia"))});
+  return "["+(m.time||"")+"] "+who+": "+(m.deleted?"Mensagem apagada":(m.text||"Mídia"))});
  var blob=new Blob(["Conversa: "+chatDisplayName(c)+"\n\n"+lines.join("\n")],
   {type:"text/plain;charset=utf-8"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="wispchat-"+chatDisplayName(c).replace(/[^\wÀ-ÿ -]/g,"")+".txt";
  document.body.appendChild(a);a.click();a.remove();
  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
- toast("Conversa exportada 📄");
+ toast("Conversa exportada");
 }
 window.w2ExportChat=exportChat;
-addMenuItem("w2MenuList","🗂️","Adicionar à lista",function(){closeOverlays();addToList()},"menuWallpaperBtn");
-addMenuItem("w2MenuMedia","🖼️","Mídia da conversa",function(){closeOverlays();mediaHub()},"menuWallpaperBtn");
-addMenuItem("w2MenuTemp","⏳","Mensagens temporárias",tempToggle,"menuSearchBtn");
-addMenuItem("w2MenuTheme","🎨","Tema da conversa",function(){
+addMenuItem("w2MenuList",wic("list"),"Adicionar à lista",function(){closeOverlays();addToList()},"menuWallpaperBtn");
+addMenuItem("w2MenuMedia",wic("image"),"Mídia da conversa",function(){closeOverlays();mediaHub()},"menuWallpaperBtn");
+addMenuItem("w2MenuTemp",wic("clock"),"Mensagens temporárias",tempToggle,"menuSearchBtn");
+addMenuItem("w2MenuTheme",wic("sliders"),"Tema da conversa",function(){
  closeOverlays();if(typeof openWallpaper==="function")openWallpaper(false)},"menuSearchBtn");
-addMenuItem("w2MenuExport","📤","Exportar conversa",function(){closeOverlays();exportChat()},"clearBtn");
+addMenuItem("w2MenuExport",wic("download"),"Exportar conversa",function(){closeOverlays();exportChat()},"clearBtn");
 /* Mensagem temporária de verdade + só admins podem mandar (permissão do grupo) */
 if(typeof sendRealMessage==="function"&&!window.__w2WrappedSend){
  window.__w2WrappedSend=true;
@@ -8573,7 +8778,7 @@ if(typeof sendRealMessage==="function"&&!window.__w2WrappedSend){
    var admins=c.admins||[];
    var isAdmin=admins.indexOf(fbUser.uid)!==-1||c.createdBy===fbUser.uid||
     (typeof isCEO==="function"&&isCEO());
-   if(!isAdmin){toast("🔒 Só os admins podem mandar mensagem neste grupo.");return}
+   if(!isAdmin){toast("Só os admins podem mandar mensagem neste grupo.");return}
   }
   if(c&&prefs.tempChats&&prefs.tempChats[c.id])data.temp=true;
   origSend(data);
@@ -8607,7 +8812,7 @@ function memberRow(c,uid){
  return '<button type="button" class="w2-member" data-w2member="'+esc(uid)+'">'+
   '<span class="avatar small" style="background:'+colorFor(uid)+'">'+
   (photo?'<img src="'+esc(photo)+'" alt="" />':esc(initials(memberName(c,uid))))+'</span>'+
-  '<span class="grow">'+esc(memberName(c,uid))+(me&&typeof isCEO==="function"&&isCEO()?" 👑":"")+
+  '<span class="grow">'+esc(memberName(c,uid))+(me&&typeof isCEO==="function"&&isCEO()?" "+wic("crown"):"")+
   '<span class="sub" '+(me&&!tag?'style="color:var(--green)"':"")+'>'+esc(sub)+'</span></span>'+
   (isGroupAdmin(c,uid)?'<span class="w2-admin">Admin do grupo</span>':"")+'</button>';
 }
@@ -8629,9 +8834,9 @@ function groupSettings(c){
  return '<button type="button" class="w2-row" data-w2g="perms"><span>' + wic("settings") + '</span>'+
   '<span style="flex:1">Permissões do grupo</span><span>›</span></button>'+
   '<button type="button" class="w2-row" data-w2g="notif"><span>' + wic("bell") + '</span>'+
-  '<span style="flex:1">Notificações<span class="sub">'+(muted?"Silenciadas 🔕":"Ligadas")+
+  '<span style="flex:1">Notificações<span class="sub">'+(muted?"Silenciadas " + wic("belloff"):"Ligadas")+
   '</span></span><span>›</span></button>'+
-  '<button type="button" class="w2-row" data-w2g="temp"><span>⏳</span>'+
+  '<button type="button" class="w2-row" data-w2g="temp"><span>' + wic("clock") + "</span>" +
   '<span style="flex:1">Mensagens temporárias<span class="sub">'+(temp?"Ligadas · 24 horas":"Desligadas")+
   '</span></span><span>›</span></button>'+
   '<button type="button" class="w2-row" data-w2g="theme"><span>' + wic("sliders") + '</span>'+
@@ -8661,7 +8866,7 @@ function renderGroupInfo(){
  else{body=groupSettings(c)}
  sheet.innerHTML=
   '<div style="display:flex;align-items:center;gap:.4rem">'+
-  '<button type="button" data-close aria-label="Voltar" style="font-size:1.3rem;color:var(--ink)">←</button>'+
+  '<button type="button" data-close aria-label="Voltar" style="font-size:1.3rem;color:var(--ink)">' + wic("back") + '</button>'+
   '<span style="flex:1"></span>'+
   '<button type="button" data-w2g="export" aria-label="Exportar conversa" style="color:var(--ink)">'+wic("upload")+'</button>'+
   '<button type="button" data-w2g="menu" aria-label="Opções do grupo" style="color:var(--ink);font-size:1.2rem">⋮</button></div>'+
@@ -8702,14 +8907,14 @@ function renderGroupInfo(){
 }
 function editTag(c){
  var cur=(prefs.memberTags||{})[c.id]||"";
- openHub("Etiqueta de membro 🏷️",
+ openHub(wic("tag") + " Etiqueta de membro",
  '<p class="muted">A etiqueta aparece embaixo do seu nome neste grupo.</p>'+
- '<input class="hub-input" id="w2Tag" maxlength="40" value="'+esc(cur)+'" placeholder="Ex.: Admin ⚔️" />'+
+ '<input class="hub-input" id="w2Tag" maxlength="40" value="'+esc(cur)+'" placeholder="Ex.: Admin" />'+
  '<div class="sheet-actions"><button class="btn primary" id="w2TagSave" type="button">Salvar etiqueta</button></div>',
  function(body){body.querySelector("#w2TagSave").addEventListener("click",function(){
   prefs.memberTags=prefs.memberTags||{};
   prefs.memberTags[c.id]=body.querySelector("#w2Tag").value.trim();
-  savePrefs(prefs);toast("Etiqueta salva 🏷️");renderGroupInfo()})});
+  savePrefs(prefs);toast("Etiqueta salva");renderGroupInfo()})});
 }
 window.w2RenderGroupInfo=renderGroupInfo;
 if(typeof openGroupInfo==="function"&&!window.__w2GroupWrapped){
@@ -8724,10 +8929,10 @@ function openGroupImage(c){
  el("w2GiEdit").onclick=function(){el("w2GroupPhotoInput").click()};
  el("w2GiShare").onclick=function(){shareText("Grupo "+chatDisplayName(c)+" no WispChat ✨")};
 }
-el("w2GiBack").addEventListener("click",function(){el("w2GroupImg").classList.remove("open");navPrune(function(e){return e.t==="ov"&&e.id==="w2GroupImg"})});
+el("w2GiBack").addEventListener("click",function(){el("w2GroupImg").classList.remove("open");navDiscard(function(e){return e.t==="ov"&&e.id==="w2GroupImg"})});
 function shareText(t){
  if(navigator.share){navigator.share({text:t}).catch(function(){})}
- else if(navigator.clipboard){navigator.clipboard.writeText(t);toast("Copiado pra compartilhar 📋")}
+ else if(navigator.clipboard){navigator.clipboard.writeText(t);toast("Copiado pra compartilhar")}
  else toast(t);
 }
 window.w2ShareText=shareText;
@@ -8744,7 +8949,7 @@ el("w2GroupPhotoInput").addEventListener("change",function(){
   c.photo=data;renderAll(true);renderGroupInfo();openGroupImage(c);
   if(typeof mode!=="undefined"&&mode==="real"){
    firebase.firestore().collection("chats").doc(c.id).update({photo:data})
-    .then(function(){toast("Imagem do grupo trocada 🖼️")})
+    .then(function(){toast("Imagem do grupo trocada")})
     .catch(function(){toast("Não consegui salvar a imagem. Confere a internet.")});
   }
  };
@@ -8766,9 +8971,9 @@ function updChat(c,data,ok){
 }
 function groupMenu(c){
  openHub("Opções do grupo ⋮",
-  [["add","👥 Adicionar membros"],["rename","✏️ Editar nome"],
-   ["desc","📝 Editar descrição"],["perms","⚙️ Permissões do grupo"],
-   ["similar","👥 Criar um grupo semelhante"],["export","📤 Exportar conversa"]]
+  [["add",wic("userplus")+" Adicionar membros"],["rename",wic("edit")+" Editar nome"],
+   ["desc",wic("file")+" Editar descrição"],["perms",wic("settings")+" Permissões do grupo"],
+   ["similar",wic("users")+" Criar um grupo semelhante"],["export",wic("download")+" Exportar conversa"]]
   .map(function(it){return '<button type="button" class="w2-row" data-w2gm="'+it[0]+'">'+
    '<span style="flex:1">'+it[1]+'</span></button>'}).join(""),
   function(body){body.querySelectorAll("[data-w2gm]").forEach(function(b){
@@ -8778,7 +8983,7 @@ function addMembers(c){
  var inside=c.members||[];
  var users=(typeof realUsers!=="undefined"?realUsers:[])
   .filter(function(u){return inside.indexOf(u.uid)===-1});
- openHub("Adicionar membros 👥",
+ openHub(wic("userplus") + " Adicionar membros",
   users.length?users.map(function(u){
    return '<button type="button" class="hub-row" data-w2add="'+esc(u.uid)+'">'+
    '<span class="avatar small" style="background:'+colorFor(u.uid)+'">'+
@@ -8826,25 +9031,25 @@ function permsHub(c){
     btn.addEventListener("click",function(){
      var np=Object.assign({},c.perms||{});
      var k=btn.getAttribute("data-w2perm");np[k]=!np[k];
-     updChat(c,{perms:np},"Permissão salva ⚙️");permsHub(c)})});
+     updChat(c,{perms:np},"Permissão salva");permsHub(c)})});
    body.querySelectorAll("[data-w2admin]").forEach(function(btn){
     btn.addEventListener("click",function(){
      var uid=btn.getAttribute("data-w2admin");
      if(uid===c.createdBy){toast("O criador do grupo já é admin.");return}
      var admins=(c.admins||[]).slice();var i=admins.indexOf(uid);
      if(i===-1)admins.push(uid);else admins.splice(i,1);
-     updChat(c,{admins:admins},i===-1?"Agora é admin do grupo 👑":"Não é mais admin.");
+     updChat(c,{admins:admins},i===-1?"Agora é admin do grupo":"Não é mais admin.");
      permsHub(c)})});
   });
 }
 window.groupAction=function(c,k){
  if(k==="menu")return groupMenu(c);
  if(k==="add")return addMembers(c);
- if(k==="rename")return editField(c,"Editar nome ✏️","Nome do grupo",c.name,50,function(v){
-  if(!v)return;updChat(c,{name:v},"Nome do grupo trocado ✏️");
+ if(k==="rename")return editField(c,wic("edit")+" Editar nome","Nome do grupo",c.name,50,function(v){
+  if(!v)return;updChat(c,{name:v},"Nome do grupo trocado");
   renderAll(true);w2RenderGroupInfo()});
- if(k==="desc")return editField(c,"Editar descrição 📝","Descrição do grupo",c.desc||"",300,function(v){
-  updChat(c,{desc:v},"Descrição salva 📝");w2RenderGroupInfo()});
+ if(k==="desc")return editField(c,wic("file")+" Editar descrição","Descrição do grupo",c.desc||"",300,function(v){
+  updChat(c,{desc:v},"Descrição salva");w2RenderGroupInfo()});
  if(k==="perms")return permsHub(c);
  if(k==="similar"){
   closeOverlays();
@@ -8861,15 +9066,15 @@ window.groupAction=function(c,k){
  if(k==="lists"){closeOverlays();var lb=el("w2MenuList");if(lb)lb.click();return}
  if(k==="media"){closeOverlays();w2MediaHub();return}
  if(k==="storage"){if(typeof openStorage==="function")openStorage();
-  else toast(c.messages.length+" mensagem(ns) neste aparelho 💾");return}
+  else toast(c.messages.length+" mensagem(ns) neste aparelho");return}
  if(k==="changes"){
   var sys=c.messages.filter(function(m){return m.from==="sys"});
-  openHub("Mudanças de membros 👥",
+  openHub(wic("users") + " Mudanças de membros",
    sys.length?sys.map(function(m){return '<p>• '+esc(m.text)+'</p>'}).join("")
    :'<p class="muted">Nenhuma mudança registrada ainda. O grupo tem '+
      (c.members||[]).length+' membro(s).</p>');return}
  if(k==="allmembers"){
-  openHub("Todos os membros 👥",(c.members||[]).map(function(uid){
+  openHub(wic("users") + " Todos os membros",(c.members||[]).map(function(uid){
    var u=userByUid(uid);
    var nm=fbUser&&uid===fbUser.uid?"Você":(u?u.name:((c.memberNames||{})[uid]||"Alguém"));
    return '<div class="hub-row"><span class="avatar small" style="background:'+colorFor(uid)+'">'+
@@ -8881,20 +9086,20 @@ window.groupAction=function(c,k){
  if(k==="theme"){closeOverlays();
   if(typeof openWallpaper==="function")openWallpaper(false);return}
  if(k==="leave"){
-  openHub("Sair do grupo 🚪",'<p>Você vai sair de “'+esc(chatDisplayName(c))+'”.</p>'+
+  openHub(wic("logout") + " Sair do grupo",'<p>Você vai sair de “'+esc(chatDisplayName(c))+'”.</p>'+
   '<div class="sheet-actions"><button class="btn" id="w2LeaveYes" type="button" '+
   'style="color:#f15c6d">Sair do grupo</button></div>',
   function(body){body.querySelector("#w2LeaveYes").addEventListener("click",function(){
    var members=(c.members||[]).filter(function(u){return !fbUser||u!==fbUser.uid});
-   updChat(c,{members:members},"Você saiu do grupo 🚪");
+   updChat(c,{members:members},"Você saiu do grupo");
    closeOverlays();renderAll(true)})});return}
  if(k==="report"){
-  openHub("Denunciar grupo 🚫",
+  openHub(wic("flag") + " Denunciar grupo",
   '<p class="muted">Conta o que aconteceu. O criador do WispChat recebe o aviso.</p>'+
   '<textarea class="bio" id="w2ReportText" maxlength="300" placeholder="Motivo da denúncia"></textarea>'+
   '<div class="sheet-actions"><button class="btn primary" id="w2ReportSend" type="button">Denunciar</button></div>',
   function(body){body.querySelector("#w2ReportSend").addEventListener("click",function(){
-   closeOverlays();toast("Denúncia enviada. Obrigado por avisar 🚫")})});return}
+   closeOverlays();toast("Denúncia enviada. Obrigado por avisar")})});return}
 };
 })();
 </script>
