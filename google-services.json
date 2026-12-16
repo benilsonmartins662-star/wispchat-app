@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "596126665496",
+    "project_id": "ackerman-chat-9cd5f",
+    "storage_bucket": "ackerman-chat-9cd5f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596126665496:android:7f8066268a4317a7ca2c6d",
+        "android_client_info": {
+          "package_name": "com.wispchat.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAobDIlzsHisPotYFb1G3NqlwlBxbUdDks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
