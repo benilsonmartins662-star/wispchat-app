@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="wisp-version" content="3.0" />
+    <meta name="wisp-version" content="3.4" />
     <link rel="icon" href="data:," />
     <title>WispChat</title>
     <style>
@@ -269,6 +269,17 @@
       .credits-box{text-align:center;padding:.6rem 0 .2rem}
       .credits-box .crown{font-size:2.6rem;line-height:1.1}
       .credits-box .big{font-size:1.35rem;font-weight:800;margin:.3rem 0 .1rem}
+      /* Tela Sobre do criador: cabecalho com logo + linhas de informacao,
+         sem coroa gigante nem frases genericas. */
+      #creditsOverlay .about-head{display:flex;align-items:center;gap:.9rem;margin:.2rem 0 .9rem}
+      #creditsOverlay .about-logo{width:4rem;height:4rem;border-radius:1rem;object-fit:cover;flex:0 0 auto;background:#0d111c}
+      #creditsOverlay .about-name{font-size:1.25rem;font-weight:800;margin:0;line-height:1.2}
+      #creditsOverlay .about-ver{color:var(--muted);font-size:.9rem;margin:.15rem 0 0}
+      #creditsOverlay .about-rows{border-top:1px solid var(--line)}
+      #creditsOverlay .about-row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+      #creditsOverlay .about-row span:first-child{color:var(--muted)}
+      #creditsOverlay .about-row span:last-child{font-weight:600;text-align:right}
+      #creditsOverlay .about-note{color:var(--muted);font-size:.88rem;margin:.9rem 0 0}
       .user-pick .grow{flex:1;min-width:0}
       .user-pick .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .mini-btn{
@@ -892,42 +903,37 @@
         </div>
 
         <nav class="dropdown" id="dotsMenu" aria-label="Menu do aplicativo">
-          <button type="button" id="menuNewGroup"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Novo grupo</span></button>
-          <button type="button" id="menuBroadcast"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span>Transmissões<span class="sub">Mandar a mesma mensagem pra várias conversas</span></span></button>
-          <button type="button" id="menuCommunities"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Comunidades<span class="sub">Seus grupos num lugar só</span></span></button>
-          <button type="button" id="menuLists"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span>Listas<span class="sub">Organizar conversas do seu jeito</span></span></button>
-          <button type="button" id="menuDevices"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><span>Dispositivos conectados</span></button>
-          <button type="button" id="menuFavorites"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span>Favoritas</span></button>
-          <button type="button" id="menuMarkRead"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 13 6 17 11 12"/><polyline points="11 13 15 17 22 10"/></svg></span><span>Marcar tudo como lido</span></button>
-          <button type="button" id="menuEvents"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Eventos</span></button>
-          <button type="button" id="menuPix"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 9-8 9-8-9z"/></svg></span><span>Pagamentos (Pix)<span class="sub">Sua chave Pix pra compartilhar</span></span></button>
-          <button type="button" id="menuProfile">
-            <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.31 0-10 1.67-10 5v3h20v-3c0-3.33-6.69-5-10-5z"/></svg>
-            <span>Meu perfil<span class="sub">Foto de perfil, nome e bio</span></span>
-          </button>
+          <button type="button" id="menuNewGroup"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="newGroup">Novo grupo</span></button>
+          <button type="button" id="menuBroadcast"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span><span><span data-i18n="broadcast">Transmissões</span><span class="sub" data-i18n="broadcastSub">Mandar a mesma mensagem pra várias conversas</span></span></button>
+          <button type="button" id="menuCommunities"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><span data-i18n="communities">Comunidades</span><span class="sub" data-i18n="communitiesSub">Seus grupos num lugar só</span></span></button>
+          <button type="button" id="menuLists"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span><span><span data-i18n="lists">Listas</span><span class="sub" data-i18n="listsRowSub">Organizar conversas do seu jeito</span></span></button>
+          <button type="button" id="menuDevices"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg></span><span data-i18n="devices">Dispositivos conectados</span></button>
+          <button type="button" id="menuFavorites"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span data-i18n="favorites">Favoritas</span></button>
+          <button type="button" id="menuMarkRead"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 13 6 17 11 12"/><polyline points="11 13 15 17 22 10"/></svg></span><span data-i18n="markRead">Marcar tudo como lido</span></button>
+          <button type="button" id="menuEvents"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="events">Eventos</span></button>
           <button type="button" id="menuStatus">
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm1-13h-2v6l5.2 3.1 1-1.7-4.2-2.5V7z"/></svg>
-            <span>Status<span class="sub">Ver e postar na aba Atualizações</span></span>
+            <span><span data-i18n="status">Status</span><span class="sub" data-i18n="statusMSub">Ver e postar na aba Atualizações</span></span>
           </button>
           <button type="button" id="menuWallpaper">
             <svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5L19 18H5l3.5-4.5z"/></svg>
-            <span>Papel de parede<span class="sub">Fundo das conversas</span></span>
+            <span><span data-i18n="wallpaper">Papel de parede</span><span class="sub" data-i18n="wallpaperMSub">Fundo das conversas</span></span>
           </button>
           <button type="button" id="menuCredits">
             <svg viewBox="0 0 24 24"><path d="M5 16 3 6l5.5 4L12 4l3.5 6L21 6l-2 10H5zm14 3c0 .55-.45 1-1 1H6c-.55 0-1-.45-1-1v-1h14v1z"/></svg>
-            <span>Créditos do criador<span class="sub">Quem fez o WispChat</span></span>
+            <span><span data-i18n="creditsRow">Créditos do criador</span><span class="sub" data-i18n="creditsRowSub">Quem fez o WispChat</span></span>
           </button>
           <button type="button" id="menuCeo" style="display:none">
             <svg viewBox="0 0 24 24"><path d="M12 1 9 9H2l5.6 4.1L5.5 21 12 16.8 18.5 21l-2.1-7.9L22 9h-7l-3-8z"/></svg>
-            <span>Painel do CEO <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg><span class="sub">Só você tem esse poder, Benny</span></span>
+            <span><span data-i18n="ceoRow">Painel do CEO</span> <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg><span class="sub" data-i18n="ceoRowSub">Só você tem esse poder, Benny</span></span>
           </button>
           <button type="button" id="menuSettings">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.49.49 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.47-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.03 7.03 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.84a.48.48 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.14.24.42.34.59.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7.03 7.03 0 0 0 1.62-.94l2.39.96c.22.1.49 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
-            <span>Configurações<span class="sub">Conta, privacidade, tema e mais</span></span>
+            <span><span data-i18n="settings">Configurações</span><span class="sub" data-i18n="settingsMSub">Conta, privacidade, tema e mais</span></span>
           </button>
           <button type="button" id="menuHelp">
             <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92A3.99 3.99 0 0 0 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26A2 2 0 1 0 10 9H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg>
-            <span>Ajuda</span>
+            <span data-i18n="helpRow">Ajuda</span>
           </button>
           <button type="button" id="menuAuth">
             <svg viewBox="0 0 24 24"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5-5-5zM4 5h8V3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8v-2H4V5z"/></svg>
@@ -945,7 +951,7 @@
           <div class="search-wrap">
             <div class="search">
               <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg>
-              <input id="searchInput" type="search" placeholder="Pesquisar…" aria-label="Pesquisar conversa" />
+              <input id="searchInput" type="search" placeholder="Pesquisar…" data-i18n-ph="searchChats" data-i18n-aria="searchChats" aria-label="Pesquisar conversa" />
             </div>
           </div>
 
@@ -960,51 +966,51 @@
         </div>
 
         <div class="pane-view updates-view" id="updatesView" hidden>
-          <div class="updates-head" style="display:flex;align-items:center;gap:.3rem"><h2 style="flex:1">Atualizações</h2><button class="icon-btn" id="updatesSearchBtn" type="button" aria-label="Pesquisar status"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button><button class="icon-btn" id="updatesMenuBtn" type="button" aria-label="Opções de Atualizações"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></button></div>
+          <div class="updates-head" style="display:flex;align-items:center;gap:.3rem"><h2 style="flex:1" data-i18n="updates">Atualizações</h2><button class="icon-btn" id="updatesSearchBtn" type="button" aria-label="Pesquisar status"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button><button class="icon-btn" id="updatesMenuBtn" type="button" aria-label="Opções de Atualizações"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/></svg></button></div>
           <div class="status-sec-head">
-            <h3>Status</h3>
+            <h3 data-i18n="statusSec">Status</h3>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/></svg>
           </div>
           <div class="status-cards" id="statusRow" aria-label="Status dos amigos"></div>
           <div class="status-hint" id="statusHint"></div>
           <div class="status-actions" aria-label="Adicionar status">
-            <button type="button" id="addStatusOpenBtn">＋ Adicionar status</button>
-            <button type="button" id="statusPrivacyQuickBtn"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Privacidade do Status</button>
+            <button type="button" id="addStatusOpenBtn"><span data-i18n="addStatusBtn">＋ Adicionar status</span></button>
+            <button type="button" id="statusPrivacyQuickBtn"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="statusPrivacyBtn">Privacidade do Status</span></button>
           </div>
         </div>
 
         <div class="pane-view scroll-view" id="callsView" hidden>
-          <div class="view-head"><h2>Ligações</h2></div>
-          <p class="empty-note" style="text-align:left;padding:.2rem 1rem">Toca no telefone ou na câmera pra ligar. A outra pessoa precisa estar com o WispChat aberto.</p>
-          <h3 class="sec-title">Nova ligação</h3>
+          <div class="view-head"><h2 data-i18n="calls">Ligações</h2></div>
+          <p class="empty-note" style="text-align:left;padding:.2rem 1rem" data-i18n="callsHint">Toca no telefone ou na câmera pra ligar. A outra pessoa precisa estar com o WispChat aberto.</p>
+          <h3 class="sec-title" data-i18n="callsNew">Nova ligação</h3>
           <div id="callPeople"></div>
-          <h3 class="sec-title">Histórico</h3>
+          <h3 class="sec-title" data-i18n="callsHistory">Histórico</h3>
           <div id="callHistory"></div>
         </div>
 
         <div class="pane-view scroll-view" id="toolsView" hidden>
-          <div class="view-head"><h2>Ferramentas</h2></div>
+          <div class="view-head"><h2 data-i18n="tools">Ferramentas</h2></div>
           <div class="tools-grid" id="toolsGrid"></div>
-          <h3 class="sec-title">Do seu jeito</h3>
+          <h3 class="sec-title" data-i18n="toolsYours">Do seu jeito</h3>
           <div id="toolsList"></div>
         </div>
 
         <nav class="tab-bar" aria-label="Abas do WispChat">
           <button type="button" class="tab-btn active" id="tabChats" aria-pressed="true">
             <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-9 9H7V9h4v2zm6 0h-4V9h4v2zM7 13h10v2H7v-2z"/></svg><i class="tab-badge" id="chatsBadge" hidden></i></span>
-            Conversas
+            <span data-i18n="tabChats">Conversas</span>
           </button>
           <button type="button" class="tab-btn" id="tabCalls" aria-pressed="false">
             <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></span>
-            Ligações
+            <span data-i18n="tabCalls">Ligações</span>
           </button>
           <button type="button" class="tab-btn" id="tabUpdates" aria-pressed="false">
             <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2A6.8 6.8 0 1 1 5.2 12 6.8 6.8 0 0 1 12 5.2zm0 3a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6z"/></svg><i class="tab-badge" id="updatesBadge" hidden></i></span>
-            Atualizações
+            <span data-i18n="tabUpdates">Atualizações</span>
           </button>
           <button type="button" class="tab-btn" id="tabTools" aria-pressed="false">
             <span class="tab-ico"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg></span>
-            Ferramentas
+            <span data-i18n="tabTools">Ferramentas</span>
           </button>
         </nav>
 
@@ -1059,7 +1065,7 @@
               <svg viewBox="0 0 24 24"><path d="M11.99 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 13.5a4.9 4.9 0 0 0 7 0h-7zM9 9.5A1.5 1.5 0 1 1 10.5 11 1.5 1.5 0 0 1 9 9.5zm6 0A1.5 1.5 0 1 1 16.5 11 1.5 1.5 0 0 1 15 9.5z"/></svg>
             </button>
             <label class="sr-only" for="msgInput">Escreva uma mensagem</label>
-            <textarea id="msgInput" rows="1" placeholder="Mensagem"></textarea>
+            <textarea id="msgInput" rows="1" placeholder="Mensagem" data-i18n-ph="msgPh"></textarea>
             <button class="icon-btn" id="attachBtn" aria-label="Anexar">
               <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1.5 1.5 0 0 1-3 0V6H9v9.5a3 3 0 0 0 6 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6h-1.5z"/></svg>
             </button>
@@ -1116,7 +1122,7 @@
     <!-- Ajuda -->
     <div class="overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
       <div class="sheet">
-        <h2 id="helpTitle">Como funciona?</h2>
+        <h2 id="helpTitle" data-i18n="helpTitle">Como funciona?</h2>
         <p><strong>Pra entrar:</strong> só e-mail e senha. Quem é novo toca em “Sou novo aqui”, escolhe um nome e cria a conta. Não precisa colar chave nenhuma — ela já está dentro do aplicativo.</p>
         <ol>
           <li>Toca numa conversa e manda mensagem, emoji ou foto.</li>
@@ -1128,13 +1134,13 @@
           <li>Figurinha: toca no botão de emoji da barra, depois em “Figurinhas”. Dá pra criar a sua de uma foto ou de uma frase (brat).</li>
           <li>Cria conversa nova e grupo no botão verde.</li>
           <li><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg> <strong>Arrasta uma mensagem pro lado</strong> pra responder citando ela, igual no WhatsApp. Tocar numa mensagem abre as reações ❤️.</li>
-          <li>Nos <strong>três pontinhos ⋮</strong> no topo da lista ficam seu <strong>perfil</strong> (foto, nome e bio) e os <strong>créditos do criador</strong>.</li>
+          <li>O seu <strong>perfil</strong> (foto, nome e bio) fica no topo de <strong>Configurações</strong> — toca no seu nome ou na sua foto. Os <strong>créditos do criador</strong> ficam no menu ⋮ no topo da lista.</li>
         </ol>
         <p class="muted">O WispChat foi criado pelo <strong>Benny</strong>, o CEO do aplicativo <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg>. Só ele tem poderes de administração — todo mundo usa o chat normalmente, igual no WhatsApp.</p>
         <p class="muted">Se você abrir esta página no Chrome do celular, dá pra tocar nos três pontinhos do Chrome e em “Adicionar à tela inicial” — ela fica com ícone na tela, igual um aplicativo.</p>
         <p class="muted"><strong>Recebeu o arquivo pelo WhatsApp?</strong> Não entra por dentro do visualizador do WhatsApp, porque lá o login fica bloqueado. Toca nos três pontinhos ⋮ do arquivo, em “Abrir com”, e escolhe o Chrome. Se não tiver essa opção, salva o arquivo e abre ele pela pasta Downloads escolhendo o Chrome.</p>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Entendi</button>
+          <button class="btn primary" data-close type="button" data-i18n="understand">Entendi</button>
         </div>
       </div>
     </div>
@@ -1176,7 +1182,7 @@
           <button class="type-btn" id="typeGroup" aria-pressed="false" type="button">Grupo</button>
         </div>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Cancelar</button>
+          <button class="btn" data-close type="button" data-i18n="cancel">Cancelar</button>
           <button class="btn primary" id="createBtn" type="button">Criar</button>
         </div>
       </div>
@@ -1208,7 +1214,7 @@
           Limpar esta conversa
         </button>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Fechar</button>
+          <button class="btn primary" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1217,33 +1223,31 @@
     <!-- Meu perfil -->
     <div class="overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
       <div class="sheet">
-        <h2 id="profileTitle">Editar perfil</h2>
+        <h2 id="profileTitle" data-i18n="editProfile">Editar perfil</h2>
         <div class="profile-preview">
           <span class="avatar" id="profilePreview" style="background:#111b21" aria-hidden="true">B</span>
           <span id="profileCeoBadge"></span>
           <div class="type-row" style="width:100%">
-            <button class="btn" id="changePhotoBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Trocar foto</button>
-            <button class="btn" id="removePhotoBtn" type="button">Remover foto</button>
+            <button class="btn" id="changePhotoBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> <span data-i18n="changePhoto">Trocar foto</span></button>
+            <button class="btn" id="removePhotoBtn" type="button" data-i18n="removePhoto">Remover foto</button>
           </div>
           <input type="file" id="profileFileInput" accept="image/*" class="sr-only" aria-label="Escolher foto de perfil" />
         </div>
-        <label for="profileNameInput">Seu nome</label>
+        <label for="profileNameInput" data-i18n="yourName">Seu nome</label>
         <input type="text" id="profileNameInput" placeholder="Ex.: Benny" maxlength="40" autocomplete="name" />
-        <label for="profileUsernameInput">Nome de usuário (@)</label>
+        <label for="profileUsernameInput" data-i18n="username">Nome de usuário (@)</label>
         <input type="text" id="profileUsernameInput" placeholder="Ex.: benny" maxlength="24" autocomplete="username" />
-        <label for="profileBioInput">Bio (recado)</label>
+        <label for="profileBioInput" data-i18n="bio">Bio (recado)</label>
         <textarea class="bio" id="profileBioInput" maxlength="140" placeholder="Ex.: Criador do WispChat"></textarea>
-        <label for="profilePixInput">Pix (chave pra receber)</label>
-        <input type="text" id="profilePixInput" placeholder="Ex.: seu e-mail ou celular" maxlength="80" autocomplete="off" />
-        <label for="profileAddressInput">Endereço</label>
+        <label for="profileAddressInput" data-i18n="address">Endereço</label>
         <input type="text" id="profileAddressInput" placeholder="Ex.: sua cidade, UF" maxlength="90" autocomplete="off" />
-        <label for="profileHoursInput">Horário</label>
+        <label for="profileHoursInput" data-i18n="hours">Horário</label>
         <input type="text" id="profileHoursInput" placeholder="Ex.: Aberta 24 horas" maxlength="60" autocomplete="off" />
         <p class="muted" id="profileEmail"></p>
         <p class="form-error" id="profileError" role="alert"></p>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Cancelar</button>
-          <button class="btn primary" id="saveProfileBtn" type="button">Salvar perfil</button>
+          <button class="btn" data-close type="button" data-i18n="cancel">Cancelar</button>
+          <button class="btn primary" id="saveProfileBtn" type="button" data-i18n="saveProfile">Salvar perfil</button>
         </div>
       </div>
     </div>
@@ -1251,17 +1255,22 @@
     <!-- Créditos do criador -->
     <div class="overlay" id="creditsOverlay" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
       <div class="sheet">
-        <div class="credits-box">
-          <div class="crown" aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg></div>
-          <h2 id="creditsTitle" style="margin:.2rem 0">WispChat</h2>
-          <p class="muted">Criado e comandado por</p>
-          <p class="big">Benny</p>
-          <p><span class="ceo-badge"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg> CEO e criador</span></p>
-          <p class="muted">O Benny é o dono e o CEO deste aplicativo. Só ele tem poderes de administração aqui dentro — todo mundo usa o chat normalmente, igual no WhatsApp.</p>
-          <p class="muted">Feito com carinho pra conversar com os amigos.</p>
+        <div class="about-head">
+          <img class="about-logo" id="creditsLogoImg" src="" alt="Logotipo do WispChat" />
+          <div>
+            <h2 id="creditsTitle" class="about-name">WispChat</h2>
+            <p class="about-ver"><span data-i18n="aboutVersion">Versão</span> <span id="creditsVersion">3.4</span></p>
+          </div>
         </div>
+        <div class="about-rows">
+          <div class="about-row"><span data-i18n="aboutCreator">Criador</span><span>Benny</span></div>
+          <div class="about-row"><span data-i18n="aboutRole">Cargo</span><span data-i18n="aboutCeoRole">CEO e criador</span></div>
+          <div class="about-row"><span data-i18n="aboutApp">Aplicativo</span><span data-i18n="aboutMessages">Mensagens</span></div>
+          <div class="about-row"><span data-i18n="aboutLaunch">Lançamento</span><span data-i18n="aboutLaunchDate">Dezembro de 2026</span></div>
+        </div>
+        <p class="about-note" data-i18n="aboutNote">O WispChat é o aplicativo de mensagens do Benny. Só ele tem poderes de administração; todo mundo usa o chat normalmente.</p>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Fechar</button>
+          <button class="btn primary" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1284,7 +1293,7 @@
         <h3><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Seus outros poderes</h3>
         <p class="muted">Você também pode apagar qualquer mensagem (toca nela e no ícone da lixeira) e apagar qualquer conversa pra todo mundo (três pontinhos dentro da conversa).</p>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Fechar</button>
+          <button class="btn primary" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1303,7 +1312,7 @@
         <p class="muted">Toca numa pessoa pra ver o perfil, a bio, se está online — e conversar no privado.</p>
         <div id="groupMembers"></div>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Fechar</button>
+          <button class="btn primary" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1325,7 +1334,7 @@
         </div>
         <div class="sheet-actions" style="margin-top:.5rem">
           <button class="btn" id="contactStatusBtn" type="button" style="display:none"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="12" r="3.5"/></svg> Ver status</button>
-          <button class="btn" data-close type="button">Fechar</button>
+          <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1370,7 +1379,7 @@
         </button>
         <p class="form-error" id="statusError" role="alert"></p>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Cancelar</button>
+          <button class="btn" data-close type="button" data-i18n="cancel">Cancelar</button>
           <button class="btn primary" id="statusPostBtn" type="button">Postar status</button>
         </div>
       </div>
@@ -1428,20 +1437,26 @@
     <!-- Papel de parede -->
     <div class="overlay" id="wallpaperOverlay" role="dialog" aria-modal="true" aria-labelledby="wallpaperTitle">
       <div class="sheet">
-        <h2 id="wallpaperTitle">Papel de parede</h2>
+        <h2 id="wallpaperTitle" data-i18n="wallpaperTitle">Papel de parede</h2>
         <p class="muted" id="wallpaperHint">Escolhe o fundo da conversa.</p>
         <div class="type-row" role="group" aria-label="Onde aplicar o papel de parede">
-          <button class="type-btn" id="wallScopeChat" type="button" aria-pressed="true">Só esta conversa</button>
-          <button class="type-btn" id="wallScopeAll" type="button" aria-pressed="false">Todas as conversas</button>
+          <button class="type-btn" id="wallScopeChat" type="button" aria-pressed="true" data-i18n="wallChatOnly">Só esta conversa</button>
+          <button class="type-btn" id="wallScopeAll" type="button" aria-pressed="false" data-i18n="wallAll">Todas as conversas</button>
+        </div>
+        <p class="muted" style="margin:.9rem 0 .4rem" data-i18n="wallSizeLabel">Tamanho do papel de parede</p>
+        <div class="type-row" role="group" aria-label="Tamanho do papel de parede">
+          <button class="type-btn" id="wallSizeCover" type="button" aria-pressed="true" data-i18n="wallCover">Preencher</button>
+          <button class="type-btn" id="wallSizeContain" type="button" aria-pressed="false" data-i18n="wallContain">Ajustar</button>
+          <button class="type-btn" id="wallSizeRepeat" type="button" aria-pressed="false" data-i18n="wallRepeat">Repetir</button>
         </div>
         <div class="wall-grid" id="wallGrid"></div>
         <input type="file" id="wallFileInput" accept="image/*" class="sr-only" aria-label="Escolher foto pro papel de parede" />
         <div class="sheet-actions">
           <button class="btn" id="wallPhotoBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg> Foto da galeria</button>
-          <button class="btn" id="wallRemoveBtn" type="button">Voltar ao padrão</button>
+          <button class="btn" id="wallRemoveBtn" type="button" data-i18n="wallDefault">Voltar ao padrão</button>
         </div>
         <div class="sheet-actions">
-          <button class="btn primary" data-close type="button">Pronto</button>
+          <button class="btn primary" data-close type="button" data-i18n="done">Pronto</button>
         </div>
       </div>
     </div>
@@ -1451,18 +1466,18 @@
       <div class="sheet">
         <h2 id="authTitle">WispChat</h2>
         <div class="type-row" role="group" aria-label="Você já tem conta?">
-          <button class="type-btn" id="authTabLogin" type="button" aria-pressed="true">Já tenho conta</button>
-          <button class="type-btn" id="authTabSignup" type="button" aria-pressed="false">Sou novo aqui</button>
+          <button class="type-btn" id="authTabLogin" type="button" aria-pressed="true" data-i18n="haveAccount">Já tenho conta</button>
+          <button class="type-btn" id="authTabSignup" type="button" aria-pressed="false" data-i18n="newHere">Sou novo aqui</button>
         </div>
         <div id="authNameRow" style="display:none">
-          <label for="authName">Seu nome</label>
-          <input type="text" id="authName" placeholder="Ex.: Benny" maxlength="40" autocomplete="name" />
+          <label for="authName" data-i18n="yourName">Seu nome</label>
+          <input type="text" id="authName" placeholder="Ex.: Benny" data-i18n-ph="authNamePh" maxlength="40" autocomplete="name" />
         </div>
-        <label for="authEmail">E-mail</label>
-        <input type="email" id="authEmail" placeholder="seu@email.com" autocomplete="email" />
-        <label for="authPass">Senha</label>
+        <label for="authEmail" data-i18n="email">E-mail</label>
+        <input type="email" id="authEmail" placeholder="seu@email.com" data-i18n-ph="authEmailPh" autocomplete="email" />
+        <label for="authPass" data-i18n="password">Senha</label>
         <div class="pass-wrap">
-          <input type="password" id="authPass" placeholder="Pelo menos 6 letras ou números" autocomplete="current-password" />
+          <input type="password" id="authPass" placeholder="Pelo menos 6 letras ou números" data-i18n-ph="authPassPh" autocomplete="current-password" />
           <button class="pass-toggle" id="showPassBtn" type="button" aria-pressed="false">Mostrar senha</button>
         </div>
         <div class="viewer-box" id="viewerBox" style="display:none">
@@ -1478,7 +1493,7 @@
           <button class="btn primary" id="authSubmitBtn" type="button">Entrar</button>
         </div>
         <div class="sheet-actions" id="forgotRow" style="margin-top:.4rem">
-          <button class="btn ghost" id="forgotBtn" type="button">Esqueci minha senha</button>
+          <button class="btn ghost" id="forgotBtn" type="button" data-i18n="forgotPass">Esqueci minha senha</button>
         </div>
         <p class="muted" style="text-align:center;margin-top:1rem">WispChat · criado pelo <strong>Benny</strong> <span class="ceo-badge"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg> CEO</span></p>
       </div>
@@ -1488,13 +1503,13 @@
     <!-- Criar figurinha de frase (brat) -->
     <div class="overlay" id="bratOverlay" role="dialog" aria-modal="true" aria-labelledby="bratTitle">
       <div class="sheet">
-        <h2 id="bratTitle">Figurinha de frase</h2>
+        <h2 id="bratTitle" data-i18n="stickerPhrase">Figurinha de frase</h2>
         <div class="sticker brat-preview" id="bratPreview">oi 👍</div>
-        <label for="bratInput">Sua frase</label>
+        <label for="bratInput" data-i18n="bratLabel">Sua frase</label>
         <input type="text" id="bratInput" placeholder="Ex.: oi 👍" maxlength="60" />
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Cancelar</button>
-          <button class="btn primary" id="bratCreateBtn" type="button">Criar e mandar</button>
+          <button class="btn" data-close type="button" data-i18n="cancel">Cancelar</button>
+          <button class="btn primary" id="bratCreateBtn" type="button" data-i18n="bratCreate">Criar e mandar</button>
         </div>
       </div>
     </div>
@@ -1502,10 +1517,10 @@
     <!-- Configurações, igual no WhatsApp -->
     <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="sheet">
-        <h2 id="settingsTitle">Configurações</h2>
+        <h2 id="settingsTitle" data-i18n="settings">Configurações</h2>
         <div class="panel-search" style="margin:0 0 .6rem;max-width:none">
           <span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-          <input id="settingsSearch" type="search" placeholder="Pesquisar nas configurações" aria-label="Pesquisar nas configurações" />
+          <input id="settingsSearch" type="search" placeholder="Pesquisar nas configurações" data-i18n-ph="settingsSearch" aria-label="Pesquisar nas configurações" />
         </div>
         <button type="button" class="set-profile" id="setProfileBtn">
           <span class="avatar" id="setAvatar" style="background:#111b21" aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
@@ -1517,7 +1532,7 @@
         </button>
         <div id="settingsList"></div>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Fechar</button>
+          <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1531,7 +1546,7 @@
         <h3 id="privacyPeopleTitle" hidden>Escolher pessoas</h3>
         <div id="privacyPeople"></div>
         <div class="sheet-actions">
-          <button class="btn primary" id="privacyDoneBtn" type="button">Pronto</button>
+          <button class="btn primary" id="privacyDoneBtn" type="button" data-i18n="done">Pronto</button>
         </div>
       </div>
     </div>
@@ -1557,35 +1572,35 @@
     <!-- Adicionar status, igual no vídeo: Texto, Layout, Voz, Imagens de IA + Recentes -->
     <div class="overlay" id="addStatusOverlay" role="dialog" aria-modal="true" aria-labelledby="addStatusTitle">
       <div class="sheet">
-        <h2 id="addStatusTitle">Adicionar status</h2>
+        <h2 id="addStatusTitle" data-i18n="addStatus">Adicionar status</h2>
         <div class="add-status-row">
-          <button type="button" id="statusAddText"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span>Texto</button>
-          <button type="button" id="statusAddLayout"><span class="round-ico">▦</span>Layout</button>
-          <button type="button" id="statusAddVoice"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span>Voz</button>
-          <button type="button" id="statusAddAi"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8 4.8 1.9-4.8 1.9L12 16.4l-1.9-4.8-4.8-1.9 4.8-1.9L12 3z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></span>Imagens de IA</button>
+          <button type="button" id="statusAddText"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span><span data-i18n="statusText">Texto</span></button>
+          <button type="button" id="statusAddLayout"><span class="round-ico">▦</span><span data-i18n="statusLayout">Layout</span></button>
+          <button type="button" id="statusAddVoice"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></span><span data-i18n="statusVoice">Voz</span></button>
+          <button type="button" id="statusAddAi"><span class="round-ico"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.8 4.8 1.9-4.8 1.9L12 16.4l-1.9-4.8-4.8-1.9 4.8-1.9L12 3z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></span><span data-i18n="statusAi">Imagens de IA</span></button>
         </div>
-        <h3>Recentes</h3>
+        <h3 data-i18n="statusRecent">Recentes</h3>
         <div class="recent-grid">
           <button type="button" id="statusAddCamera" class="recent-tile"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Câmera</button>
           <button type="button" id="statusAddPhoto" class="recent-tile"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Galeria</button>
           <button type="button" id="statusAddVideo" class="recent-tile"><span aria-hidden="true"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></span>Vídeo</button>
         </div>
-        <p class="muted">Layout monta um status com várias fotos. Imagens de IA cria uma arte colorida com a sua frase, aqui no celular.</p>
+        <p class="muted" data-i18n="statusHint">Layout monta um status com várias fotos. Imagens de IA cria uma arte colorida com a sua frase, aqui no celular.</p>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Fechar</button>
+          <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
         <input type="file" id="statusLayoutInput" accept="image/*" multiple class="sr-only" aria-label="Escolher fotos pro layout do status" />
         <input type="file" id="statusVideoInput" accept="video/*" capture="environment" class="sr-only" aria-label="Gravar vídeo pro status" />
       </div>
     </div>
 
-    <!-- Tela genérica: comunidades, listas, dispositivos, eventos, Pix, transmissão -->
+    <!-- Tela genérica: comunidades, listas, dispositivos, eventos, transmissão -->
     <div class="overlay" id="hubOverlay" role="dialog" aria-modal="true" aria-labelledby="hubTitle">
       <div class="sheet">
         <h2 id="hubTitle">WispChat</h2>
         <div id="hubBody"></div>
         <div class="sheet-actions">
-          <button class="btn" data-close type="button">Fechar</button>
+          <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
     </div>
@@ -1618,6 +1633,16 @@
     <script>
       "use strict";
       var $ = function (id) { return document.getElementById(id); };
+      /* Logo oficial na tela Sobre: reaproveita a imagem da splash, sem
+         duplicar o arquivo dentro da pagina. */
+      (function () {
+        try {
+          var sp = document.querySelector("#splash img");
+          var logo = document.getElementById("creditsLogoImg");
+          if (sp && logo && sp.getAttribute("src")) logo.src = sp.getAttribute("src");
+          else if (logo) logo.style.display = "none";
+        } catch (e) {}
+      })();
       var app = $("app"), chatListEl = $("chatList"), messagesEl = $("messages");
       var msgInput = $("msgInput"), toastEl = $("toast");
 
@@ -1665,7 +1690,6 @@
         'pause': '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
         'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
         'pin': '<path d="M9 4h6"/><path d="M10 4v5.5L7.5 13h9L14 9.5V4"/><path d="M12 13v8"/>',
-        'pix': '<path d="M12 3l8 9-8 9-8-9z"/>',
         'plus': '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
         'poll': '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
         'refresh': '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
@@ -1780,7 +1804,7 @@
         return h;
       }
       var fbUser = null, myName = "Benny", myBio = "", myPhoto = "";
-      var myPix = "", myAddress = "", myHours = "";
+      var myAddress = "", myHours = "";
       var realUsers = [], pendingOpenId = null, messagesChatId = null, pendingName = null;
       var unsubChats = null, unsubUsers = null, unsubMessages = null;
       var unsubMe = null, unsubAnnounce = null;
@@ -1981,6 +2005,72 @@
           } catch (e) {}
         }, { passive: true });
       })();
+
+
+      /* ---------- Push com o app fechado (FCM) + silêncio sincronizado ----------
+         O servidor (Cloud Function do Trabalhador B) lê users/{uid}.fcmTokens[]
+         pra mandar o push quando chega mensagem com o app fechado, e respeita
+         users/{uid}.mutedChats[] e users/{uid}.notifsEnabled. Por isso o app
+         grava o token com arrayUnion e espelha o silêncio no Firestore.
+         Sem o plugin (@capacitor/push-notifications), sem login ou sem o
+         google-services.json no projeto Android, tudo cai no silêncio e o
+         app continua funcionando normal — só não chega push com ele fechado. */
+      function syncNotifPrefsToServer() {
+        try {
+          if (typeof mode === "undefined" || mode !== "real" || !fbUser || !window.firebase) return;
+          firebase.firestore().collection("users").doc(fbUser.uid).set({
+            mutedChats: prefList("mutedChats"),
+            notifsEnabled: prefs.notifs !== false
+          }, { merge: true }).catch(function () {});
+        } catch (e) {}
+      }
+      function saveFcmToken(token) {
+        try {
+          if (!token) return;
+          prefs.fcmToken = token; savePrefs(prefs);
+          if (typeof mode === "undefined" || mode !== "real" || !fbUser || !window.firebase) return;
+          firebase.firestore().collection("users").doc(fbUser.uid).set({
+            fcmTokens: firebase.firestore.FieldValue.arrayUnion(token)
+          }, { merge: true }).catch(function () {});
+        } catch (e) {}
+      }
+      var __pushSetupDone = false;
+      function setupPushNotifications() {
+        if (__pushSetupDone) return;
+        try {
+          var PN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.PushNotifications;
+          if (!PN || !PN.addListener || !PN.requestPermissions) return;
+          __pushSetupDone = true;
+          PN.addListener("registration", function (tok) {
+            if (tok && tok.value) saveFcmToken(tok.value);
+          });
+          PN.addListener("registrationError", function () {});
+          PN.addListener("pushNotificationReceived", function (n) {
+            try {
+              var data = (n && n.notification && n.notification.data) || {};
+              if (data.chatId && chatById(data.chatId)) {
+                var c = chatById(data.chatId);
+                var body = (n.notification && (n.notification.body || n.notification.title)) || "Nova mensagem";
+                notifyMessage(c, body);
+              }
+            } catch (e) {}
+          });
+          PN.addListener("pushNotificationActionPerformed", function (action) {
+            try {
+              var data = (action && action.notification && action.notification.data) || {};
+              if (data.chatId && chatById(data.chatId)) {
+                closeOverlays(); showTab("chats"); openChat(data.chatId);
+              }
+            } catch (e) {}
+          });
+          PN.requestPermissions().then(function (res) {
+            if (res && res.receive === "granted") PN.register().catch(function () {});
+          }).catch(function () {});
+          /* Se o token já estava guardado (registrado antes do login),
+             grava agora que pode ter usuário. */
+          if (prefs.fcmToken) saveFcmToken(prefs.fcmToken);
+        } catch (e) {}
+      }
 
       /* ---------- Lista ---------- */
       function lastPreview(chat) {
@@ -2372,7 +2462,7 @@
           el.addEventListener("click", function (e) {
             e.stopPropagation();
             var uid = el.getAttribute("data-avatar");
-            if (uid === "me") { if (mode === "real") openProfile(); return; }
+            if (uid === "me" && typeof fbUser !== "undefined" && fbUser) uid = fbUser.uid;
             openContactProfile(uid);
           });
         });
@@ -3095,7 +3185,7 @@
       $("videoBtn").addEventListener("click", function () { startCallFromChat("video"); });
 
       /* ---------- Folhas ---------- */
-      function openOverlay(id) { if (!$(id).classList.contains("open")) navPush({ t: "ov", id: id }); $(id).classList.add("open"); }
+      function openOverlay(id) { if (!$(id).classList.contains("open")) navPush({ t: "ov", id: id }); $(id).classList.add("open"); if (typeof applyLang === "function") applyLang(); }
       function closeOverlays() {
         navDiscard(function (e) { return e.t === "ov"; });
         if (typeof statusTimer !== "undefined" && statusTimer) {
@@ -3132,7 +3222,7 @@
         if (open) navPush({ t: "dots" });
         this.setAttribute("aria-expanded", open ? "true" : "false");
         $("menuCeo").style.display = isCEO() ? "" : "none";
-        $("menuAuthLabel").textContent = mode === "real" ? "Sair da conta" : "Entrar";
+        $("menuAuthLabel").textContent = mode === "real" ? t("signOut") : t("signIn");
       });
       document.addEventListener("click", function (e) {
         if (!e.target.closest("#dotsMenu") && !e.target.closest("#dotsBtn")) closeDotsMenu();
@@ -3161,11 +3251,6 @@
           toast("Você saiu da conta. Até logo!");
         } else openAuth();
       });
-      $("menuProfile").addEventListener("click", function () {
-        closeDotsMenu();
-        if (mode !== "real") { toast("Entra primeiro pra montar seu perfil."); openAuth(); return; }
-        openProfile();
-      });
       $("menuCeo").addEventListener("click", function () {
         closeDotsMenu();
         if (!isCEO()) return;
@@ -3190,7 +3275,6 @@
         $("profileNameInput").value = myName;
         $("profileUsernameInput").value = myUsername ? "@" + myUsername : "";
         $("profileBioInput").value = myBio;
-        $("profilePixInput").value = (typeof prefs !== "undefined" && prefs.pixKey) || myPix || "";
         $("profileAddressInput").value = myAddress || "";
         $("profileHoursInput").value = myHours || "Aberta 24 horas";
         $("profileEmail").textContent = fbUser && fbUser.email ? "E-mail: " + fbUser.email : "";
@@ -3249,17 +3333,14 @@
           .replace(/^@+/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 24);
         db.collection("users").doc(fbUser.uid).set({
           name: name, bio: bio, photo: photo, username: username,
-          pix: $("profilePixInput").value.trim(),
           address: $("profileAddressInput").value.trim(),
           hours: $("profileHoursInput").value.trim(),
           email: firebase.firestore.FieldValue.delete(),
           updatedAt: Date.now()
         }, { merge: true }).then(function () {
           myName = name; myBio = bio; myPhoto = photo; myUsername = username; pendingPhoto = null;
-          myPix = $("profilePixInput").value.trim();
           myAddress = $("profileAddressInput").value.trim();
           myHours = $("profileHoursInput").value.trim();
-          if (typeof prefs !== "undefined") { prefs.pixKey = myPix; savePrefs(prefs); }
           if (fbUser.updateProfile) fbUser.updateProfile({ displayName: name }).catch(function () {});
           /* Atualiza o nome nas conversas que já existem */
           return db.collection("chats").where("members", "array-contains", fbUser.uid).get()
@@ -3366,8 +3447,13 @@
           if (c && c.type === "group") openGroupInfo();
           return;
         }
-        if (fbUser && target === fbUser.uid) { openProfile(); return; }
-        var u = userByUid(target);
+        /* Ver o próprio perfil aqui mostra a leitura dele, igual ao de
+           qualquer pessoa. Editar o perfil só em Configurações, no topo. */
+        var u = (fbUser && target === fbUser.uid)
+          ? { uid: fbUser.uid, name: myName, bio: myBio, photo: myPhoto,
+              username: myUsername, hours: myHours, address: myAddress,
+              online: true, lastSeen: 0 }
+          : userByUid(target);
         if (!u) return;
         contactUid = target;
         var photo = safePhoto(u.photo);
@@ -3379,8 +3465,7 @@
         $("contactBio").textContent = (u.bio || "Sem bio ainda.") +
           (u.username ? "\n@" + u.username : "") +
           (u.hours ? "\nHorário: " + u.hours : "") +
-          (u.address ? "\n" + u.address : "") +
-          (u.pix ? "\nPix: " + u.pix : "");
+          (u.address ? "\n" + u.address : "");
         $("contactCeoBadge").innerHTML = isCeoUser(u)
           ? '<span class="ceo-badge">' + wic("crown") + ' CEO e criador do WispChat</span>' : "";
         $("contactStatusBtn").style.display = statusOfUser(target) ? "" : "none";
@@ -3711,9 +3796,8 @@
           row.innerHTML = "";
           if (badge) badge.hidden = true;
           if (hint) {
-            hint.innerHTML = "Entra com e-mail e senha pra ver os status dos amigos " +
-              'e postar o seu, igual no WhatsApp.<br>' +
-              '<button type="button" class="btn primary" id="statusLoginBtn">Entrar</button>';
+            hint.innerHTML = esc(t("statusLoginHint")) + "<br>" +
+              '<button type="button" class="btn primary" id="statusLoginBtn">' + esc(t("signIn")) + "</button>";
             var lb = $("statusLoginBtn");
             if (lb) lb.addEventListener("click", openAuth);
           }
@@ -3738,7 +3822,7 @@
             (safePhoto(myPhoto) ? '<img src="' + esc(myPhoto) + '" alt="" />'
               : esc(initials(myName))) +
             '</span></span><span class="story-plus" aria-hidden="true">+</span></span>' +
-            '<span class="story-name">Seu status</span></button>';
+            '<span class="story-name">' + esc(t("yourStatus")) + '</span></button>';
         }
         html += others.map(statusCardHtml).join("");
         row.innerHTML = html;
@@ -4269,20 +4353,30 @@
         if (chatId && o.chats && o.chats[chatId]) return o.chats[chatId];
         return o.all || null;
       }
+      function wallSizeOf(w) { return (w && w.size) || prefs.wallSize || "cover"; }
       function applyWallpaper() {
         var w = wallpaperFor(activeId);
         messagesEl.classList.toggle("has-wall", !!w);
         messagesEl.style.cssText = "";
         if (!w) return;
+        var size = wallSizeOf(w);
         if (w.kind === "photo" && safePhoto(w.src)) {
           messagesEl.style.backgroundImage =
             'linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),url("' + w.src + '")';
-          messagesEl.style.backgroundSize = "cover";
+          messagesEl.style.backgroundSize = size === "repeat" ? "auto" : size;
+          messagesEl.style.backgroundRepeat = size === "repeat" ? "repeat" : "no-repeat";
           messagesEl.style.backgroundPosition = "center";
         } else if (w.kind === "preset") {
           WALL_PRESETS.forEach(function (p) {
             if (p.id === w.id && p.css) messagesEl.style.cssText = p.css;
           });
+          /* Preencher deixa o desenho do tema como ele é; Ajustar e
+             Repetir mudam como ele ocupa o fundo. */
+          if (size === "contain") messagesEl.style.backgroundSize = "contain";
+          else if (size === "repeat") {
+            messagesEl.style.backgroundSize = "auto";
+            messagesEl.style.backgroundRepeat = "repeat";
+          }
         }
       }
       function currentWallSelection() {
@@ -4294,18 +4388,23 @@
       }
       function paintWallGrid() {
         var cur = currentWallSelection();
+        var sz = wallSizeOf(cur);
+        /* A prévia mostra o tamanho escolhido: Ajustar e Repetir mudam o
+           desenho do quadradinho; Preencher deixa o tema como ele é. */
+        var sizeStyle = sz === "contain" ? ";background-size:contain;background-repeat:no-repeat"
+          : sz === "repeat" ? ";background-size:auto;background-repeat:repeat" : "";
         var html = WALL_PRESETS.map(function (p) {
           var sel = (!cur && p.id === "padrao") ||
             (cur && cur.kind === "preset" && cur.id === p.id);
           var style = p.css ||
             "background-color:var(--chat-bg);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.5px);background-size:18px 18px";
           return '<button type="button" class="wall-tile" data-wall="' + p.id +
-            '" aria-pressed="' + (sel ? "true" : "false") + '" style="' + style +
+            '" aria-pressed="' + (sel ? "true" : "false") + '" style="' + style + sizeStyle +
             '" aria-label="Papel de parede ' + p.name + '"><span>' + p.name + "</span></button>";
         }).join("");
         if (cur && cur.kind === "photo" && safePhoto(cur.src)) {
           html += '<div class="wall-tile" aria-pressed="true" style="background-image:url(&quot;' +
-            esc(cur.src) + '&quot;)"><span>Sua foto</span></div>';
+            esc(cur.src) + '&quot;)' + sizeStyle + '"><span>Sua foto</span></div>';
         }
         $("wallGrid").innerHTML = html;
         Array.prototype.forEach.call($("wallGrid").querySelectorAll("[data-wall]"), function (btn) {
@@ -4321,9 +4420,38 @@
         $("wallScopeAll").setAttribute("aria-pressed", scope === "all" ? "true" : "false");
         paintWallGrid();
       }
+      function currentWallSize() { return wallSizeOf(currentWallSelection()); }
+      function paintWallSize() {
+        var sz = currentWallSize();
+        [["wallSizeCover", "cover"], ["wallSizeContain", "contain"], ["wallSizeRepeat", "repeat"]]
+          .forEach(function (pair) {
+            var b = $(pair[0]);
+            if (b) b.setAttribute("aria-pressed", pair[1] === sz ? "true" : "false");
+          });
+      }
+      function setWallSize(size) {
+        if (size !== "cover" && size !== "contain" && size !== "repeat") return;
+        prefs.wallSize = size; savePrefs(prefs);
+        var cur = currentWallSelection();
+        if (cur) {
+          var o = loadWallpapers();
+          o.chats = o.chats || {};
+          var next = { kind: cur.kind, id: cur.id, src: cur.src, size: size };
+          if (wallScope === "chat" && activeId) o.chats[activeId] = next;
+          else o.all = next;
+          if (!saveWallpapers(o)) {
+            toast("Sem espaço no celular pra guardar esse papel de parede. Tenta uma foto menor.");
+            return;
+          }
+        }
+        applyWallpaper();
+        paintWallGrid();
+        paintWallSize();
+      }
       function setWallpaper(value) {
         var o = loadWallpapers();
         o.chats = o.chats || {};
+        if (value) value.size = prefs.wallSize || value.size || "cover";
         if (wallScope === "chat" && activeId) {
           if (value) o.chats[activeId] = value;
           else delete o.chats[activeId];
@@ -4337,19 +4465,24 @@
         }
         applyWallpaper();
         paintWallGrid();
+        paintWallSize();
         toast(value ? "Papel de parede aplicado" : "Papel de parede padrão de volta.");
       }
       function openWallpaper(scopeAll) {
         var c = chatById(activeId);
         $("wallScopeChat").style.display = c ? "" : "none";
         $("wallpaperHint").textContent = c
-          ? "Fundo de “" + chatDisplayName(c) + "” — ou de todas as conversas, você escolhe."
-          : "Escolhe o fundo de todas as conversas.";
+          ? t("wallHintChat").replace("{name}", chatDisplayName(c))
+          : t("wallHintAll");
         setWallScope(scopeAll || !c ? "all" : "chat");
+        paintWallSize();
         openOverlay("wallpaperOverlay");
       }
       $("wallScopeChat").addEventListener("click", function () { setWallScope("chat"); });
       $("wallScopeAll").addEventListener("click", function () { setWallScope("all"); });
+      $("wallSizeCover").addEventListener("click", function () { setWallSize("cover"); });
+      $("wallSizeContain").addEventListener("click", function () { setWallSize("contain"); });
+      $("wallSizeRepeat").addEventListener("click", function () { setWallSize("repeat"); });
       $("wallRemoveBtn").addEventListener("click", function () { setWallpaper(null); });
       $("wallPhotoBtn").addEventListener("click", function () { $("wallFileInput").click(); });
       $("wallFileInput").addEventListener("change", function () {
@@ -4382,22 +4515,22 @@
       function updateChrome() {
         var nameEl = $("profileName"), statusEl = $("profileStatus"), av = $("profileAvatar");
         if (mode === "real" && fbUser) {
-          nameEl.innerHTML = "Olá, " + esc(myName) + (isCEO() ? " " + wic("crown") : "");
+          nameEl.innerHTML = t("hello") + esc(myName) + (isCEO() ? " " + wic("crown") : "");
           statusEl.textContent = isCEO()
-            ? "online · CEO do WispChat"
-            : (myBio || "online · conectado de verdade");
+            ? t("onlineCeo")
+            : (myBio || t("onlineReal"));
           av.style.background = colorFor(fbUser.uid);
           av.innerHTML = safePhoto(myPhoto)
             ? '<img src="' + esc(myPhoto) + '" alt="" />'
             : esc(initials(myName));
         } else {
           nameEl.textContent = "WispChat";
-          statusEl.textContent = "entra pra conversar";
+          statusEl.textContent = t("joinToChat");
           av.style.background = "#111b21";
           av.textContent = "W";
         }
         $("menuCeo").style.display = isCEO() ? "" : "none";
-        $("menuAuthLabel").textContent = mode === "real" ? "Sair da conta" : "Entrar";
+        $("menuAuthLabel").textContent = mode === "real" ? t("signOut") : t("signIn");
       }
 
       /* ---------- Firebase direto, sem baixar biblioteca nenhuma ----------
@@ -5125,9 +5258,9 @@
         $("authTabSignup").setAttribute("aria-pressed", signup ? "true" : "false");
         $("authNameRow").style.display = signup ? "" : "none";
         $("forgotRow").style.display = signup ? "none" : "";
-        $("authTitle").textContent = signup ? "Criar conta" : "WispChat";
+        $("authTitle").textContent = signup ? t("createAccount") : "WispChat";
         $("authPass").setAttribute("autocomplete", signup ? "new-password" : "current-password");
-        if (!authInFlight) $("authSubmitBtn").textContent = signup ? "Criar conta" : "Entrar";
+        if (!authInFlight) $("authSubmitBtn").textContent = signup ? t("createAccount") : t("signIn");
         $("authError").classList.remove("show");
       }
       function openAuth() {
@@ -5353,7 +5486,7 @@
         var input = $("authPass");
         var show = input.type === "password";
         input.type = show ? "text" : "password";
-        this.textContent = show ? "Esconder senha" : "Mostrar senha";
+        this.textContent = show ? t("hidePass") : t("showPass");
         this.setAttribute("aria-pressed", show ? "true" : "false");
         input.focus();
       });
@@ -5405,6 +5538,9 @@
         $("authOverlay").classList.remove("open");
         myName = user.displayName || pendingName || (user.email || "").split("@")[0] || "Benny";
         updateChrome();
+        /* Push com o app fechado + silêncio sincronizado no servidor. */
+        setupPushNotifications();
+        syncNotifPrefsToServer();
         if (realStartedUid === user.uid) return;
         realStartedUid = user.uid;
         loadFirestoreSdk().then(function () {
@@ -5452,7 +5588,7 @@
               (d.bio || "") !== myBio || safePhoto(d.photo) !== myPhoto;
             if (d.name) myName = d.name;
             myUsername = d.username || "";
-            myPix = d.pix || ""; myAddress = d.address || ""; myHours = d.hours || "";
+            myAddress = d.address || ""; myHours = d.hours || "";
             myBio = d.bio || "";
             myPhoto = safePhoto(d.photo);
             if (changed) {
@@ -5494,7 +5630,7 @@
             var d = doc.data();
             realUsers.push({
               uid: doc.id, name: d.name || "Sem nome", role: d.role || "",
-              username: d.username || "", pix: d.pix || "",
+              username: d.username || "",
               address: d.address || "", hours: d.hours || "",
               bio: d.bio || "", photo: safePhoto(d.photo), banned: !!d.banned,
               online: !!d.online, lastSeen: d.lastSeen || 0
@@ -5924,7 +6060,14 @@
       }
       function navBack(fromPop) {
         if (closeTransient()) { if (fromPop) navHistRepush(); return "transient"; }
-        if (!NAVSTACK.length) { if (!fromPop) closeChatUI(); return false; }
+        if (!NAVSTACK.length) {
+          /* Pilha vazia mas ainda há tela pra voltar (conversa aberta ou
+             aba secundária): volta um nível em vez de sair do app. Só na
+             raiz (aba Conversas, nada aberto) o voltar sai do app. */
+          if (app.classList.contains("chat-open")) { closeChatUI(); return "popped"; }
+          if (currentTab !== "chats") { showTab("chats"); return "popped"; }
+          return false;
+        }
         var e = NAVSTACK.pop();
         NAV_BACKING = true;
         try {
@@ -5946,11 +6089,18 @@
       });
       /* Botão voltar do celular no app instalado (Capacitor): o WebView não
          dispara o voltar sozinho quando há telas empilhadas — o app assume
-         o botão. Se não há mais nada pra voltar, sai do app. */
-      (function () {
+         o botão. Se não há mais nada pra voltar, sai do app.
+         ATENÇÃO: isso só funciona com o plugin @capacitor/app instalado
+         (v3.4). Na v3.3 ele não estava no package.json, então o
+         Capacitor.Plugins.App não existia, o listener nunca registrava e
+         o voltar saía do app de dentro da conversa e das abas. */
+      var __capBackRegistered = false;
+      function registerCapBack() {
+        if (__capBackRegistered) return;
         try {
           var CapApp = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.App;
           if (!CapApp || !CapApp.addListener) return;
+          __capBackRegistered = true;
           CapApp.addListener("backButton", function () {
             var handled = false;
             try { handled = navBack(false); } catch (e) { handled = false; }
@@ -5958,7 +6108,12 @@
             if (handled === "popped") navConsumeHistory();
           });
         } catch (e) {}
-      })();
+      }
+      registerCapBack();
+      /* O Capacitor injeta os plugins junto com a página, mas se o App
+         ainda não estiver lá na primeira tentativa, tenta de novo. */
+      setTimeout(registerCapBack, 800);
+      setTimeout(registerCapBack, 2500);
 
       var TAB_ORDER = ["chats", "calls", "updates", "tools"];
       var currentTab = "chats";
@@ -6036,23 +6191,94 @@
       }
       applyTheme();
       function themeLabel() {
-        return prefs.theme === "dark" ? "Escuro" : prefs.theme === "light" ? "Claro" : "Automático";
+        return prefs.theme === "dark" ? t("themeDark") : prefs.theme === "light" ? t("themeLight") : t("themeAuto");
       }
+      /* ---------- Idioma do aplicativo (v3.4) ----------
+         Seletor de verdade em Configurações: troca o idioma da interface
+         na hora e guarda a escolha em prefs.lang. Cobre abas, cabeçalhos,
+         menus, Configurações, perfil, papel de parede, status, ligações e
+         botões comuns. O conteúdo das conversas e os avisos (toasts) ficam
+         em português. Textos estáticos usam data-i18n no HTML; textos
+         montados pelo JS usam t(). */
+      var W2_LANGS = {
+        "pt-BR": {"tabChats":"Conversas","tabCalls":"Ligações","tabUpdates":"Atualizações","tabTools":"Ferramentas","tools":"Ferramentas","toolsYours":"Do seu jeito","searchChats":"Pesquisar…","settingsSearch":"Pesquisar nas configurações","msgPh":"Mensagem","hello":"Olá, ","haveAccount":"Já tenho conta","newHere":"Sou novo aqui","yourName":"Seu nome","email":"E-mail","password":"Senha","signIn":"Entrar","createAccount":"Criar conta","forgotPass":"Esqueci minha senha","showPass":"Mostrar senha","hidePass":"Esconder senha","joinToChat":"entra pra conversar","onlineReal":"online · conectado de verdade","onlineCeo":"online · CEO do WispChat","settings":"Configurações","privacy":"Privacidade","privacySub":"Privacidade do Status, bloqueadas e mensagens temporárias","lists":"Listas","listsSub":"Gerencie pessoas e grupos","chatsSet":"Conversas","chatsSetSub":"Tema, papel de parede, histórico de conversas","appearance":"Aparência","appearanceSub":"Tema da conversa e tema do app","events":"Eventos","eventsSub":"Veja e gerencie eventos","notifs":"Notificações","notifsSub":"Aviso, som e selo de não lidas","notifsOn":"Ligadas","notifsOff":"Desligadas","storage":"Armazenamento e dados","storageSub":"Uso de rede, download automático e limpar dados","social":"Facebook e Instagram","socialSub":"Conecte suas contas (links do seu perfil)","a11y":"Acessibilidade","a11ySub":"Aumente o contraste, animação e tamanho da letra","appLanguage":"Idioma do app","langPickHint":"Escolhe o idioma do aplicativo. Vale na hora, sem fechar nada.","help":"Ajuda e feedback","helpSub":"Central de Ajuda, fale conosco","invite":"Convidar contatos","inviteSub":"Manda o WispChat pros amigos","myStickers":"Minhas figurinhas","stickersSaved":"guardadas neste celular","stickersHint":"Abre uma conversa e toca no botão de emoji pra ver suas figurinhas.","credits":"Créditos do criador","creditsSub":"Benny, CEO do WispChat","ceoPanel":"Painel do CEO","ceoPanelSub":"Aviso, pessoas e poderes","signOut":"Sair da conta","newChat":"Nova conversa","newGroup":"Novo grupo","status":"Status","calls":"Ligações","stickerPhoto":"Figurinha de foto","stickerPhrase":"Figurinha de frase","wallpaper":"Papel de parede","settingsRow":"Configurações","settingsRowSub":"Conta, privacidade, tema","statusPrivacy":"Privacidade do status","theme":"Tema","communities":"Comunidades","communitiesSub":"Seus grupos num lugar só","listsRow":"Listas","listsRowSub":"Organizar conversas","eventsRow":"Eventos","eventsRowSub":"Veja e gerencie eventos","devices":"Dispositivos conectados","devicesSub":"Este aparelho","helpRow":"Ajuda","helpRowSub":"Como o WispChat funciona","creditsRow":"Créditos do criador","creditsRowSub":"Quem fez o WispChat","ceoRow":"Painel do CEO","ceoRowSub":"Só você tem esse poder, Benny","broadcast":"Transmissões","broadcastSub":"Mandar a mesma mensagem pra várias conversas","favorites":"Favoritas","markRead":"Marcar tudo como lido","statusMSub":"Ver e postar na aba Atualizações","wallpaperMSub":"Fundo das conversas","settingsMSub":"Conta, privacidade, tema e mais","ceoMSub":"Só você tem esse poder, Benny","updateApp":"Atualizar WispChat","editProfile":"Editar perfil","changePhoto":"Trocar foto","removePhoto":"Remover foto","username":"Nome de usuário (@)","bio":"Bio (recado)","address":"Endereço","hours":"Horário","saveProfile":"Salvar perfil","wallpaperTitle":"Papel de parede","wallChatOnly":"Só esta conversa","wallAll":"Todas as conversas","wallCover":"Preencher","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto da galeria","wallDefault":"Voltar ao padrão","wallHintChat":"Fundo de “{name}” — ou de todas as conversas, você escolhe.","wallHintAll":"Escolhe o fundo de todas as conversas.","wallSizeLabel":"Tamanho do papel de parede","close":"Fechar","cancel":"Cancelar","save":"Salvar","done":"Pronto","understand":"Entendi","callsLogin":"Entra com e-mail e senha pra ligar","callsEmpty":"Suas ligações vão aparecer aqui.","callsNobody":"Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos","callsNone":"Nenhuma ligação ainda.","callsHint":"Toca no telefone ou na câmera pra ligar. A outra pessoa precisa estar com o WispChat aberto.","callsNew":"Nova ligação","callsHistory":"Histórico","themeDark":"Escuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Só eu","privExcept":"Meus contatos, exceto ","privOnly":"Só ","privPerson":" pessoa","privPeople":" pessoas","privPick":"Escolher pessoas","privAll":"Meus contatos","addStatus":"Adicionar status","statusText":"Texto","statusLayout":"Layout","statusVoice":"Voz","statusAi":"Imagens de IA","statusCamera":"Câmera","statusGallery":"Galeria","statusVideo":"Vídeo","statusRecent":"Recentes","statusHint":"Layout monta um status com várias fotos. Imagens de IA cria uma arte colorida com a sua frase, aqui no celular.","addStatusBtn":"＋ Adicionar status","statusPrivacyBtn":"Privacidade do Status","updates":"Atualizações","statusSec":"Status","yourStatus":"Seu status","statusLoginHint":"Entra com e-mail e senha pra ver os status dos amigos e postar o seu, igual no WhatsApp.","mute":"Silenciar notificações","unmute":"Reativar notificações","pin":"Fixar conversa","unpin":"Desafixar conversa","fav":"Adicionar às favoritas","unfav":"Tirar das favoritas","aboutVersion":"Versão","aboutCreator":"Criador","aboutRole":"Cargo","aboutCeoRole":"CEO e criador","aboutApp":"Aplicativo","aboutMessages":"Mensagens","aboutLaunch":"Lançamento","aboutLaunchDate":"Dezembro de 2026","aboutNote":"O WispChat é o aplicativo de mensagens do Benny. Só ele tem poderes de administração; todo mundo usa o chat normalmente.","helpTitle":"Como funciona?","authNamePh":"Ex.: Benny","authEmailPh":"seu@email.com","authPassPh":"Pelo menos 6 letras ou números","bratLabel":"Sua frase","bratCreate":"Criar e mandar"},
+        "en": {"tabChats":"Chats","tabCalls":"Calls","tabUpdates":"Updates","tabTools":"Tools","tools":"Tools","toolsYours":"Your way","searchChats":"Search…","settingsSearch":"Search settings","msgPh":"Message","hello":"Hi, ","haveAccount":"I already have an account","newHere":"I'm new here","yourName":"Your name","email":"Email","password":"Password","signIn":"Sign in","createAccount":"Create account","forgotPass":"Forgot my password","showPass":"Show password","hidePass":"Hide password","joinToChat":"sign in to chat","onlineReal":"online · really connected","onlineCeo":"online · WispChat CEO","settings":"Settings","privacy":"Privacy","privacySub":"Status privacy, blocked and disappearing messages","lists":"Lists","listsSub":"Manage people and groups","chatsSet":"Chats","chatsSetSub":"Theme, wallpaper, chat history","appearance":"Appearance","appearanceSub":"Chat theme and app theme","events":"Events","eventsSub":"See and manage events","notifs":"Notifications","notifsSub":"Alert, sound and unread badge","notifsOn":"On","notifsOff":"Off","storage":"Storage and data","storageSub":"Network usage, auto-download and clear data","social":"Facebook and Instagram","socialSub":"Connect your accounts (links from your profile)","a11y":"Accessibility","a11ySub":"Increase contrast, animation and font size","appLanguage":"App language","langPickHint":"Choose the app language. It applies right away, no need to close anything.","help":"Help and feedback","helpSub":"Help Center, contact us","invite":"Invite contacts","inviteSub":"Send WispChat to friends","myStickers":"My stickers","stickersSaved":"saved on this phone","stickersHint":"Open a chat and tap the emoji button to see your stickers.","credits":"Creator credits","creditsSub":"Benny, WispChat CEO","ceoPanel":"CEO panel","ceoPanelSub":"Announcement, people and powers","signOut":"Sign out","newChat":"New chat","newGroup":"New group","status":"Status","calls":"Calls","stickerPhoto":"Photo sticker","stickerPhrase":"Phrase sticker","wallpaper":"Wallpaper","settingsRow":"Settings","settingsRowSub":"Account, privacy, theme","statusPrivacy":"Status privacy","theme":"Theme","communities":"Communities","communitiesSub":"All your groups in one place","listsRow":"Lists","listsRowSub":"Organize chats","eventsRow":"Events","eventsRowSub":"See and manage events","devices":"Connected devices","devicesSub":"This device","helpRow":"Help","helpRowSub":"How WispChat works","creditsRow":"Creator credits","creditsRowSub":"Who made WispChat","ceoRow":"CEO panel","ceoRowSub":"Only you have this power, Benny","broadcast":"Broadcasts","broadcastSub":"Send the same message to several chats","favorites":"Favorites","markRead":"Mark all as read","statusMSub":"See and post in the Updates tab","wallpaperMSub":"Chat background","settingsMSub":"Account, privacy, theme and more","ceoMSub":"Only you have this power, Benny","updateApp":"Update WispChat","editProfile":"Edit profile","changePhoto":"Change photo","removePhoto":"Remove photo","username":"Username (@)","bio":"Bio (status message)","address":"Address","hours":"Hours","saveProfile":"Save profile","wallpaperTitle":"Wallpaper","wallChatOnly":"Only this chat","wallAll":"All chats","wallCover":"Fill","wallContain":"Fit","wallRepeat":"Repeat","wallPhoto":"Photo from gallery","wallDefault":"Back to default","wallHintChat":"Background of “{name}” — or all chats, you choose.","wallHintAll":"Choose the background for all chats.","wallSizeLabel":"Wallpaper size","close":"Close","cancel":"Cancel","save":"Save","done":"Done","understand":"Got it","callsLogin":"Sign in with email and password to call","callsEmpty":"Your calls will show up here.","callsNobody":"Nobody else has an account yet. Send the new file to friends","callsNone":"No calls yet.","callsHint":"Tap the phone or the camera to call. The other person needs WispChat open.","callsNew":"New call","callsHistory":"History","themeDark":"Dark","themeLight":"Light","themeAuto":"Automatic","privOnlyMe":"Only me","privExcept":"My contacts, except ","privOnly":"Only ","privPerson":" person","privPeople":" people","privPick":"Choose people","privAll":"My contacts","addStatus":"Add status","statusText":"Text","statusLayout":"Layout","statusVoice":"Voice","statusAi":"AI images","statusCamera":"Camera","statusGallery":"Gallery","statusVideo":"Video","statusRecent":"Recent","statusHint":"Layout builds a status with several photos. AI images creates a colorful art with your phrase, right on the phone.","addStatusBtn":"＋ Add status","statusPrivacyBtn":"Status privacy","updates":"Updates","statusSec":"Status","yourStatus":"Your status","statusLoginHint":"Sign in with email and password to see your friends' statuses and post yours, just like WhatsApp.","mute":"Mute notifications","unmute":"Unmute notifications","pin":"Pin chat","unpin":"Unpin chat","fav":"Add to favorites","unfav":"Remove from favorites","aboutVersion":"Version","aboutCreator":"Creator","aboutRole":"Role","aboutCeoRole":"CEO and creator","aboutApp":"App","aboutMessages":"Messages","aboutLaunch":"Launch","aboutLaunchDate":"December 2026","aboutNote":"WispChat is Benny's messaging app. Only he has admin powers; everyone else just uses the chat.","helpTitle":"How does it work?","authNamePh":"E.g.: Benny","authEmailPh":"you@email.com","authPassPh":"At least 6 letters or numbers","bratLabel":"Your phrase","bratCreate":"Create and send"},
+        "es": {"tabChats":"Chats","tabCalls":"Llamadas","tabUpdates":"Novedades","tabTools":"Herramientas","tools":"Herramientas","toolsYours":"A tu manera","searchChats":"Buscar…","settingsSearch":"Buscar en ajustes","msgPh":"Mensaje","hello":"Hola, ","haveAccount":"Ya tengo cuenta","newHere":"Soy nuevo aquí","yourName":"Tu nombre","email":"Correo","password":"Contraseña","signIn":"Entrar","createAccount":"Crear cuenta","forgotPass":"Olvidé mi contraseña","showPass":"Mostrar contraseña","hidePass":"Ocultar contraseña","joinToChat":"entra para chatear","onlineReal":"en línea · conectado de verdad","onlineCeo":"en línea · CEO de WispChat","settings":"Ajustes","privacy":"Privacidad","privacySub":"Privacidad de estado, bloqueados y mensajes temporales","lists":"Listas","listsSub":"Gestiona personas y grupos","chatsSet":"Chats","chatsSetSub":"Tema, fondo de pantalla, historial de chats","appearance":"Apariencia","appearanceSub":"Tema del chat y tema de la app","events":"Eventos","eventsSub":"Ver y gestionar eventos","notifs":"Notificaciones","notifsSub":"Aviso, sonido y sello de no leídos","notifsOn":"Activadas","notifsOff":"Desactivadas","storage":"Almacenamiento y datos","storageSub":"Uso de red, descarga automática y borrar datos","social":"Facebook e Instagram","socialSub":"Conecta tus cuentas (enlaces de tu perfil)","a11y":"Accesibilidad","a11ySub":"Aumenta el contraste, la animación y el tamaño de letra","appLanguage":"Idioma de la app","langPickHint":"Elige el idioma de la aplicación. Se aplica al instante, sin cerrar nada.","help":"Ayuda y comentarios","helpSub":"Centro de ayuda, contáctanos","invite":"Invitar contactos","inviteSub":"Manda WispChat a tus amigos","myStickers":"Mis stickers","stickersSaved":"guardados en este teléfono","stickersHint":"Abre un chat y toca el botón de emoji para ver tus stickers.","credits":"Créditos del creador","creditsSub":"Benny, CEO de WispChat","ceoPanel":"Panel del CEO","ceoPanelSub":"Aviso, personas y poderes","signOut":"Cerrar sesión","newChat":"Nuevo chat","newGroup":"Nuevo grupo","status":"Estado","calls":"Llamadas","stickerPhoto":"Sticker de foto","stickerPhrase":"Sticker de frase","wallpaper":"Fondo de pantalla","settingsRow":"Ajustes","settingsRowSub":"Cuenta, privacidad, tema","statusPrivacy":"Privacidad del estado","theme":"Tema","communities":"Comunidades","communitiesSub":"Todos tus grupos en un solo lugar","listsRow":"Listas","listsRowSub":"Organizar chats","eventsRow":"Eventos","eventsRowSub":"Ver y gestionar eventos","devices":"Dispositivos conectados","devicesSub":"Este dispositivo","helpRow":"Ayuda","helpRowSub":"Cómo funciona WispChat","creditsRow":"Créditos del creador","creditsRowSub":"Quién hizo WispChat","ceoRow":"Panel del CEO","ceoRowSub":"Solo tú tienes este poder, Benny","broadcast":"Difusiones","broadcastSub":"Manda el mismo mensaje a varios chats","favorites":"Favoritos","markRead":"Marcar todo como leído","statusMSub":"Ver y publicar en la pestaña Novedades","wallpaperMSub":"Fondo de los chats","settingsMSub":"Cuenta, privacidad, tema y más","ceoMSub":"Solo tú tienes este poder, Benny","updateApp":"Actualizar WispChat","editProfile":"Editar perfil","changePhoto":"Cambiar foto","removePhoto":"Quitar foto","username":"Nombre de usuario (@)","bio":"Bio (mensaje)","address":"Dirección","hours":"Horario","saveProfile":"Guardar perfil","wallpaperTitle":"Fondo de pantalla","wallChatOnly":"Solo este chat","wallAll":"Todos los chats","wallCover":"Rellenar","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto de la galería","wallDefault":"Volver al predeterminado","wallHintChat":"Fondo de “{name}” — o de todos los chats, tú eliges.","wallHintAll":"Elige el fondo de todos los chats.","wallSizeLabel":"Tamaño del fondo de pantalla","close":"Cerrar","cancel":"Cancelar","save":"Guardar","done":"Listo","understand":"Entendido","callsLogin":"Entra con correo y contraseña para llamar","callsEmpty":"Tus llamadas aparecerán aquí.","callsNobody":"Nadie más tiene cuenta todavía. Manda el archivo nuevo a tus amigos","callsNone":"Aún no hay llamadas.","callsHint":"Toca el teléfono o la cámara para llamar. La otra persona necesita tener WispChat abierto.","callsNew":"Nueva llamada","callsHistory":"Historial","themeDark":"Oscuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Solo yo","privExcept":"Mis contactos, excepto ","privOnly":"Solo ","privPerson":" persona","privPeople":" personas","privPick":"Elegir personas","privAll":"Mis contactos","addStatus":"Añadir estado","statusText":"Texto","statusLayout":"Diseño","statusVoice":"Voz","statusAi":"Imágenes de IA","statusCamera":"Cámara","statusGallery":"Galería","statusVideo":"Vídeo","statusRecent":"Recientes","statusHint":"Diseño arma un estado con varias fotos. Imágenes de IA crea un arte colorido con tu frase, aquí en el teléfono.","addStatusBtn":"＋ Añadir estado","statusPrivacyBtn":"Privacidad del estado","updates":"Novedades","statusSec":"Estado","yourStatus":"Tu estado","statusLoginHint":"Entra con correo y contraseña para ver los estados de tus amigos y publicar el tuyo, igual que en WhatsApp.","mute":"Silenciar notificaciones","unmute":"Reactivar notificaciones","pin":"Fijar chat","unpin":"Quitar fijado","fav":"Añadir a favoritos","unfav":"Quitar de favoritos","aboutVersion":"Versión","aboutCreator":"Creador","aboutRole":"Cargo","aboutCeoRole":"CEO y creador","aboutApp":"Aplicación","aboutMessages":"Mensajes","aboutLaunch":"Lanzamiento","aboutLaunchDate":"Diciembre de 2026","aboutNote":"WispChat es la aplicación de mensajes de Benny. Solo él tiene poderes de administración; todo el mundo usa el chat normalmente.","helpTitle":"¿Cómo funciona?","authNamePh":"Ej.: Benny","authEmailPh":"tu@email.com","authPassPh":"Al menos 6 letras o números","bratLabel":"Tu frase","bratCreate":"Crear y enviar"},
+        "fr": {"tabChats":"Discussions","tabCalls":"Appels","tabUpdates":"Actus","tabTools":"Outils","tools":"Outils","toolsYours":"À votre façon","searchChats":"Rechercher…","settingsSearch":"Rechercher dans les réglages","msgPh":"Message","hello":"Salut, ","haveAccount":"J'ai déjà un compte","newHere":"Je suis nouveau ici","yourName":"Votre nom","email":"E-mail","password":"Mot de passe","signIn":"Se connecter","createAccount":"Créer un compte","forgotPass":"Mot de passe oublié","showPass":"Afficher le mot de passe","hidePass":"Masquer le mot de passe","joinToChat":"connectez-vous pour discuter","onlineReal":"en ligne · vraiment connecté","onlineCeo":"en ligne · PDG de WispChat","settings":"Réglages","privacy":"Confidentialité","privacySub":"Confidentialité du statut, bloqués et messages éphémères","lists":"Listes","listsSub":"Gérer les personnes et les groupes","chatsSet":"Discussions","chatsSetSub":"Thème, fond d'écran, historique","appearance":"Apparence","appearanceSub":"Thème de discussion et thème de l'appli","events":"Événements","eventsSub":"Voir et gérer les événements","notifs":"Notifications","notifsSub":"Alerte, son et badge de non lus","notifsOn":"Activées","notifsOff":"Désactivées","storage":"Stockage et données","storageSub":"Utilisation du réseau, téléchargement auto et effacer les données","social":"Facebook et Instagram","socialSub":"Connectez vos comptes (liens de votre profil)","a11y":"Accessibilité","a11ySub":"Augmenter le contraste, l'animation et la taille de police","appLanguage":"Langue de l'appli","langPickHint":"Choisissez la langue de l'application. Elle s'applique tout de suite, sans rien fermer.","help":"Aide et commentaires","helpSub":"Centre d'aide, contactez-nous","invite":"Inviter des contacts","inviteSub":"Envoyez WispChat à vos amis","myStickers":"Mes stickers","stickersSaved":"enregistrés sur ce téléphone","stickersHint":"Ouvrez une discussion et touchez le bouton emoji pour voir vos stickers.","credits":"Crédits du créateur","creditsSub":"Benny, PDG de WispChat","ceoPanel":"Panneau du PDG","ceoPanelSub":"Annonce, personnes et pouvoirs","signOut":"Se déconnecter","newChat":"Nouvelle discussion","newGroup":"Nouveau groupe","status":"Statut","calls":"Appels","stickerPhoto":"Sticker photo","stickerPhrase":"Sticker phrase","wallpaper":"Fond d'écran","settingsRow":"Réglages","settingsRowSub":"Compte, confidentialité, thème","statusPrivacy":"Confidentialité du statut","theme":"Thème","communities":"Communautés","communitiesSub":"Tous vos groupes au même endroit","listsRow":"Listes","listsRowSub":"Organiser les discussions","eventsRow":"Événements","eventsRowSub":"Voir et gérer les événements","devices":"Appareils connectés","devicesSub":"Cet appareil","helpRow":"Aide","helpRowSub":"Comment fonctionne WispChat","creditsRow":"Crédits du créateur","creditsRowSub":"Qui a créé WispChat","ceoRow":"Panneau du PDG","ceoRowSub":"Vous seul avez ce pouvoir, Benny","broadcast":"Diffusions","broadcastSub":"Envoyer le même message à plusieurs discussions","favorites":"Favoris","markRead":"Tout marquer comme lu","statusMSub":"Voir et publier dans l'onglet Actus","wallpaperMSub":"Arrière-plan des discussions","settingsMSub":"Compte, confidentialité, thème et plus","ceoMSub":"Vous seul avez ce pouvoir, Benny","updateApp":"Mettre à jour WispChat","editProfile":"Modifier le profil","changePhoto":"Changer la photo","removePhoto":"Retirer la photo","username":"Nom d'utilisateur (@)","bio":"Bio (message)","address":"Adresse","hours":"Horaires","saveProfile":"Enregistrer le profil","wallpaperTitle":"Fond d'écran","wallChatOnly":"Cette discussion seulement","wallAll":"Toutes les discussions","wallCover":"Remplir","wallContain":"Ajuster","wallRepeat":"Répéter","wallPhoto":"Photo de la galerie","wallDefault":"Revenir par défaut","wallHintChat":"Arrière-plan de « {name} » — ou de toutes les discussions, à vous de choisir.","wallHintAll":"Choisissez l'arrière-plan de toutes les discussions.","wallSizeLabel":"Taille du fond d'écran","close":"Fermer","cancel":"Annuler","save":"Enregistrer","done":"Terminé","understand":"Compris","callsLogin":"Connectez-vous avec e-mail et mot de passe pour appeler","callsEmpty":"Vos appels apparaîtront ici.","callsNobody":"Personne d'autre n'a de compte pour l'instant. Envoyez le nouveau fichier à vos amis","callsNone":"Aucun appel pour l'instant.","callsHint":"Touchez le téléphone ou la caméra pour appeler. L'autre personne doit avoir WispChat ouvert.","callsNew":"Nouvel appel","callsHistory":"Historique","themeDark":"Sombre","themeLight":"Clair","themeAuto":"Automatique","privOnlyMe":"Moi seulement","privExcept":"Mes contacts, sauf ","privOnly":"Seulement ","privPerson":" personne","privPeople":" personnes","privPick":"Choisir des personnes","privAll":"Mes contacts","addStatus":"Ajouter un statut","statusText":"Texte","statusLayout":"Mise en page","statusVoice":"Voix","statusAi":"Images IA","statusCamera":"Appareil photo","statusGallery":"Galerie","statusVideo":"Vidéo","statusRecent":"Récents","statusHint":"La mise en page crée un statut avec plusieurs photos. Images IA crée un visuel coloré avec votre phrase, ici sur le téléphone.","addStatusBtn":"＋ Ajouter un statut","statusPrivacyBtn":"Confidentialité du statut","updates":"Actus","statusSec":"Statut","yourStatus":"Votre statut","statusLoginHint":"Connectez-vous avec e-mail et mot de passe pour voir les statuts de vos amis et publier le vôtre, comme sur WhatsApp.","mute":"Couper les notifications","unmute":"Réactiver les notifications","pin":"Épingler la discussion","unpin":"Désépingler la discussion","fav":"Ajouter aux favoris","unfav":"Retirer des favoris","aboutVersion":"Version","aboutCreator":"Créateur","aboutRole":"Fonction","aboutCeoRole":"PDG et créateur","aboutApp":"Application","aboutMessages":"Messages","aboutLaunch":"Lancement","aboutLaunchDate":"Décembre 2026","aboutNote":"WispChat est l'application de messagerie de Benny. Lui seul a les pouvoirs d'administration ; tout le monde utilise le chat normalement.","helpTitle":"Comment ça marche ?","authNamePh":"Ex. : Benny","authEmailPh":"vous@email.com","authPassPh":"Au moins 6 lettres ou chiffres","bratLabel":"Votre phrase","bratCreate":"Créer et envoyer"},
+        "de": {"tabChats":"Chats","tabCalls":"Anrufe","tabUpdates":"Aktuelles","tabTools":"Tools","tools":"Tools","toolsYours":"Nach Ihrem Geschmack","searchChats":"Suchen…","settingsSearch":"Einstellungen durchsuchen","msgPh":"Nachricht","hello":"Hallo, ","haveAccount":"Ich habe schon ein Konto","newHere":"Ich bin neu hier","yourName":"Ihr Name","email":"E-Mail","password":"Passwort","signIn":"Anmelden","createAccount":"Konto erstellen","forgotPass":"Passwort vergessen","showPass":"Passwort anzeigen","hidePass":"Passwort ausblenden","joinToChat":"melden Sie sich an, um zu chatten","onlineReal":"online · wirklich verbunden","onlineCeo":"online · WispChat-CEO","settings":"Einstellungen","privacy":"Datenschutz","privacySub":"Status-Datenschutz, Blockierte und temporäre Nachrichten","lists":"Listen","listsSub":"Personen und Gruppen verwalten","chatsSet":"Chats","chatsSetSub":"Design, Hintergrund, Chatverlauf","appearance":"Darstellung","appearanceSub":"Chat-Design und App-Design","events":"Termine","eventsSub":"Termine ansehen und verwalten","notifs":"Benachrichtigungen","notifsSub":"Hinweis, Ton und ungelesen-Badge","notifsOn":"Ein","notifsOff":"Aus","storage":"Speicher und Daten","storageSub":"Netzverbrauch, Auto-Download und Daten löschen","social":"Facebook und Instagram","socialSub":"Konten verbinden (Links aus Ihrem Profil)","a11y":"Bedienungshilfen","a11ySub":"Kontrast, Animation und Schriftgröße erhöhen","appLanguage":"App-Sprache","langPickHint":"Wählen Sie die Sprache der App. Sie gilt sofort, ohne etwas zu schließen.","help":"Hilfe und Feedback","helpSub":"Hilfebereich, kontaktieren Sie uns","invite":"Kontakte einladen","inviteSub":"Schicken Sie WispChat an Freunde","myStickers":"Meine Sticker","stickersSaved":"auf diesem Handy gespeichert","stickersHint":"Öffnen Sie einen Chat und tippen Sie auf den Emoji-Button, um Ihre Sticker zu sehen.","credits":"Credits des Erstellers","creditsSub":"Benny, WispChat-CEO","ceoPanel":"CEO-Bereich","ceoPanelSub":"Ankündigung, Personen und Befugnisse","signOut":"Abmelden","newChat":"Neuer Chat","newGroup":"Neue Gruppe","status":"Status","calls":"Anrufe","stickerPhoto":"Foto-Sticker","stickerPhrase":"Text-Sticker","wallpaper":"Hintergrund","settingsRow":"Einstellungen","settingsRowSub":"Konto, Datenschutz, Design","statusPrivacy":"Status-Datenschutz","theme":"Design","communities":"Communitys","communitiesSub":"Alle Ihre Gruppen an einem Ort","listsRow":"Listen","listsRowSub":"Chats organisieren","eventsRow":"Termine","eventsRowSub":"Termine ansehen und verwalten","devices":"Verbundene Geräte","devicesSub":"Dieses Gerät","helpRow":"Hilfe","helpRowSub":"So funktioniert WispChat","creditsRow":"Credits des Erstellers","creditsRowSub":"Wer WispChat gemacht hat","ceoRow":"CEO-Bereich","ceoRowSub":"Nur Sie haben diese Macht, Benny","broadcast":"Broadcasts","broadcastSub":"Dieselbe Nachricht an mehrere Chats senden","favorites":"Favoriten","markRead":"Alle als gelesen markieren","statusMSub":"Im Tab Aktuelles ansehen und posten","wallpaperMSub":"Chat-Hintergrund","settingsMSub":"Konto, Datenschutz, Design und mehr","ceoMSub":"Nur Sie haben diese Macht, Benny","updateApp":"WispChat aktualisieren","editProfile":"Profil bearbeiten","changePhoto":"Foto ändern","removePhoto":"Foto entfernen","username":"Benutzername (@)","bio":"Bio (Nachricht)","address":"Adresse","hours":"Zeiten","saveProfile":"Profil speichern","wallpaperTitle":"Hintergrund","wallChatOnly":"Nur dieser Chat","wallAll":"Alle Chats","wallCover":"Ausfüllen","wallContain":"Anpassen","wallRepeat":"Wiederholen","wallPhoto":"Foto aus der Galerie","wallDefault":"Zum Standard zurück","wallHintChat":"Hintergrund von „{name}“ – oder aller Chats, Sie wählen.","wallHintAll":"Wählen Sie den Hintergrund aller Chats.","wallSizeLabel":"Hintergrundgröße","close":"Schließen","cancel":"Abbrechen","save":"Speichern","done":"Fertig","understand":"Verstanden","callsLogin":"Melden Sie sich mit E-Mail und Passwort an, um anzurufen","callsEmpty":"Ihre Anrufe erscheinen hier.","callsNobody":"Niemand sonst hat noch ein Konto. Schicken Sie die neue Datei an Freunde","callsNone":"Noch keine Anrufe.","callsHint":"Tippen Sie auf Telefon oder Kamera, um anzurufen. Die andere Person braucht WispChat geöffnet.","callsNew":"Neuer Anruf","callsHistory":"Verlauf","themeDark":"Dunkel","themeLight":"Hell","themeAuto":"Automatisch","privOnlyMe":"Nur ich","privExcept":"Meine Kontakte, außer ","privOnly":"Nur ","privPerson":" Person","privPeople":" Personen","privPick":"Personen wählen","privAll":"Meine Kontakte","addStatus":"Status hinzufügen","statusText":"Text","statusLayout":"Layout","statusVoice":"Stimme","statusAi":"KI-Bilder","statusCamera":"Kamera","statusGallery":"Galerie","statusVideo":"Video","statusRecent":"Neueste","statusHint":"Layout baut einen Status aus mehreren Fotos. KI-Bilder erstellt bunte Kunst mit Ihrem Satz, hier auf dem Handy.","addStatusBtn":"＋ Status hinzufügen","statusPrivacyBtn":"Status-Datenschutz","updates":"Aktuelles","statusSec":"Status","yourStatus":"Ihr Status","statusLoginHint":"Melden Sie sich mit E-Mail und Passwort an, um die Status Ihrer Freunde zu sehen und Ihren zu posten, wie bei WhatsApp.","mute":"Benachrichtigungen stumm schalten","unmute":"Benachrichtigungen wieder einschalten","pin":"Chat anpinnen","unpin":"Chat loslösen","fav":"Zu Favoriten hinzufügen","unfav":"Aus Favoriten entfernen","aboutVersion":"Version","aboutCreator":"Ersteller","aboutRole":"Rolle","aboutCeoRole":"CEO und Ersteller","aboutApp":"App","aboutMessages":"Nachrichten","aboutLaunch":"Veröffentlichung","aboutLaunchDate":"Dezember 2026","aboutNote":"WispChat ist Bennys Messaging-App. Nur er hat Admin-Rechte; alle anderen nutzen den Chat ganz normal.","helpTitle":"Wie funktioniert das?","authNamePh":"Z. B.: Benny","authEmailPh":"sie@email.com","authPassPh":"Mindestens 6 Buchstaben oder Zahlen","bratLabel":"Dein Satz","bratCreate":"Erstellen und senden"},
+        "it": {"tabChats":"Chat","tabCalls":"Chiamate","tabUpdates":"Aggiornamenti","tabTools":"Strumenti","tools":"Strumenti","toolsYours":"A modo tuo","searchChats":"Cerca…","settingsSearch":"Cerca nelle impostazioni","msgPh":"Messaggio","hello":"Ciao, ","haveAccount":"Ho già un account","newHere":"Sono nuovo qui","yourName":"Il tuo nome","email":"Email","password":"Password","signIn":"Accedi","createAccount":"Crea account","forgotPass":"Password dimenticata","showPass":"Mostra password","hidePass":"Nascondi password","joinToChat":"accedi per chattare","onlineReal":"online · connesso davvero","onlineCeo":"online · CEO di WispChat","settings":"Impostazioni","privacy":"Privacy","privacySub":"Privacy dello stato, bloccati e messaggi effimeri","lists":"Liste","listsSub":"Gestisci persone e gruppi","chatsSet":"Chat","chatsSetSub":"Tema, sfondo, cronologia chat","appearance":"Aspetto","appearanceSub":"Tema della chat e tema dell'app","events":"Eventi","eventsSub":"Vedi e gestisci gli eventi","notifs":"Notifiche","notifsSub":"Avviso, suono e badge non letti","notifsOn":"Attive","notifsOff":"Disattive","storage":"Archiviazione e dati","storageSub":"Uso rete, download automatico e cancella dati","social":"Facebook e Instagram","socialSub":"Collega i tuoi account (link dal tuo profilo)","a11y":"Accessibilità","a11ySub":"Aumenta contrasto, animazione e dimensione testo","appLanguage":"Lingua dell'app","langPickHint":"Scegli la lingua dell'applicazione. Vale subito, senza chiudere niente.","help":"Aiuto e feedback","helpSub":"Centro assistenza, contattaci","invite":"Invita contatti","inviteSub":"Manda WispChat agli amici","myStickers":"I miei sticker","stickersSaved":"salvati su questo telefono","stickersHint":"Apri una chat e tocca il pulsante emoji per vedere i tuoi sticker.","credits":"Crediti del creatore","creditsSub":"Benny, CEO di WispChat","ceoPanel":"Pannello CEO","ceoPanelSub":"Avviso, persone e poteri","signOut":"Esci","newChat":"Nuova chat","newGroup":"Nuovo gruppo","status":"Stato","calls":"Chiamate","stickerPhoto":"Sticker foto","stickerPhrase":"Sticker frase","wallpaper":"Sfondo","settingsRow":"Impostazioni","settingsRowSub":"Account, privacy, tema","statusPrivacy":"Privacy dello stato","theme":"Tema","communities":"Comunità","communitiesSub":"Tutti i tuoi gruppi in un posto","listsRow":"Liste","listsRowSub":"Organizza le chat","eventsRow":"Eventi","eventsRowSub":"Vedi e gestisci gli eventi","devices":"Dispositivi collegati","devicesSub":"Questo dispositivo","helpRow":"Aiuto","helpRowSub":"Come funziona WispChat","creditsRow":"Crediti del creatore","creditsRowSub":"Chi ha fatto WispChat","ceoRow":"Pannello CEO","ceoRowSub":"Solo tu hai questo potere, Benny","broadcast":"Broadcast","broadcastSub":"Manda lo stesso messaggio a più chat","favorites":"Preferiti","markRead":"Segna tutto come letto","statusMSub":"Vedi e pubblica nella scheda Aggiornamenti","wallpaperMSub":"Sfondo delle chat","settingsMSub":"Account, privacy, tema e altro","ceoMSub":"Solo tu hai questo potere, Benny","updateApp":"Aggiorna WispChat","editProfile":"Modifica profilo","changePhoto":"Cambia foto","removePhoto":"Rimuovi foto","username":"Nome utente (@)","bio":"Bio (messaggio)","address":"Indirizzo","hours":"Orari","saveProfile":"Salva profilo","wallpaperTitle":"Sfondo","wallChatOnly":"Solo questa chat","wallAll":"Tutte le chat","wallCover":"Riempi","wallContain":"Adatta","wallRepeat":"Ripeti","wallPhoto":"Foto dalla galleria","wallDefault":"Torna al predefinito","wallHintChat":"Sfondo di “{name}” — o di tutte le chat, scegli tu.","wallHintAll":"Scegli lo sfondo di tutte le chat.","wallSizeLabel":"Dimensione dello sfondo","close":"Chiudi","cancel":"Annulla","save":"Salva","done":"Fatto","understand":"Capito","callsLogin":"Accedi con email e password per chiamare","callsEmpty":"Le tue chiamate appariranno qui.","callsNobody":"Nessun altro ha ancora un account. Manda il nuovo file agli amici","callsNone":"Ancora nessuna chiamata.","callsHint":"Tocca il telefono o la fotocamera per chiamare. L'altra persona deve avere WispChat aperto.","callsNew":"Nuova chiamata","callsHistory":"Cronologia","themeDark":"Scuro","themeLight":"Chiaro","themeAuto":"Automatico","privOnlyMe":"Solo io","privExcept":"I miei contatti, tranne ","privOnly":"Solo ","privPerson":" persona","privPeople":" persone","privPick":"Scegli persone","privAll":"I miei contatti","addStatus":"Aggiungi stato","statusText":"Testo","statusLayout":"Layout","statusVoice":"Voce","statusAi":"Immagini IA","statusCamera":"Fotocamera","statusGallery":"Galleria","statusVideo":"Video","statusRecent":"Recenti","statusHint":"Layout crea uno stato con più foto. Immagini IA crea un'arte colorata con la tua frase, qui sul telefono.","addStatusBtn":"＋ Aggiungi stato","statusPrivacyBtn":"Privacy dello stato","updates":"Aggiornamenti","statusSec":"Stato","yourStatus":"Il tuo stato","statusLoginHint":"Accedi con email e password per vedere gli stati dei tuoi amici e pubblicare il tuo, come su WhatsApp.","mute":"Silenzia notifiche","unmute":"Riattiva notifiche","pin":"Fissa chat","unpin":"Togli fissaggio","fav":"Aggiungi ai preferiti","unfav":"Togli dai preferiti","aboutVersion":"Versione","aboutCreator":"Creatore","aboutRole":"Ruolo","aboutCeoRole":"CEO e creatore","aboutApp":"App","aboutMessages":"Messaggi","aboutLaunch":"Lancio","aboutLaunchDate":"Dicembre 2026","aboutNote":"WispChat è l'app di messaggi di Benny. Solo lui ha i poteri di amministrazione; tutti gli altri usano la chat normalmente.","helpTitle":"Come funziona?","authNamePh":"Es.: Benny","authEmailPh":"tu@email.com","authPassPh":"Almeno 6 lettere o numeri","bratLabel":"La tua frase","bratCreate":"Crea e invia"}
+      };
+      var W2_LANG_NAMES = { "pt-BR": "Português (Brasil)", "en": "English", "es": "Español", "fr": "Français", "de": "Deutsch", "it": "Italiano" };
+      function langName(code) { return W2_LANG_NAMES[code] || code; }
+      function t(k) {
+        var lang = W2_LANGS[prefs.lang] || W2_LANGS["pt-BR"];
+        return (lang && lang[k] != null ? lang[k] : (W2_LANGS["pt-BR"][k] || k));
+      }
+      function applyLang() {
+        try {
+          document.documentElement.lang = prefs.lang || "pt-BR";
+          Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+            var v = t(el.getAttribute("data-i18n"));
+            if (typeof v === "string") el.textContent = v;
+          });
+          Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) {
+            var v = t(el.getAttribute("data-i18n-ph"));
+            if (typeof v === "string") el.setAttribute("placeholder", v);
+          });
+          Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+            var v = t(el.getAttribute("data-i18n-aria"));
+            if (typeof v === "string") el.setAttribute("aria-label", v);
+          });
+        } catch (e) {}
+      }
+      function setLang(code) {
+        if (!W2_LANGS[code]) return;
+        prefs.lang = code; savePrefs(prefs);
+        applyLang();
+        updateChrome();
+        paintChatMenuLabels();
+        if ($("settingsOverlay") && $("settingsOverlay").classList.contains("open")) renderSettings();
+        if (currentTab === "tools") renderTools();
+        if ($("wallpaperOverlay") && $("wallpaperOverlay").classList.contains("open")) { paintWallGrid(); paintWallSize(); }
+        if (currentTab === "calls") renderCalls();
+        if (currentTab === "updates") renderStatusRow();
+      }
+      function openLangPicker() {
+        var opts = ["pt-BR", "en", "es", "fr", "de", "it"];
+        openHub(t("appLanguage"),
+          '<p class="muted">' + esc(t("langPickHint")) + '</p>' +
+          opts.map(function (code) {
+            return '<button type="button" class="hub-row" data-lang="' + code + '">' +
+              '<span class="mid">' + esc(langName(code)) + '</span>' +
+              ((prefs.lang || "pt-BR") === code ? '<span aria-hidden="true">✓</span>' : "") +
+              '</button>';
+          }).join(""),
+          function (body) {
+            Array.prototype.forEach.call(body.querySelectorAll("[data-lang]"), function (b) {
+              b.addEventListener("click", function () {
+                setLang(b.getAttribute("data-lang"));
+                closeOverlays();
+              });
+            });
+          });
+      }
+      applyLang();
+
       function statusPrivacy() {
         return prefs.statusPrivacy || { mode: "all", people: [] };
       }
       function statusPrivacyLabel() {
         var p = statusPrivacy();
-        if (p.mode === "onlyMe") return "Só eu";
+        if (p.mode === "onlyMe") return t("privOnlyMe");
         if (p.mode === "except") {
           var nx = (p.people || []).length;
-          return nx ? "Meus contatos, exceto " + nx : "Meus contatos, exceto…";
+          return nx ? t("privExcept") + nx : t("privExcept") + "…";
         }
         if (p.mode === "people") {
           var n = (p.people || []).length;
-          return n ? "Só " + n + (n === 1 ? " pessoa" : " pessoas") : "Escolher pessoas";
+          return n ? t("privOnly") + n + (n === 1 ? t("privPerson") : t("privPeople")) : t("privPick");
         }
-        return "Meus contatos";
+        return t("privAll");
       }
       function paintStatusPrivacyLabel() {
         var el = $("statusPrivacyLabel");
@@ -6068,16 +6294,16 @@
       }
       function renderTools() {
         var tiles = [
-          [wic("chat"), "Nova conversa", function () { prepareNewSheet(); openOverlay("newOverlay"); }],
-          [wic("users"), "Novo grupo", function () { needLogin(function () { prepareNewSheet(); openOverlay("newOverlay"); }); }],
-          [wic("status"), "Status", function () { showTab("updates"); }],
-          [wic("phone"), "Ligações", function () { showTab("calls"); }],
-          [wic("image"), "Figurinha de foto", function () { $("stickerFileInput").click(); }],
-          [wic("edit"), "Figurinha de frase", function () {
+          [wic("chat"), t("newChat"), function () { prepareNewSheet(); openOverlay("newOverlay"); }],
+          [wic("users"), t("newGroup"), function () { needLogin(function () { prepareNewSheet(); openOverlay("newOverlay"); }); }],
+          [wic("status"), t("status"), function () { showTab("updates"); }],
+          [wic("phone"), t("calls"), function () { showTab("calls"); }],
+          [wic("image"), t("stickerPhoto"), function () { $("stickerFileInput").click(); }],
+          [wic("edit"), t("stickerPhrase"), function () {
             $("bratInput").value = ""; $("bratPreview").textContent = "oi 👍";
             openOverlay("bratOverlay");
           }],
-          [wic("image"), "Papel de parede", function () { openWallpaper(true); }]
+          [wic("image"), t("wallpaper"), function () { openWallpaper(true); }]
         ];
         $("toolsGrid").innerHTML = tiles.map(function (t, i) {
           return '<button type="button" class="tool-tile" data-tool="' + i + '">' +
@@ -6087,21 +6313,17 @@
           btn.addEventListener("click", function () { tiles[Number(btn.getAttribute("data-tool"))][2](); });
         });
         var rows = [
-          [wic("user"), "Meu perfil", myUsername ? "@" + myUsername : "Foto, nome, @usuário e bio", function () {
-            needLogin(openProfile);
-          }],
-          [wic("settings"), "Configurações", "Conta, privacidade, tema", openSettings],
-          [wic("lock"), "Privacidade do status", statusPrivacyLabel(), function () { openPrivacy(); }],
-          [wic("moon"), "Tema", themeLabel(), cycleTheme],
-          [wic("users"), "Comunidades", "Seus grupos num lugar só", function () { openCommunities(); }],
-          [wic("list"), "Listas", "Organizar conversas", function () { openLists(); }],
-          [wic("calendar"), "Eventos", "Veja e gerencie eventos", function () { openEvents(); }],
-          [wic("pix"), "Pagamentos (Pix)", "Sua chave Pix", function () { openPix(); }],
-          [wic("laptop"), "Dispositivos conectados", "Este aparelho", function () { openDevices(); }],
-          [wic("help"), "Ajuda", "Como o WispChat funciona", function () { openOverlay("helpOverlay"); }],
-          [wic("crown"), "Créditos do criador", "Quem fez o WispChat", function () { openOverlay("creditsOverlay"); }]
+          [wic("settings"), t("settingsRow"), t("settingsRowSub"), openSettings],
+          [wic("lock"), t("statusPrivacy"), statusPrivacyLabel(), function () { openPrivacy(); }],
+          [wic("moon"), t("theme"), themeLabel(), cycleTheme],
+          [wic("users"), t("communities"), t("communitiesSub"), function () { openCommunities(); }],
+          [wic("list"), t("listsRow"), t("listsRowSub"), function () { openLists(); }],
+          [wic("calendar"), t("eventsRow"), t("eventsRowSub"), function () { openEvents(); }],
+          [wic("laptop"), t("devices"), t("devicesSub"), function () { openDevices(); }],
+          [wic("help"), t("helpRow"), t("helpRowSub"), function () { openOverlay("helpOverlay"); }],
+          [wic("crown"), t("creditsRow"), t("creditsRowSub"), function () { openOverlay("creditsOverlay"); }]
         ];
-        if (isCEO()) rows.splice(2, 0, [wic("crown"), "Painel do CEO", "Só você tem esse poder, Benny", function () {
+        if (isCEO()) rows.splice(2, 0, [wic("crown"), t("ceoRow"), t("ceoRowSub"), function () {
           renderCeoPanel(); openOverlay("ceoOverlay");
         }]);
         $("toolsList").innerHTML = rows.map(function (r, i) {
@@ -6138,41 +6360,51 @@
           : (logged ? esc(initials(myName)) : wic("user"));
         var notif = ("Notification" in window) ? Notification.permission : "unsupported";
         var items = [
-          [wic("key"), "Conta", "Notificações de segurança, perfil e @usuário", "", function () { needLogin(function () { closeOverlays(); openProfile(); }); }],
-          [wic("lock"), "Privacidade", "Privacidade do Status, bloqueadas e mensagens temporárias", statusPrivacyLabel(), function () { openPrivacyHub(); }],
-          [wic("list"), "Listas", "Gerencie pessoas e grupos", "", function () { openLists(); }],
-          [wic("chat"), "Conversas", "Tema, papel de parede, histórico de conversas", themeLabel(), function () { openChatsSettings(); }],
-          [wic("sliders"), "Aparência", "Tema da conversa e tema do app", themeLabel(), cycleTheme],
-          [wic("calendar"), "Eventos", "Veja e gerencie eventos", "", function () { openEvents(); }],
-          [wic("bell"), "Notificações", "Aviso, som e selo de não lidas", prefs.notifs === false ? "Desligadas" : "Ligadas", function () {
+          [wic("lock"), t("privacy"), t("privacySub"), statusPrivacyLabel(), function () { openPrivacyHub(); }],
+          [wic("list"), t("lists"), t("listsSub"), "", function () { openLists(); }],
+          [wic("chat"), t("chatsSet"), t("chatsSetSub"), themeLabel(), function () { openChatsSettings(); }],
+          [wic("sliders"), t("appearance"), t("appearanceSub"), themeLabel(), cycleTheme],
+          [wic("calendar"), t("events"), t("eventsSub"), "", function () { openEvents(); }],
+          [wic("bell"), t("notifs"), t("notifsSub"), prefs.notifs === false ? t("notifsOff") : t("notifsOn"), function () {
             prefs.notifs = prefs.notifs === false;
             savePrefs(prefs);
+            syncNotifPrefsToServer();
             if (prefs.notifs) {
               try { if ("Notification" in window) Notification.requestPermission().catch(function () {}); } catch (e) {}
               try {
                 var LN = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.LocalNotifications;
                 if (LN && LN.requestPermissions) LN.requestPermissions().catch(function () {});
               } catch (e) {}
+              setupPushNotifications();
               toast("Notificações ligadas.");
             } else toast("Notificações desligadas.");
             renderSettings();
           }],
-          [wic("db"), "Armazenamento e dados", "Uso de rede, download automático e limpar dados", "", function () { openStorage(); }],
-          [wic("link"), "Facebook e Instagram", "Conecte suas contas (links do seu perfil)", "", function () { openSocialLinks(); }],
-          [wic("user"), "Acessibilidade", "Aumente o contraste, animação e tamanho da letra", "", function () { openAccessibility(); }],
-          [wic("globe"), "Idioma do app", "Português (Brasil) (idioma do dispositivo)", "", function () { toast("Idioma do app: Português (Brasil)"); }],
-          [wic("help"), "Ajuda e feedback", "Central de Ajuda, fale conosco", "", function () { closeOverlays(); openOverlay("helpOverlay"); }],
-          [wic("userplus"), "Convidar contatos", "Manda o WispChat pros amigos", "", function () { inviteFriends(); }],
-          [wic("sticker"), "Minhas figurinhas", loadMyStickers().length + " guardadas neste celular", "", function () {
-            closeOverlays(); showTab("chats");
-            toast("Abre uma conversa e toca no botão de emoji pra ver suas figurinhas.");
+          [wic("db"), t("storage"), t("storageSub"), "", function () { openStorage(); }],
+          [wic("link"), t("social"), t("socialSub"), "", function () { openSocialLinks(); }],
+          [wic("user"), t("a11y"), t("a11ySub"), "", function () { openAccessibility(); }],
+          [wic("globe"), t("appLanguage"), langName(prefs.lang || "pt-BR"), "", function () { openLangPicker(); }],
+          [wic("help"), t("help"), t("helpSub"), "", function () { closeOverlays(); openOverlay("helpOverlay"); }],
+          [wic("userplus"), t("invite"), t("inviteSub"), "", function () { inviteFriends(); }],
+          [wic("sticker"), t("myStickers"), loadMyStickers().length + " " + t("stickersSaved"), "", function () {
+            /* Abre as figurinhas de verdade quando já há conversa aberta;
+               sem conversa, vai pra lista e explica onde elas ficam. */
+            closeOverlays();
+            if (app.classList.contains("chat-open")) {
+              var p = $("emojiPanel");
+              if (p && !p.classList.contains("open")) $("emojiBtn").click();
+              if (typeof setPanelTab === "function") setPanelTab("sticker");
+            } else {
+              showTab("chats");
+              toast(t("stickersHint"));
+            }
           }],
-          [wic("crown"), "Créditos do criador", "Benny, CEO do WispChat", "", function () { closeOverlays(); openOverlay("creditsOverlay"); }]
+          [wic("crown"), t("credits"), t("creditsSub"), "", function () { closeOverlays(); openOverlay("creditsOverlay"); }]
         ];
-        if (isCEO()) items.splice(1, 0, [wic("crown"), "Painel do CEO", "Aviso, pessoas e poderes", "", function () {
+        if (isCEO()) items.splice(1, 0, [wic("crown"), t("ceoPanel"), t("ceoPanelSub"), "", function () {
           closeOverlays(); renderCeoPanel(); openOverlay("ceoOverlay");
         }]);
-        if (logged) items.push([wic("logout"), "Sair da conta", fbUser.email || "", "", function () {
+        if (logged) items.push([wic("logout"), t("signOut"), fbUser.email || "", "", function () {
           closeOverlays(); $("menuAuth").click();
         }]);
         var sq = ($("settingsSearch") && $("settingsSearch").value || "").trim().toLowerCase();
@@ -6538,8 +6770,8 @@
         var people = $("callPeople"), hist = $("callHistory");
         if (!people || !hist) return;
         if (mode !== "real") {
-          people.innerHTML = '<div class="empty-note">Entra com e-mail e senha pra ligar</div>';
-          hist.innerHTML = '<div class="empty-note">Suas ligações vão aparecer aqui.</div>';
+          people.innerHTML = '<div class="empty-note">' + esc(t("callsLogin")) + '</div>';
+          hist.innerHTML = '<div class="empty-note">' + esc(t("callsEmpty")) + '</div>';
           return;
         }
         var others = realUsers.filter(function (u) { return u.uid !== fbUser.uid && !u.banned; });
@@ -6553,7 +6785,7 @@
             '<button type="button" data-call-voice="' + esc(u.uid) + '" aria-label="Ligar pra ' + esc(u.name) + '"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></button>' +
             '<button type="button" data-call-video="' + esc(u.uid) + '" aria-label="Chamada de vídeo com ' + esc(u.name) + '"><svg viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/></svg></button>' +
             "</span></div>";
-        }).join("") : '<div class="empty-note">Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos</div>';
+        }).join("") : '<div class="empty-note">' + esc(t("callsNobody")) + '</div>';
         Array.prototype.forEach.call(people.querySelectorAll("[data-call-voice]"), function (btn) {
           btn.addEventListener("click", function () { startCall(userByUid(btn.getAttribute("data-call-voice")), "voice"); });
         });
@@ -6570,7 +6802,7 @@
             '<span class="avatar" style="background:' + colorFor(out ? d.to : d.from) + '">' + esc(initials(name)) + "</span>" +
             '<span class="mid"><span class="name' + (missed ? " missed" : "") + '">' + esc(name) + "</span>" +
             '<span class="sub">' + (d.kind === "video" ? wic("video") + " " : wic("phone") + " ") + label + " · " + callWhen(d.ts) + "</span></span></div>";
-        }).join("") : '<div class="empty-note">Nenhuma ligação ainda.</div>';
+        }).join("") : '<div class="empty-note">' + esc(t("callsNone")) + '</div>';
       }
       function showCallOverlay(name, kind, status, incoming) {
         $("callName").textContent = name;
@@ -6845,7 +7077,7 @@
 
       /* ===== Coisinhas do vídeo (2ª parte) =====
          Topo igual no zap, menu ⋮ completo, fixar/favoritar/silenciar,
-         comunidades, listas, dispositivos, eventos, Pix, transmissão,
+         comunidades, listas, dispositivos, eventos, transmissão,
          câmera Vídeo/Foto/Recado, status Layout/IA e pacotes de figurinhas. */
       function prefList(key) {
         return Array.isArray(prefs[key]) ? prefs[key] : [];
@@ -6945,7 +7177,6 @@
       $("menuLists").addEventListener("click", function () { menuGo(openLists); });
       $("menuDevices").addEventListener("click", function () { menuGo(openDevices); });
       $("menuEvents").addEventListener("click", function () { menuGo(openEvents); });
-      $("menuPix").addEventListener("click", function () { menuGo(openPix); });
       $("menuBroadcast").addEventListener("click", function () { menuGo(openBroadcast); });
       $("menuFavorites").addEventListener("click", function () {
         menuGo(function () {
@@ -7125,40 +7356,6 @@
         });
       }
 
-      function openPix() {
-        var key = prefs.pixKey || "";
-        openHub("Pagamentos (Pix)",
-          '<p class="muted">Guarda sua chave Pix aqui pra copiar e mandar nas conversas. O pagamento em si é no aplicativo do seu banco, igual no zap.</p>' +
-          '<label for="hubPixKey">Sua chave Pix</label>' +
-          '<input class="hub-input" id="hubPixKey" type="text" maxlength="80" placeholder="Ex.: seu e-mail ou celular" value="' + esc(key) + '" />' +
-          '<div class="sheet-actions">' +
-          '<button class="btn" id="hubPixCopy" type="button">Copiar chave</button>' +
-          '<button class="btn primary" id="hubPixSave" type="button">Salvar</button></div>' +
-          '<div class="sheet-actions"><button class="btn" id="hubPixSend" type="button">Mandar na conversa aberta</button></div>',
-          function (body) {
-            function readKey() { return body.querySelector("#hubPixKey").value.trim(); }
-            body.querySelector("#hubPixSave").addEventListener("click", function () {
-              prefs.pixKey = readKey(); savePrefs(prefs);
-              toast(prefs.pixKey ? "Chave Pix salva" : "Chave Pix apagada.");
-            });
-            body.querySelector("#hubPixCopy").addEventListener("click", function () {
-              var k = readKey();
-              if (!k) { toast("Escreve sua chave Pix primeiro."); return; }
-              if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(k).then(function () { toast("Chave Pix copiada"); })
-                  .catch(function () { toast(k); });
-              } else toast(k);
-            });
-            body.querySelector("#hubPixSend").addEventListener("click", function () {
-              var k = readKey();
-              if (!k) { toast("Escreve sua chave Pix primeiro."); return; }
-              prefs.pixKey = k; savePrefs(prefs);
-              closeOverlays(); showTab("chats");
-              if (chatById(activeId)) sendText("💠 Meu Pix: " + k);
-              else toast("Abre uma conversa primeiro pra mandar o Pix.");
-            });
-          });
-      }
 
       function sendTextToChat(chat, text, extra) {
         extra = extra || {};
@@ -7444,9 +7641,9 @@
       function paintChatMenuLabels() {
         var c = chatById(activeId);
         if (!c) return;
-        $("menuPinLabel").textContent = isPinned(c.id) ? "Desafixar conversa" : "Fixar conversa";
-        $("menuFavLabel").textContent = isFavChat(c.id) ? "Tirar das favoritas" : "Adicionar às favoritas";
-        $("menuMuteLabel").textContent = isMutedChat(c.id) ? "Reativar notificações" : "Silenciar notificações";
+        $("menuPinLabel").textContent = isPinned(c.id) ? t("unpin") : t("pin");
+        $("menuFavLabel").textContent = isFavChat(c.id) ? t("unfav") : t("fav");
+        $("menuMuteLabel").textContent = isMutedChat(c.id) ? t("unmute") : t("mute");
       }
       $("menuBtn").addEventListener("click", paintChatMenuLabels);
       $("menuPinBtn").addEventListener("click", function () {
@@ -7464,6 +7661,7 @@
       $("menuMuteBtn").addEventListener("click", function () {
         var c = chatById(activeId); if (!c) return;
         var on = togglePrefList("mutedChats", c.id);
+        syncNotifPrefsToServer();
         closeOverlays(); renderList();
         toast(on ? "Conversa silenciada" : "Notificações reativadas");
       });
@@ -8155,6 +8353,7 @@
       renderAll();
       updateChrome();
       startApp();
+      setupPushNotifications();
     </script>
   <!-- ===== Vídeo 2 do Benny + balão igual ao zap + botão Atualizar ===== -->
 <style>
@@ -8256,7 +8455,7 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <div class="w2-back" id="w2Back"></div>
 <div class="w2-sheet" id="w2Attach" role="dialog" aria-label="Anexar">
  <div class="w2-grid" id="w2AttachGrid"></div>
- <div class="sheet-actions"><button class="btn" id="w2AttachClose" type="button">Fechar</button></div>
+ <div class="sheet-actions"><button class="btn" id="w2AttachClose" type="button" data-i18n="close">Fechar</button></div>
 </div>
 <input type="file" id="w2DocInput" class="sr-only" aria-label="Escolher documento" />
 <input type="file" id="w2GroupPhotoInput" accept="image/*" class="sr-only" aria-label="Foto do grupo" />
@@ -8278,8 +8477,42 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <script>
 (function(){
 "use strict";
-var W2_VERSION="3.0";
+var W2_VERSION="3.4";
 window.WISP_VERSION=W2_VERSION;
+var HOSTED_BASE="https://ackerman-chat-9cd5f.web.app";
+var __cv=document.getElementById("creditsVersion");
+if(__cv)__cv.textContent=W2_VERSION;
+function cmpVer(a,b){var pa=String(a||"0").split("."),pb=String(b||"0").split(".");for(var i=0;i<Math.max(pa.length,pb.length);i++){var x=parseInt(pa[i]||"0",10)||0,y=parseInt(pb[i]||"0",10)||0;if(x!==y)return x<y?-1:1}return 0}
+function fetchHostedVersion(timeoutMs){
+ return new Promise(function(resolve){
+  if(!window.fetch){resolve(null);return}
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;resolve(null)}},timeoutMs||3000);
+  var ctrl=null;
+  try{ctrl=new AbortController();setTimeout(function(){try{ctrl.abort()}catch(e){}},timeoutMs||3000)}catch(e){}
+  fetch(HOSTED_BASE+"/version.json",{cache:"no-store",signal:ctrl?ctrl.signal:undefined})
+   .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+   .then(function(j){if(!done){done=true;clearTimeout(timer);resolve(j&&j.version?String(j.version):null)}})
+   .catch(function(){if(!done){done=true;clearTimeout(timer);resolve(null)}});
+ });
+}
+/* Ao abrir: se tem versão mais nova hospedada e internet, carrega o app
+   a partir da URL hospedada (o mesmo arquivo, sempre atualizado). Sem
+   internet, sem versão nova, ou já estando no endereço hospedado,
+   continua na cópia local. A sessão de login é por endereço, então na
+   primeira vez depois da troca pode pedir pra entrar de novo. */
+if(/^https?:$/.test(location.protocol)&&location.hostname!=="ackerman-chat-9cd5f.web.app"&&navigator.onLine!==false){
+ try{
+  if(!sessionStorage.getItem("w2AutoUpd")){
+   fetchHostedVersion(3000).then(function(v){
+    if(v&&cmpVer(v,W2_VERSION)>0){
+     try{sessionStorage.setItem("w2AutoUpd","1")}catch(e){}
+     location.replace(HOSTED_BASE+"/");
+    }
+   });
+  }
+ }catch(e){}
+}
 function el(id){return document.getElementById(id)}
 function esc2(s){return typeof esc==="function"?esc(s):String(s==null?"":s)}
 function toast2(t){if(typeof toast==="function")toast(t)}
@@ -8317,20 +8550,27 @@ function doUpdate(){
  if(updating)return;updating=true;
  var box=el("w2Update"),bar=el("w2UpBar"),pct=el("w2UpPct"),hint=el("w2UpHint");
  box.classList.add("open");var p=0;
- var hosted=/^https?:$/.test(location.protocol);
- hint.textContent=hosted?"Baixando a versão mais nova…":"Conferindo se tem versão nova…";
+ hint.textContent="Conferindo se tem versão nova…";
+ var checked=false,hostedVer=null;
+ fetchHostedVersion(4000).then(function(v){checked=true;hostedVer=v;});
  var iv=setInterval(function(){
-  p=Math.min(100,p+Math.ceil(Math.random()*9));
+  /* A barra anda até 90% enquanto confere; só fecha em 100% quando a
+     resposta chega (ou o tempo esgota). */
+  var target=checked?100:90;
+  p=Math.min(target,p+Math.ceil(Math.random()*9));
   bar.style.width=p+"%";pct.textContent=p+"%";
   if(p>=100){clearInterval(iv);
    setTimeout(function(){
     box.classList.remove("open");updating=false;
-    if(hosted){
-     var u=new URL(location.href);u.searchParams.set("v",Date.now());
-     location.replace(u.toString());
+    if(hostedVer&&cmpVer(hostedVer,W2_VERSION)>0){
+     if(location.hostname==="ackerman-chat-9cd5f.web.app"){
+      var u=new URL(location.href);u.searchParams.set("v",Date.now());
+      location.replace(u.toString());
+     }else location.replace(HOSTED_BASE+"/");
+    }else if(hostedVer){
+     toast2("Você já está na versão mais nova ("+W2_VERSION+").");
     }else{
-     toast2("WispChat atualizado! Você está na versão "+W2_VERSION+
-      ". No link (hospedado), ele atualiza sozinho sem mandar arquivo novo.");
+     toast2("Não consegui conferir agora. Confere a internet e tenta de novo.");
     }
    },450);
   }
@@ -8341,7 +8581,7 @@ function addUpdateButtons(){
  var dots=el("dotsMenu");
  if(dots&&!el("menuUpdate")){
   var b=document.createElement("button");b.type="button";b.id="menuUpdate";
-  b.innerHTML='<span aria-hidden="true">'+wic("refresh")+'</span><span>Atualizar WispChat'+
+  b.innerHTML='<span aria-hidden="true">'+wic("refresh")+'</span><span>'+(typeof t==="function"?t("updateApp"):"Atualizar WispChat")+
    '<span class="sub">Versão '+W2_VERSION+' · carrega até 100%</span></span>';
   b.addEventListener("click",function(){
    if(typeof closeDotsMenu==="function")closeDotsMenu();doUpdate();});
@@ -8351,7 +8591,7 @@ function addUpdateButtons(){
  if(set&&!el("w2SetUpdate")){
   var s=document.createElement("button");s.type="button";s.id="w2SetUpdate";
   s.className="w2-row";
-  s.innerHTML='<span style="font-size:1.3rem">'+wic("refresh")+'</span><span style="flex:1">Atualizar WispChat'+
+  s.innerHTML='<span style="font-size:1.3rem">'+wic("refresh")+'</span><span style="flex:1">'+(typeof t==="function"?t("updateApp"):"Atualizar WispChat")+
    '<span class="sub">Versão '+W2_VERSION+' · toca pra atualizar até 100%</span></span><span>›</span>';
   s.addEventListener("click",doUpdate);
   set.parentNode.insertBefore(s,set.nextSibling);
@@ -8379,7 +8619,7 @@ if(/^https?:$/.test(location.protocol)&&window.fetch){
 function el(id){return document.getElementById(id)}
 /* ---------- Folha do clipe igual no vídeo ---------- */
 var items=[
- ["file","Documento","#7f66ff","doc"],["pix","Pix","#00bfa5","pix"],
+ ["file","Documento","#7f66ff","doc"],
  ["bag","Catálogo","#ff7a59","catalog"],["zap","Resposta rápida","#f2c94c","quick"],
  ["mappin","Localização","#25d366","loc"],["user","Contato","#2e9cca","contact"],
  ["poll","Enquete","#f2994a","poll"],["calendar","Evento","#eb5757","event"],
@@ -8403,7 +8643,6 @@ el("w2AttachGrid").addEventListener("click",function(e){
  if(k==="gallery"){closeAttach();el("fileInput").click();return}
  if(k==="camera"){closeAttach();var cb=el("cameraBtn");if(cb)cb.click();return}
  if(k==="doc"){closeAttach();el("w2DocInput").click();return}
- if(k==="pix"){closeAttach();if(typeof openPix==="function")openPix();return}
  if(k==="event"){closeAttach();if(typeof openEvents==="function")openEvents();return}
  if(k==="catalog")return catalogForm();
  if(k==="quick")return quickList();
@@ -8843,8 +9082,7 @@ function groupSettings(c){
   '<span style="flex:1">Tema da conversa</span><span>›</span></button>'+
   '<button type="button" class="w2-row danger" data-w2g="leave"><span>' + wic("logout") + '</span>'+
   '<span style="flex:1">Sair do grupo</span></button>'+
-  '<button type="button" class="w2-row danger" data-w2g="report"><span>' + wic("flag") + '</span>'+
-  '<span style="flex:1">Denunciar grupo</span></button>';
+  '';
 }
 function renderGroupInfo(){
  var c=chatById(activeId);if(!c||c.type!=="group")return;
@@ -8889,7 +9127,7 @@ function renderGroupInfo(){
    return '<button type="button" role="tab" data-w2gtab="'+t[0]+'" aria-selected="'+
     (groupTab===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>'+
   '<div id="groupMembers">'+body+'</div>'+
-  '<div class="sheet-actions"><button class="btn primary" data-close type="button">Fechar</button></div>';
+  '<div class="sheet-actions"><button class="btn primary" data-close type="button" data-i18n="close">Fechar</button></div>';
  sheet.querySelectorAll("[data-close]").forEach(function(b){
   b.addEventListener("click",closeOverlays)});
  sheet.querySelectorAll("[data-w2gtab]").forEach(function(b){
@@ -9093,13 +9331,6 @@ window.groupAction=function(c,k){
    var members=(c.members||[]).filter(function(u){return !fbUser||u!==fbUser.uid});
    updChat(c,{members:members},"Você saiu do grupo");
    closeOverlays();renderAll(true)})});return}
- if(k==="report"){
-  openHub(wic("flag") + " Denunciar grupo",
-  '<p class="muted">Conta o que aconteceu. O criador do WispChat recebe o aviso.</p>'+
-  '<textarea class="bio" id="w2ReportText" maxlength="300" placeholder="Motivo da denúncia"></textarea>'+
-  '<div class="sheet-actions"><button class="btn primary" id="w2ReportSend" type="button">Denunciar</button></div>',
-  function(body){body.querySelector("#w2ReportSend").addEventListener("click",function(){
-   closeOverlays();toast("Denúncia enviada. Obrigado por avisar")})});return}
 };
 })();
 </script>
