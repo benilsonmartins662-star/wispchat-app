@@ -1,4 +1,15 @@
 # WispChat — compilar o APK de graça no GitHub Actions
+#
+# Como funciona:
+# 1. O GitHub pega os arquivos deste repositório.
+# 2. Instala o Node e as dependências (npm ci).
+# 3. Cria a plataforma Android com o Capacitor (se ainda não existir)
+#    e copia o site (www/index.html) para dentro do app.
+# 4. Coloca as permissões (internet, microfone, câmera, fotos) no app.
+# 5. Compila o APK com o Gradle e deixa o arquivo pronto para baixar
+#    na aba "Actions" > "Artifacts".
+#
+# Não usa nenhum segredo, nenhuma conta paga e nenhuma chave.
 
 name: Build APK
 
@@ -58,6 +69,11 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+
+      - name: Colocar o ícone oficial do WispChat
+        run: |
+          unzip -o assets/icons.zip -d android/app/src/main/res/
+          ls android/app/src/main/res/mipmap-xxxhdpi/
 
       - name: Ajustar o nível do Android para 36
         run: |
