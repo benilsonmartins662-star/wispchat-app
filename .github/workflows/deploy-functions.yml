@@ -1,0 +1,56 @@
+# WispChat — publicar a Cloud Function de notificação push
+#
+# Quando: push na branch main que mexe em functions/ (ou neste workflow).
+# Como: autentica com a conta de serviço guardada no segredo do repositório
+# FIREBASE_SERVICE_ACCOUNT e publica só as Functions do projeto
+# ackerman-chat-9cd5f. Não mexe no Hosting nem no APK.
+#
+# Por que google-github-actions/auth + firebase-tools (e não w9jds/firebase-action):
+# - auth é a action oficial do Google: só autentica, não esconde nada.
+# - firebase-tools é instalado com versão fixada (^15), então o deploy não
+#   quebra do nada quando sai versão nova da ferramenta.
+# - w9jds/firebase-action é um embrulho de terceiro que fixa o firebase-tools
+#   dele e usa token antigo; aqui o controle da versão é nosso e o comando
+#   de deploy aparece escrito, fácil de conferir e de copiar para o terminal.
+
+name: Deploy Cloud Functions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/**"
+      - ".github/workflows/deploy-functions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: functions/package-lock.json
+
+      - name: Instalar as dependências da função
+        working-directory: functions
+        run: npm ci
+
+      - name: Autenticar no Google Cloud com a conta de serviço
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Instalar o firebase-tools
+        run: npm install -g firebase-tools@15
+
+      - name: Publicar as Functions
+        run: firebase deploy --only functions --project ackerman-chat-9cd5f --non-interactive

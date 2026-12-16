@@ -1,0 +1,69 @@
+# WispChat — publicar o site no Firebase Hosting
+#
+# Quando: push na branch main que mexe em www/index.html (ou neste workflow).
+# O que faz:
+#   1. Copia www/index.html para hosting/index.html (o Firebase Hosting
+#      publica a pasta hosting/).
+#   2. Lê a versão do app de dentro do próprio www/index.html (o W2_VERSION)
+#      e escreve hosting/version.json com ela — assim a versão publicada
+#      nunca fica desatualizada porque ninguém precisa lembrar de trocar
+#      o número em dois lugares.
+#   3. Publica o Hosting do projeto ackerman-chat-9cd5f no endereço
+#      https://ackerman-chat-9cd5f.web.app
+# Não mexe nas Functions nem no APK.
+
+name: Deploy Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "www/index.html"
+      - ".github/workflows/deploy-hosting.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-hosting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar os arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Preparar a pasta do Hosting
+        run: |
+          mkdir -p hosting
+          cp www/index.html hosting/index.html
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("www/index.html", "utf8");
+            const m = html.match(/var W2_VERSION="([^"]+)"/);
+            if (!m) { console.error("W2_VERSION não encontrado em www/index.html"); process.exit(1); }
+            const versionJson = {
+              version: m[1],
+              updatedAt: new Date().toISOString(),
+              source: "www/index.html"
+            };
+            fs.writeFileSync("hosting/version.json", JSON.stringify(versionJson, null, 2) + "\n");
+            console.log("Versão do app: " + m[1]);
+          '
+          echo "--- hosting/version.json ---"
+          cat hosting/version.json
+
+      - name: Autenticar no Google Cloud com a conta de serviço
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+
+      - name: Instalar o firebase-tools
+        run: npm install -g firebase-tools@15
+
+      - name: Publicar o Hosting
+        run: firebase deploy --only hosting --project ackerman-chat-9cd5f --non-interactive
