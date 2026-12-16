@@ -1,0 +1,1 @@
+{"dependencies":{"firebase-admin":"^13.10.0","firebase-functions":"^6.6.0"},"description":"Cloud Functions do WispChat: notificação push (FCM) quando chega mensagem nova.","engines":{"node":"22"},"main":"index.js","name":"wispchat-functions","private":true,"scripts":{"test":"node --check index.js"}}
