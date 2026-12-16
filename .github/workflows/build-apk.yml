@@ -31,7 +31,7 @@ jobs:
         run: |
           SDK_HOME="${ANDROID_HOME:-/usr/lib/android-sdk}"
           echo "Procurando o Android SDK em: $SDK_HOME"
-          SDKMANAGER=$(find "$SDK_HOME/cmdline-tools" -maxdepth 2 -name sdkmanager -type f 2>/dev/null | head -1)
+          SDKMANAGER=$(find "$SDK_HOME/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | head -1)
           if [ -z "$SDKMANAGER" ]; then
             echo "SDK não achado, baixando as ferramentas..."
             cd /tmp
@@ -48,7 +48,7 @@ jobs:
           echo "$SDK_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
           echo "$SDK_HOME/platform-tools" >> $GITHUB_PATH
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;36.0.0" "build-tools;37.0.0" "platform-tools"
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Instalar as dependências do projeto
         run: npm ci
@@ -58,6 +58,11 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           fi
+
+      - name: Ajustar o nível do Android para 36
+        run: |
+          sed -i -E 's/(compileSdkVersion = )[0-9]+/\136/; s/(targetSdkVersion = )[0-9]+/\136/' android/variables.gradle
+          grep -E "SdkVersion" android/variables.gradle
 
       - name: Copiar o site para dentro do app
         run: npx cap sync android
