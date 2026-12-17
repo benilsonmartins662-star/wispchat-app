@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="wisp-version" content="3.7" />
+    <meta name="wisp-version" content="3.8" />
     <link rel="icon" href="data:," />
     <title>WispChat</title>
     <style>
@@ -2021,6 +2021,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Motivo: sem conexão com o servidor.",
         "failReadChatsReasonOther":"Motivo: {code}",
         "failReadChatsReasonPerm":"Motivo: sem permissão — confere as regras do Firestore.",
+        "failReadChatsBusy":"Não consegui ler as conversas agora. O servidor está sobrecarregado no momento. Tentando de novo sozinho.",
+        "failReadChatsReasonBusy":"Motivo: {code}",
         "failReadVideo":"Não consegui ler esse vídeo.",
         "failRecordPickReady":"Não deu pra gravar aqui. Escolhe um áudio pronto.",
         "failRepost":"Não consegui repostar. Confere a internet.",
@@ -2747,6 +2749,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Reason: no connection to the server.",
         "failReadChatsReasonOther":"Reason: {code}",
         "failReadChatsReasonPerm":"Reason: no permission — check the Firestore rules.",
+        "failReadChatsBusy":"Couldn't read the chats right now. The server is overloaded at the moment. Trying again on my own.",
+        "failReadChatsReasonBusy":"Reason: {code}",
         "failReadVideo":"I couldn't read that video.",
         "failRecordPickReady":"I couldn't record here. Choose a ready audio.",
         "failRepost":"I couldn't repost. Check the internet.",
@@ -3473,6 +3477,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Motivo: sin conexión con el servidor.",
         "failReadChatsReasonOther":"Motivo: {code}",
         "failReadChatsReasonPerm":"Motivo: sin permiso — revisa las reglas de Firestore.",
+        "failReadChatsBusy":"No pude leer los chats ahora. El servidor está sobrecargado en este momento. Intentando de nuevo solo.",
+        "failReadChatsReasonBusy":"Motivo: {code}",
         "failReadVideo":"No pude leer ese video.",
         "failRecordPickReady":"No pude grabar aquí. Elige un audio listo.",
         "failRepost":"No pude republicar. Revisa el internet.",
@@ -4199,6 +4205,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Motif : pas de connexion au serveur.",
         "failReadChatsReasonOther":"Motif : {code}",
         "failReadChatsReasonPerm":"Motif : pas d'autorisation — vérifiez les règles Firestore.",
+        "failReadChatsBusy":"Impossible de lire les discussions pour le moment. Le serveur est surchargé en ce moment. Nouvelle tentative automatique.",
+        "failReadChatsReasonBusy":"Motif : {code}",
         "failReadVideo":"Impossible de lire cette vidéo.",
         "failRecordPickReady":"Je n'ai pas pu enregistrer ici. Choisissez un audio prêt.",
         "failRepost":"Impossible de repartager. Vérifiez internet.",
@@ -4925,6 +4933,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Grund: keine Verbindung zum Server.",
         "failReadChatsReasonOther":"Grund: {code}",
         "failReadChatsReasonPerm":"Grund: keine Berechtigung — prüfe die Firestore-Regeln.",
+        "failReadChatsBusy":"Chats konnten gerade nicht gelesen werden. Der Server ist im Moment überlastet. Ich versuche es von selbst erneut.",
+        "failReadChatsReasonBusy":"Grund: {code}",
         "failReadVideo":"Dieses Video konnte nicht gelesen werden.",
         "failRecordPickReady":"Ich konnte hier nicht aufnehmen. Wähle eine fertige Audiodatei.",
         "failRepost":"Reposten fehlgeschlagen. Prüfe das Internet.",
@@ -5651,6 +5661,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "failReadChatsReasonConn":"Motivo: senza connessione al server.",
         "failReadChatsReasonOther":"Motivo: {code}",
         "failReadChatsReasonPerm":"Motivo: senza permesso — controlla le regole Firestore.",
+        "failReadChatsBusy":"Non sono riuscito a leggere le chat ora. Il server è sovraccarico al momento. Riprovo da solo.",
+        "failReadChatsReasonBusy":"Motivo: {code}",
         "failReadVideo":"Non sono riuscito a leggere quel video.",
         "failRecordPickReady":"Non sono riuscito a registrare qui. Scegli un audio pronto.",
         "failRepost":"Non sono riuscito a ricondividere. Controlla internet.",
@@ -6352,8 +6364,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       /* O Benny é o CEO: só a conta dele tem poderes no aplicativo.
          Aqui fica só o resumo da conta dele, não o e-mail. */
       /* Contas do Benny (só o resumo numérico, sem e-mail aqui). A primeira
-         é a conta principal dele; as outras duas também são dele. */
-      var CEO_ACCOUNT_HASHES = [3408771090, 2564090242, 2322726278];
+         é a conta principal dele; a outra também é dele. */
+      var CEO_ACCOUNT_HASHES = [3408771090, 2564090242];
       var CEO_ACCOUNT_HASH = CEO_ACCOUNT_HASHES[0];
       function accountHash(email) {
         var h = 5381, e = String(email || "").toLowerCase();
@@ -10101,8 +10113,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         return palette[h % palette.length];
       }
       function stopListeners() {
-        clearChatsRetry();
+        chatsRetry.clear();
+        usersRetry.clear();
+        if (verifyRetry) verifyRetry.clear();
         chatsListenerDead = false;
+        usersListenerDead = false;
+        verifyReqsDead = false;
         if (unsubChats) { unsubChats(); unsubChats = null; }
         if (unsubUsers) { unsubUsers(); unsubUsers = null; }
         if (unsubMessages) { unsubMessages(); unsubMessages = null; }
@@ -10151,7 +10167,11 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           var meRef = db.collection("users").doc(user.uid);
           meRef.get().then(function (doc) {
             var patch = { email: firebase.firestore.FieldValue.delete() };
+            /* v3.8: o cargo só é gravado para o CEO. Quem não é CEO tem o
+               campo apagado — assim o documento de quem ganhou o cargo por
+               engano (ex.: o Dust) é limpo na próxima abertura do app. */
             if (isCEO()) patch.role = "ceo";
+            else patch.role = firebase.firestore.FieldValue.delete();
             if (!doc.exists) {
               patch.name = myName; patch.bio = ""; patch.photo = "";
               patch.banned = false; patch.updatedAt = Date.now();
@@ -10251,11 +10271,22 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             return [u.uid, u.name, u.bio, u.photo, u.role, u.verified, u.banned,
               isOnlineUser(u) ? 1 : 0].join("|");
           }).join(";");
+          usersListenerDead = false;
+          usersRetry.reset();
           if (sig !== usersDisplaySig) {
             usersDisplaySig = sig;
             renderAll(true);
           }
-        }, function () { /* lista de pessoas é apoio; sem ela o resto funciona */ });
+        }, function (err) {
+          /* v3.8: sem a lista de pessoas o painel do CEO mostra "0 pessoas"
+             e a tela de nova conversa fica vazia. Tenta de novo sozinho
+             com a mesma espera das conversas (10 s até 5 min no 429),
+             sem aviso na tela — a lista é apoio, o chat continua. */
+          usersListenerDead = true;
+          var code = (err && err.code) ? String(err.code) : "unknown";
+          console.warn("[WispChat] listenUsers erro:", code, err);
+          usersRetry.schedule(isQuotaCode(code));
+        });
       }
       function mapChatDoc(doc, old) {
         var d = doc.data();
@@ -10291,45 +10322,73 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         };
       }
       var lastNotifMsg = {};
-      /* v3.7 — nova tentativa automática do listener de conversas. O
-         Firestore mata o listener quando dá erro (ex.: regra negando a
-         leitura) e a lista ficava vazia até reabrir o app. Agora o app
-         assina de novo sozinho: 3 s na primeira vez, depois dobrando até
-         30 s. O erro nunca apaga as conversas já carregadas, e o aviso
-         mostra o motivo real (código do Firestore) em linguagem simples. */
-      var chatsRetryTimer = null;
-      var chatsRetryDelay = 3000;
-      var chatsRetryUid = null;
-      var chatsListenerDead = false;
-      function clearChatsRetry() {
-        if (chatsRetryTimer) { clearTimeout(chatsRetryTimer); chatsRetryTimer = null; }
+      /* v3.8 — ajudante de nova tentativa para os listeners (conversas,
+         pessoas e pedidos de verificação). O Firestore mata o listener
+         quando dá erro e a lista ficava vazia até reabrir o app; agora o
+         app assina de novo sozinho. Nos erros comuns a espera começa em
+         3 s e dobra até 30 s. No 429 (servidor sobrecarregado, ex.: cota
+         do plano gratuito estourada) a espera começa em 10 s e dobra até
+         5 min — insistir de 3 em 3 s só martelaria o servidor. O erro
+         nunca apaga o que já foi carregado, e o aviso mostra o motivo
+         real em linguagem simples. */
+      function isQuotaCode(code) {
+        var c = String(code || "").toLowerCase().replace(/^firestore\//, "");
+        return c === "429" || c === "resource-exhausted";
       }
+      function makeListenerRetry(fn) {
+        var st = { timer: null, delay: 3000, delay429: 10000, lastQuota: false, uid: null };
+        function clear() {
+          if (st.timer) { clearTimeout(st.timer); st.timer = null; }
+        }
+        function schedule(quota) {
+          if (mode !== "real" || !fbUser) return;
+          if (st.timer) return;
+          st.uid = fbUser.uid;
+          st.lastQuota = !!quota;
+          var delay = quota ? st.delay429 : st.delay;
+          if (quota) st.delay429 = Math.min(st.delay429 * 2, 300000);
+          else st.delay = Math.min(st.delay * 2, 30000);
+          st.timer = setTimeout(function () {
+            st.timer = null;
+            if (mode !== "real" || !fbUser || fbUser.uid !== st.uid) return;
+            fn();
+          }, delay);
+        }
+        function retryIfDead(dead) {
+          /* Volta pra tela / conexão voltou: tenta na hora só se o
+             listener estiver morto E a última falha não tiver sido 429.
+             No 429 a espera marcada continua valendo — furar a fila só
+             martelaria o servidor sobrecarregado. */
+          if (!dead) return;
+          if (mode !== "real" || !fbUser) return;
+          if (st.timer) return;
+          if (st.lastQuota) return;
+          st.delay = 3000;
+          fn();
+        }
+        function reset() {
+          st.delay = 3000; st.delay429 = 10000; st.lastQuota = false; clear();
+        }
+        return { schedule: schedule, retryIfDead: retryIfDead, reset: reset, clear: clear, state: st };
+      }
+      var chatsRetry = makeListenerRetry(listenChats);
+      var usersRetry = makeListenerRetry(listenUsers);
+      /* A instância dos pedidos de verificação é criada no script dos
+         pedidos (usa o mesmo ajudante); aqui fica só o lugar dela. */
+      var verifyRetry = null;
+      var chatsListenerDead = false;
+      var usersListenerDead = false;
+      var verifyReqsDead = false;
       function chatsReadReason(code) {
+        if (isQuotaCode(code)) return t("failReadChatsReasonBusy").replace("{code}", code);
         if (code === "permission-denied") return t("failReadChatsReasonPerm");
         if (code === "unavailable") return t("failReadChatsReasonConn");
         return t("failReadChatsReasonOther").replace("{code}", code);
       }
-      function scheduleChatsRetry() {
-        if (mode !== "real" || !fbUser) return;
-        if (chatsRetryTimer) return;
-        chatsRetryUid = fbUser.uid;
-        var delay = chatsRetryDelay;
-        chatsRetryDelay = Math.min(chatsRetryDelay * 2, 30000);
-        chatsRetryTimer = setTimeout(function () {
-          chatsRetryTimer = null;
-          if (mode !== "real" || !fbUser || fbUser.uid !== chatsRetryUid) return;
-          listenChats();
-        }, delay);
-      }
       function retryChatsIfDead() {
-        /* Tenta de novo na hora quando o app volta pra tela ou a conexão
-           volta — só se o listener estiver morto; se estiver vivo, não
-           mexe em nada. */
-        if (!chatsListenerDead) return;
-        if (mode !== "real" || !fbUser) return;
-        if (chatsRetryTimer) return;
-        chatsRetryDelay = 3000;
-        listenChats();
+        chatsRetry.retryIfDead(chatsListenerDead);
+        usersRetry.retryIfDead(usersListenerDead);
+        if (verifyRetry) verifyRetry.retryIfDead(verifyReqsDead);
       }
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) retryChatsIfDead();
@@ -10343,8 +10402,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           .where("members", "array-contains", fbUser.uid);
         unsubChats = q.onSnapshot(function (snap) {
           chatsListenerDead = false;
-          chatsRetryDelay = 3000;
-          clearChatsRetry();
+          chatsRetry.reset();
           var oldById = {};
           chats.forEach(function (c) { oldById[c.id] = c; });
           var next = [];
@@ -10385,15 +10443,16 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           }
           renderAll(true);
         }, function (err) {
-          /* v3.7: o listener morreu. NÃO apaga as conversas já carregadas
+          /* v3.8: o listener morreu. NÃO apaga as conversas já carregadas
              (nada aqui toca em `chats` nem chama renderAll), mostra o
              motivo real no aviso e agenda a nova tentativa sozinho. */
           unsubChats = null;
           chatsListenerDead = true;
           var code = (err && err.code) ? String(err.code) : "unknown";
+          var quota = isQuotaCode(code);
           console.warn("[WispChat] listenChats erro:", code, err);
-          toast(t("failReadChats") + " " + chatsReadReason(code));
-          scheduleChatsRetry();
+          toast((quota ? t("failReadChatsBusy") : t("failReadChats")) + " " + chatsReadReason(code));
+          chatsRetry.schedule(quota);
         });
       }
       function listenMessages(chatId) {
@@ -13147,7 +13206,7 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <script>
 (function(){
 "use strict";
-var W2_VERSION="3.7";
+var W2_VERSION="3.8";
 window.WISP_VERSION=W2_VERSION;
 var HOSTED_BASE="https://ackerman-chat-9cd5f.web.app";
 var __cv=document.getElementById("creditsVersion");
@@ -16818,6 +16877,15 @@ function requestVerification() {
     toast(t("verifySendFail"));
   });
 }
+/* v3.8: nova tentativa dos pedidos de verificação com a mesma espera
+   das conversas (10 s até 5 min no 429). Só tenta de novo com o painel
+   do CEO aberto; se ele fechou, a próxima abertura carrega os pedidos. */
+function retryVerificationLoad() {
+  var ov = document.getElementById("ceoOverlay");
+  if (!ov || !ov.classList.contains("open")) return;
+  loadVerificationRequests(true);
+}
+if (typeof makeListenerRetry === "function") verifyRetry = makeListenerRetry(retryVerificationLoad);
 function loadVerificationRequests(force) {
   var sec = document.getElementById("ceoVerifySection");
   if (!sec) {
@@ -16839,6 +16907,8 @@ function loadVerificationRequests(force) {
   }
   sec.innerHTML = '<h3>' + t("verifyRequestsTitle") + '</h3><p class="muted">' + t("verifyLoading") + '</p>';
   function renderReqs(reqs) {
+    verifyReqsDead = false;
+    if (verifyRetry) verifyRetry.reset();
     var html = '<h3>' + t("verifyRequestsTitle") + '</h3>' +
       '<p class="muted">' + t("verifyCeoHint") + '</p>';
     if (!reqs.length) {
@@ -16861,14 +16931,24 @@ function loadVerificationRequests(force) {
       b.addEventListener("click", function () { denyVerification(b.getAttribute("data-verify-deny")); });
     });
   }
+  function failVerifyReqs(err) {
+    /* Zera o cache de 15 s para a próxima abertura tentar na hora, e
+       agenda a nova tentativa sozinha com a mesma espera das conversas. */
+    verifyReqsLoadedAt = 0;
+    verifyReqsDead = true;
+    var code = (err && err.code) ? String(err.code) : "unknown";
+    console.warn("[WispChat] pedidos de verificação erro:", code, err);
+    sec.innerHTML = '<h3>' + t("verifyRequestsTitle") + '</h3><p class="muted">' + t("verifyLoadFail") + '</p>';
+    if (verifyRetry) verifyRetry.schedule(isQuotaCode(code));
+  }
   function loadAll() {
     db.collection("verificationRequests").get().then(function (snap) {
       var reqs = [];
       snap.forEach(function (doc) { var d = doc.data(); if (d.status === "pending") reqs.push(d); });
       reqs.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
       renderReqs(reqs);
-    }).catch(function () {
-      sec.innerHTML = '<h3>' + t("verifyRequestsTitle") + '</h3><p class="muted">' + t("verifyLoadFail") + '</p>';
+    }).catch(function (err) {
+      failVerifyReqs(err);
     });
   }
   try {
