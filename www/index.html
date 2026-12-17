@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="wisp-version" content="3.5" />
+    <meta name="wisp-version" content="3.7" />
     <link rel="icon" href="data:," />
     <title>WispChat</title>
     <style>
@@ -950,6 +950,14 @@
 .w35-send{width:3rem;height:3rem;border-radius:50%;background:#25d366;color:#fff;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
 .w35-send:disabled{opacity:.5}
 .w35-send svg{width:1.4rem;height:1.4rem;fill:#fff}
+/* ===== v3.6 editor de status: digitar direto na prévia ===== */
+textarea.w35-textprev{width:86%;background:transparent;border:0;outline:none;resize:none;overflow:hidden;font-family:inherit;text-align:center}
+textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
+.w35-priv svg{width:1.1rem;height:1.1rem;flex:none}
+.w35-tools button svg,.w35-x svg{width:1.25rem;height:1.25rem;flex:none}
+.w35-audio-ui svg{width:1.6rem;height:1.6rem}
+.w35-send{width:3.4rem;height:3.4rem}
+.w35-send svg{width:1.6rem;height:1.6rem}
 .w35-muted-sec{margin:.4rem 0 .8rem}
 .w35-muted-title{color:var(--muted,#8696a0);font-size:.9rem;font-weight:600;margin:.2rem .2rem .4rem}
 .w35v-top{display:flex;align-items:center;gap:.5rem;padding:.6rem .7rem;color:#fff;background:#111b21}
@@ -2010,6 +2018,9 @@
         "failReact":"Não consegui reagir agora. Confere a internet.",
         "failReadAudio":"Não consegui ler esse áudio.",
         "failReadChats":"Não consegui ler as conversas. Confere as regras do Firestore e a internet.",
+        "failReadChatsReasonConn":"Motivo: sem conexão com o servidor.",
+        "failReadChatsReasonOther":"Motivo: {code}",
+        "failReadChatsReasonPerm":"Motivo: sem permissão — confere as regras do Firestore.",
         "failReadVideo":"Não consegui ler esse vídeo.",
         "failRecordPickReady":"Não deu pra gravar aqui. Escolhe um áudio pronto.",
         "failRepost":"Não consegui repostar. Confere a internet.",
@@ -2733,6 +2744,9 @@
         "failReact":"I couldn't react now. Check the internet.",
         "failReadAudio":"I couldn't read that audio.",
         "failReadChats":"I couldn't read the chats. Check the Firestore rules and the internet.",
+        "failReadChatsReasonConn":"Reason: no connection to the server.",
+        "failReadChatsReasonOther":"Reason: {code}",
+        "failReadChatsReasonPerm":"Reason: no permission — check the Firestore rules.",
         "failReadVideo":"I couldn't read that video.",
         "failRecordPickReady":"I couldn't record here. Choose a ready audio.",
         "failRepost":"I couldn't repost. Check the internet.",
@@ -3456,6 +3470,9 @@
         "failReact":"No pude reaccionar ahora. Revisa el internet.",
         "failReadAudio":"No pude leer ese audio.",
         "failReadChats":"No pude leer los chats. Revisa las reglas de Firestore y el internet.",
+        "failReadChatsReasonConn":"Motivo: sin conexión con el servidor.",
+        "failReadChatsReasonOther":"Motivo: {code}",
+        "failReadChatsReasonPerm":"Motivo: sin permiso — revisa las reglas de Firestore.",
         "failReadVideo":"No pude leer ese video.",
         "failRecordPickReady":"No pude grabar aquí. Elige un audio listo.",
         "failRepost":"No pude republicar. Revisa el internet.",
@@ -4179,6 +4196,9 @@
         "failReact":"Impossible de réagir pour le moment. Vérifiez internet.",
         "failReadAudio":"Impossible de lire cet audio.",
         "failReadChats":"Impossible de lire les discussions. Vérifiez les règles Firestore et internet.",
+        "failReadChatsReasonConn":"Motif : pas de connexion au serveur.",
+        "failReadChatsReasonOther":"Motif : {code}",
+        "failReadChatsReasonPerm":"Motif : pas d'autorisation — vérifiez les règles Firestore.",
         "failReadVideo":"Impossible de lire cette vidéo.",
         "failRecordPickReady":"Je n'ai pas pu enregistrer ici. Choisissez un audio prêt.",
         "failRepost":"Impossible de repartager. Vérifiez internet.",
@@ -4902,6 +4922,9 @@
         "failReact":"Reagieren gerade nicht möglich. Prüfe das Internet.",
         "failReadAudio":"Dieses Audio konnte nicht gelesen werden.",
         "failReadChats":"Chats konnten nicht gelesen werden. Prüfe die Firestore-Regeln und das Internet.",
+        "failReadChatsReasonConn":"Grund: keine Verbindung zum Server.",
+        "failReadChatsReasonOther":"Grund: {code}",
+        "failReadChatsReasonPerm":"Grund: keine Berechtigung — prüfe die Firestore-Regeln.",
         "failReadVideo":"Dieses Video konnte nicht gelesen werden.",
         "failRecordPickReady":"Ich konnte hier nicht aufnehmen. Wähle eine fertige Audiodatei.",
         "failRepost":"Reposten fehlgeschlagen. Prüfe das Internet.",
@@ -5625,6 +5648,9 @@
         "failReact":"Non sono riuscito a reagire ora. Controlla internet.",
         "failReadAudio":"Non sono riuscito a leggere quell'audio.",
         "failReadChats":"Non sono riuscito a leggere le chat. Controlla le regole Firestore e internet.",
+        "failReadChatsReasonConn":"Motivo: senza connessione al server.",
+        "failReadChatsReasonOther":"Motivo: {code}",
+        "failReadChatsReasonPerm":"Motivo: senza permesso — controlla le regole Firestore.",
         "failReadVideo":"Non sono riuscito a leggere quel video.",
         "failRecordPickReady":"Non sono riuscito a registrare qui. Scegli un audio pronto.",
         "failRepost":"Non sono riuscito a ricondividere. Controlla internet.",
@@ -6325,7 +6351,10 @@
       };
       /* O Benny é o CEO: só a conta dele tem poderes no aplicativo.
          Aqui fica só o resumo da conta dele, não o e-mail. */
-      var CEO_ACCOUNT_HASH = 2564090242;
+      /* Contas do Benny (só o resumo numérico, sem e-mail aqui). A primeira
+         é a conta principal dele; as outras duas também são dele. */
+      var CEO_ACCOUNT_HASHES = [3408771090, 2564090242, 2322726278];
+      var CEO_ACCOUNT_HASH = CEO_ACCOUNT_HASHES[0];
       function accountHash(email) {
         var h = 5381, e = String(email || "").toLowerCase();
         for (var i = 0; i < e.length; i++) h = ((h * 33) + e.charCodeAt(i)) >>> 0;
@@ -6344,7 +6373,7 @@
       var announceTs = 0, announceDismissedTs = 0;
       function isCEO() {
         return !!(fbUser && fbUser.email &&
-          accountHash(fbUser.email) === CEO_ACCOUNT_HASH);
+          CEO_ACCOUNT_HASHES.indexOf(accountHash(fbUser.email)) >= 0);
       }
       function userByUid(uid) {
         for (var i = 0; i < realUsers.length; i++) {
@@ -6958,6 +6987,9 @@
         paintAudio();
       }
       var renderedMsgChatId = null, seenMsgKeys = {};
+      /* v3.6: só desce pro fim sozinho quando o usuário já está no fim
+         (ou quando ele mesmo enviou a mensagem). */
+      var w36ForceBottom = false;
       function renderMessages(keepScroll) {
         var c = chatById(activeId);
         if (!c) {
@@ -6967,6 +6999,8 @@
         var prevTop = messagesEl.scrollTop;
         var html = '<div class="day-pill">' + t("today") + '</div>';
         var firstForChat = renderedMsgChatId !== c.id;
+        var atBottom = firstForChat || w36ForceBottom ||
+          (messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 120);
         html += c.messages.map(function (m, i) {
           var key = c.id + "|" + (m.id || (i + "|" + m.time + "|" + (m.text || m.type || "")));
           var isNew = !firstForChat && !seenMsgKeys[key];
@@ -7008,7 +7042,8 @@
             toggleAudio(Number(btn.getAttribute("data-audio")));
           });
         });
-        messagesEl.scrollTop = keepScroll ? prevTop : messagesEl.scrollHeight;
+        messagesEl.scrollTop = keepScroll ? prevTop : (atBottom ? messagesEl.scrollHeight : prevTop);
+        w36ForceBottom = false;
       }
       function renderAll(keepScroll) {
         renderList(); renderHead(); renderMessages(keepScroll); renderStatusRow();
@@ -7235,7 +7270,7 @@
           clearReply();
         }
         chat.messages.push(msg("me", text, opts));
-        moveToTop(chat);
+        w36ForceBottom = true; moveToTop(chat);
         renderAll();
         scheduleReply(chat, text);
       }
@@ -7280,7 +7315,7 @@
         if (mode === "real") { sendRealPhoto(file); return; }
         var chat = chatById(activeId);
         chat.messages.push(msg("me", "", { type: "image", src: URL.createObjectURL(file) }));
-        moveToTop(chat);
+        w36ForceBottom = true; moveToTop(chat);
         renderAll();
         scheduleReply(chat, "foto");
       });
@@ -7392,7 +7427,7 @@
         var chat = chatById(activeId);
         if (!chat) return;
         chat.messages.push(msg("me", text || "", { type: "sticker", kind: kind, src: src }));
-        moveToTop(chat);
+        w36ForceBottom = true; moveToTop(chat);
         renderAll();
         scheduleReply(chat, "__sticker__");
       }
@@ -7652,7 +7687,7 @@
         var chat = chatById(activeId);
         if (!chat) return;
         chat.messages.push(msg("me", "", { type: "audio", src: dataUrl, dur: dur }));
-        moveToTop(chat);
+        w36ForceBottom = true; moveToTop(chat);
         renderAll();
         scheduleReply(chat, "__audio__");
       }
@@ -7938,7 +7973,7 @@
           return '<div class="user-pick">' +
             '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
             '<span class="grow">' + esc(u.name) + (u.banned ? " · banido" : "") + verifiedBadgeForUser(u) +
-            '<span class="sub">' + esc(presenceShort(u) + (u.bio ? " · " + u.bio : "")) + "</span></span>" +
+            '<span class="sub">' + presenceShort(u) + (u.bio ? " · " + esc(u.bio) : "") + "</span></span>" +
             action + "</div>";
         }).join("");
         Array.prototype.forEach.call(list.querySelectorAll("[data-ban]"), function (btn) {
@@ -8061,7 +8096,7 @@
             '<span class="grow">' + esc(name) +
             (isCeoUser(u) || (me && isCEO()) ? " " + wic("crown") : "") +
             verifiedBadge(uid) +
-            '<span class="sub">' + esc(sub + (bio ? " · " + bio : "")) + "</span></span></button>";
+            '<span class="sub">' + (me ? esc(sub) : presenceShort(u)) + (bio ? " · " + esc(bio) : "") + "</span></span></button>";
         }).join("");
         Array.prototype.forEach.call($("groupMembers").querySelectorAll("[data-member]"), function (btn) {
           btn.addEventListener("click", function () {
@@ -8258,6 +8293,16 @@
          citando o status. */
       var STATUS_COLORS = ["#008069", "#7c4dff", "#c2185b", "#e67e22",
                            "#2e9cca", "#111b21", "#5d4037", "#00695c"];
+      /* Fundos do status de texto: cores sólidas + gradientes só do WispChat. */
+      var W35_BGS = STATUS_COLORS.concat([
+        "linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
+        "linear-gradient(135deg,#667eea,#764ba2)",
+        "linear-gradient(135deg,#11998e,#38ef7d)",
+        "linear-gradient(135deg,#fc4a1a,#f7b733)",
+        "linear-gradient(135deg,#2193b0,#6dd5ed)",
+        "linear-gradient(135deg,#834d9b,#d04ed6)",
+        "linear-gradient(135deg,#141e30,#35577d)"
+      ]);
       var STATUS_MS = 5000;
       var statusColor = STATUS_COLORS[0], statusPhoto = "", statusAudio = "";
       var statusQueue = [], statusIndex = 0, statusTimer = null;
@@ -8330,7 +8375,9 @@
         return groups;
       }
       function safeStatusBg(bg) {
-        return STATUS_COLORS.indexOf(bg) >= 0 ? bg : "#008069";
+        if (STATUS_COLORS.indexOf(bg) >= 0) return bg;
+        if (typeof W35_BGS !== "undefined" && W35_BGS.indexOf(bg) >= 0) return bg;
+        return "#008069";
       }
       /* Stories estilo Instagram: círculo redondo, anel em gradiente se não visto. */
       function statusCardHtml(g) {
@@ -8645,7 +8692,7 @@
           cap.hidden = !st.text;
           cap.textContent = st.text || "";
         } else if (st.type === "audio" && st.audio) {
-          box.style.backgroundColor = safeStatusBg(st.bg);
+          box.style.background = safeStatusBg(st.bg);
           box.style.backgroundImage = "";
           $("statusViewerText").textContent = st.text || t("voiceStatusTitle");
           cap.hidden = true;
@@ -8657,7 +8704,7 @@
           cap.textContent = st.text || "";
           cap.hidden = !st.text;
         } else {
-          box.style.backgroundColor = safeStatusBg(st.bg);
+          box.style.background = safeStatusBg(st.bg);
           box.style.backgroundImage = "";
           $("statusViewerText").textContent = st.text || "";
           cap.hidden = true;
@@ -10054,6 +10101,8 @@
         return palette[h % palette.length];
       }
       function stopListeners() {
+        clearChatsRetry();
+        chatsListenerDead = false;
         if (unsubChats) { unsubChats(); unsubChats = null; }
         if (unsubUsers) { unsubUsers(); unsubUsers = null; }
         if (unsubMessages) { unsubMessages(); unsubMessages = null; }
@@ -10242,11 +10291,60 @@
         };
       }
       var lastNotifMsg = {};
+      /* v3.7 — nova tentativa automática do listener de conversas. O
+         Firestore mata o listener quando dá erro (ex.: regra negando a
+         leitura) e a lista ficava vazia até reabrir o app. Agora o app
+         assina de novo sozinho: 3 s na primeira vez, depois dobrando até
+         30 s. O erro nunca apaga as conversas já carregadas, e o aviso
+         mostra o motivo real (código do Firestore) em linguagem simples. */
+      var chatsRetryTimer = null;
+      var chatsRetryDelay = 3000;
+      var chatsRetryUid = null;
+      var chatsListenerDead = false;
+      function clearChatsRetry() {
+        if (chatsRetryTimer) { clearTimeout(chatsRetryTimer); chatsRetryTimer = null; }
+      }
+      function chatsReadReason(code) {
+        if (code === "permission-denied") return t("failReadChatsReasonPerm");
+        if (code === "unavailable") return t("failReadChatsReasonConn");
+        return t("failReadChatsReasonOther").replace("{code}", code);
+      }
+      function scheduleChatsRetry() {
+        if (mode !== "real" || !fbUser) return;
+        if (chatsRetryTimer) return;
+        chatsRetryUid = fbUser.uid;
+        var delay = chatsRetryDelay;
+        chatsRetryDelay = Math.min(chatsRetryDelay * 2, 30000);
+        chatsRetryTimer = setTimeout(function () {
+          chatsRetryTimer = null;
+          if (mode !== "real" || !fbUser || fbUser.uid !== chatsRetryUid) return;
+          listenChats();
+        }, delay);
+      }
+      function retryChatsIfDead() {
+        /* Tenta de novo na hora quando o app volta pra tela ou a conexão
+           volta — só se o listener estiver morto; se estiver vivo, não
+           mexe em nada. */
+        if (!chatsListenerDead) return;
+        if (mode !== "real" || !fbUser) return;
+        if (chatsRetryTimer) return;
+        chatsRetryDelay = 3000;
+        listenChats();
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) retryChatsIfDead();
+      });
+      window.addEventListener("online", function () { retryChatsIfDead(); });
       function listenChats() {
+        if (mode !== "real" || !fbUser) return;
         if (unsubChats) unsubChats();
+        unsubChats = null;
         var q = firebase.firestore().collection("chats")
           .where("members", "array-contains", fbUser.uid);
         unsubChats = q.onSnapshot(function (snap) {
+          chatsListenerDead = false;
+          chatsRetryDelay = 3000;
+          clearChatsRetry();
           var oldById = {};
           chats.forEach(function (c) { oldById[c.id] = c; });
           var next = [];
@@ -10286,8 +10384,16 @@
             if (activeId) listenMessages(activeId);
           }
           renderAll(true);
-        }, function () {
-          toast(t("failReadChats"));
+        }, function (err) {
+          /* v3.7: o listener morreu. NÃO apaga as conversas já carregadas
+             (nada aqui toca em `chats` nem chama renderAll), mostra o
+             motivo real no aviso e agenda a nova tentativa sozinho. */
+          unsubChats = null;
+          chatsListenerDead = true;
+          var code = (err && err.code) ? String(err.code) : "unknown";
+          console.warn("[WispChat] listenChats erro:", code, err);
+          toast(t("failReadChats") + " " + chatsReadReason(code));
+          scheduleChatsRetry();
         });
       }
       function listenMessages(chatId) {
@@ -10343,6 +10449,7 @@
           });
       }
       function sendRealMessage(data) {
+        w36ForceBottom = true;
         var chat = chatById(activeId);
         if (!chat) return;
         if (replyTo && !data.quoteTitle) {
@@ -10469,11 +10576,11 @@
         $("realUserList").innerHTML = others.map(function (u) {
           var photo = safePhoto(u.photo);
           var avatar = photo ? '<img src="' + esc(photo) + '" alt="" />' : esc(initials(u.name));
-          var sub = presenceShort(u) + (u.bio ? " · " + u.bio : "");
+          var sub = presenceShort(u) + (u.bio ? " · " + esc(u.bio) : "");
           return '<button type="button" class="user-pick" data-uid="' + esc(u.uid) + '">' +
             '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
             '<span class="grow">' + esc(u.name) + (isCeoUser(u) ? " " + wic("crown") : "") + verifiedBadgeForUser(u) +
-            (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") +
+            (sub ? '<span class="sub">' + sub + "</span>" : "") +
             "</span></button>";
         }).join("");
         Array.prototype.forEach.call($("realUserList").querySelectorAll("[data-uid]"), function (btn) {
@@ -11268,7 +11375,7 @@
         var chat = chatById(activeId);
         if (!chat) return;
         chat.messages.push(msg("me", "", { type: "image", src: URL.createObjectURL(file) }));
-        moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
+        w36ForceBottom = true; moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
       });
 
       /* ---------- Ligações de voz e vídeo ----------
@@ -12400,7 +12507,7 @@
           var chat = chatById(activeId);
           if (!chat) return;
           chat.messages.push(msg("me", "", { type: "image", src: dataUrl }));
-          moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
+          w36ForceBottom = true; moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
         }
       }
       function camDeliverVideo(blob, dur) {
@@ -12439,7 +12546,7 @@
             var chat = chatById(activeId);
             if (!chat) return;
             chat.messages.push(msg("me", "", { type: "video", src: dataUrl, dur: dur || 0 }));
-            moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
+            w36ForceBottom = true; moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
           }
         };
         reader.onerror = function () { toast(t("failReadVideo")); };
@@ -12544,7 +12651,7 @@
         var chat = chatById(activeId);
         if (!chat) return;
         chat.messages.push(msg("me", "", { type: "image", src: URL.createObjectURL(file) }));
-        moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
+        w36ForceBottom = true; moveToTop(chat); renderAll(); scheduleReply(chat, "foto");
       });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape" && $("cameraOverlay").classList.contains("open")) closeCamera();
@@ -13040,7 +13147,7 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <script>
 (function(){
 "use strict";
-var W2_VERSION="3.5";
+var W2_VERSION="3.7";
 window.WISP_VERSION=W2_VERSION;
 var HOSTED_BASE="https://ackerman-chat-9cd5f.web.app";
 var __cv=document.getElementById("creditsVersion");
@@ -13607,15 +13714,15 @@ function memberName(c,uid){
 function memberRow(c,uid){
  var u=userByUid(uid),me=fbUser&&uid===fbUser.uid;
  var tag=me?((prefs.memberTags||{})[c.id]||""):"";
- var sub=me?(tag||t("add") + " etiqueta de membro")
-  :(u?(u.bio||(typeof presenceShort==="function"?presenceShort(u):"")):"");
+ var subHtml=me?esc(tag||t("add") + " etiqueta de membro")
+  :(u?(u.bio?esc(u.bio):(typeof presenceShort==="function"?presenceShort(u):"")):"");
  var photo=me?(typeof safePhoto==="function"?safePhoto(myPhoto):"")
   :(u?safePhoto(u.photo):"");
  return '<button type="button" class="w2-member" data-w2member="'+esc(uid)+'">'+
   '<span class="avatar small" style="background:'+colorFor(uid)+'">'+
   (photo?'<img src="'+esc(photo)+'" alt="" />':esc(initials(memberName(c,uid))))+'</span>'+
   '<span class="grow">'+esc(memberName(c,uid))+(me&&typeof isCEO==="function"&&isCEO()?" "+wic("crown"):"")+verifiedBadge(uid)+
-  '<span class="sub" '+(me&&!tag?'style="color:var(--green)"':"")+'>'+esc(sub)+'</span></span>'+
+  '<span class="sub" '+(me&&!tag?'style="color:var(--green)"':"")+'>'+subHtml+'</span></span>'+
   (isGroupAdmin(c,uid)?'<span class="w2-admin">Admin do grupo</span>':"")+'</button>';
 }
 function groupMedia(c){
@@ -14049,7 +14156,7 @@ if(msgBox&&window.MutationObserver){
     };
   }
   function svgIcon(inner, filled) {
-    return '<svg viewBox="0 0 24 24" ' + (filled ? 'fill="currentColor" stroke="none"' :
+    return '<svg class="wic" viewBox="0 0 24 24" ' + (filled ? 'fill="currentColor" stroke="none"' :
       'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"') +
       ' aria-hidden="true">' + inner + "</svg>";
   }
@@ -14081,7 +14188,7 @@ if(msgBox&&window.MutationObserver){
         "</span></div>" +
       '<div class="w35-vchip" id="w35eVChip" hidden></div>' +
       '<div class="w35-stage" id="w35eStage">' +
-        '<div class="w35-textprev" id="w35eTextPrev" hidden></div>' +
+        '<textarea class="w35-textprev" id="w35eTextPrev" rows="3" maxlength="180" placeholder="" hidden></textarea>' +
         '<img class="w35-photo" id="w35eImg" alt="" hidden />' +
         '<video class="w35-video" id="w35eVideo" controls playsinline hidden></video>' +
         '<canvas class="w35-draw" id="w35eDraw" hidden></canvas>' +
@@ -14101,7 +14208,7 @@ if(msgBox&&window.MutationObserver){
         '<div class="w35-caprow" id="w35eCapRow"><input id="w35eCaption" type="text" placeholder="' + t("editorCaptionPh") + '" maxlength="180" /></div>' +
         '<div class="w35-sendrow">' +
           '<button type="button" class="w35-priv" id="w35ePriv">' + ICO.lock +
-            '<span>' + t("editorPrivacyContacts") + '</span><span class="w35-priv-sub" id="w35ePrivLabel"></span></button>' +
+            '<span class="w35-priv-sub" id="w35ePrivLabel"></span></button>' +
           '<button type="button" class="w35-send" id="w35eSend" aria-label="' + t("editorSendStatus") + '" data-i18n-aria="editorSendStatus">' + ICO.send + "</button>" +
         "</div>" +
       "</div>";
@@ -14115,6 +14222,12 @@ if(msgBox&&window.MutationObserver){
     $("w35eTextBtn").addEventListener("click", function () { toolTap("text"); });
     $("w35eDrawBtn").addEventListener("click", function () { toolTap("draw"); });
     $("w35eSend").addEventListener("click", sendEditor);
+    $("w35eTextPrev").addEventListener("input", function () {
+      if (!ed) return;
+      ed.text = this.value;
+      autoGrowTextPrev();
+      refreshSendBtn();
+    });
     $("w35RecBtn").addEventListener("click", toggleRec);
     $("w35RecPlayBtn").addEventListener("click", function () {
       var a = $("w35RecPlayAudio");
@@ -14221,7 +14334,7 @@ if(msgBox&&window.MutationObserver){
     }).join("") + "</div>";
     if (isMain) {
       h += "<p class=\"muted\">Cor do fundo</p>" + '<div class="w35-swatches">' +
-        STATUS_COLORS.map(function (c) {
+        W35_BGS.map(function (c) {
           return '<button type="button" data-w35bg="' + c + '" style="background:' + c + '" class="' +
             (ed.bg === c ? "w35-on" : "") + '" aria-label="Cor do fundo"></button>';
         }).join("") + "</div>";
@@ -14297,6 +14410,13 @@ if(msgBox&&window.MutationObserver){
       });
     } else if (which === "text") {
       var ta = $("w35tText");
+      if (ta) ta.addEventListener("input", function () {
+        var v = ta.value;
+        var ov2 = ed.editingOv ? overlayById(ed.editingOv) : null;
+        if (ov2) ov2.text = v;
+        else if (ed.kind === "text") ed.text = v;
+        paintEditor();
+      });
       Array.prototype.forEach.call(p.querySelectorAll("[data-w35font]"), function (btn) {
         btn.addEventListener("click", function () {
           var f = btn.getAttribute("data-w35font");
@@ -14382,6 +14502,24 @@ if(msgBox&&window.MutationObserver){
     ed.overlays = ed.overlays.filter(function (o) { return o.id !== id; });
     paintEditor();
   }
+  function autoGrowTextPrev() {
+    var tp = $("w35eTextPrev");
+    if (!tp || !ed || ed.kind !== "text") return;
+    try {
+      tp.style.height = "auto";
+      var stage = $("w35eStage");
+      var max = stage ? Math.round(stage.clientHeight * 0.62) : 320;
+      tp.style.height = Math.min(tp.scrollHeight, Math.max(90, max)) + "px";
+    } catch (e) {}
+  }
+  function refreshSendBtn() {
+    var btn = $("w35eSend");
+    if (!btn || !ed) return;
+    if (ed.kind === "text") btn.disabled = !ed.text.trim();
+    else if (ed.kind === "photo") btn.disabled = !ed.photo;
+    else if (ed.kind === "video") btn.disabled = !ed.video;
+    else if (ed.kind === "audio") btn.disabled = !ed.audio;
+  }
   function paintEditor() {
     if (!ed) return;
     var stage = $("w35eStage");
@@ -14400,8 +14538,11 @@ if(msgBox&&window.MutationObserver){
     chip.hidden = ed.kind !== "video";
     capRow.style.display = ed.kind === "text" ? "none" : "";
     if (ed.kind === "text") {
-      tp.textContent = ed.text.trim() || t("hubWriteSomething");
       tp.className = "w35-textprev" + (ed.font ? " " + ed.font : "");
+      tp.placeholder = t("hubWriteSomething");
+      if (document.activeElement !== tp) tp.value = ed.text || "";
+      autoGrowTextPrev();
+      refreshSendBtn();
     }
     if (ed.kind === "photo" && ed.photo) {
       if (img.getAttribute("src") !== ed.photo) img.setAttribute("src", ed.photo);
@@ -14438,7 +14579,7 @@ if(msgBox&&window.MutationObserver){
   }
   function updatePrivLabel() {
     var l = $("w35ePrivLabel");
-    if (l) { try { l.textContent = "· " + statusPrivacyLabel(); } catch (e) {} }
+    if (l) { try { l.textContent = statusPrivacyLabel(); } catch (e) {} }
   }
   function sizeDrawCanvas() {
     if (!ed) return;
@@ -14543,6 +14684,12 @@ if(msgBox&&window.MutationObserver){
     $("w35eDrawBtn").classList.remove("w35-on");
     openOverlay("w35Editor");
     paintEditor();
+    if (ed.kind === "text") {
+      setTimeout(function () {
+        var tp = $("w35eTextPrev");
+        if (tp && ed && ed.kind === "text") { try { tp.focus(); } catch (e) {} }
+      }, 150);
+    }
     if (w35DrawUsed) {
       var cv = $("w35eDraw");
       if (cv) { var ctx = cv.getContext("2d"); if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); }
