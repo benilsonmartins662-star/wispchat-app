@@ -1,5 +1,8 @@
 {
   "appId": "com.wispchat.app",
   "appName": "WispChat",
-  "webDir": "www"
+  "webDir": "www",
+  "server": {
+    "allowNavigation": ["ackerman-chat-9cd5f.web.app"]
+  }
 }
