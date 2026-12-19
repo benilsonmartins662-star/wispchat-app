@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="wisp-version" content="3.8" />
+    <meta name="wisp-version" content="3.9" />
     <link rel="icon" href="data:," />
     <title>WispChat</title>
     <style>
@@ -146,6 +146,13 @@
         align-self:center;background:var(--surface);color:var(--muted);font-size:.8rem;font-weight:600;
         border-radius:.5rem;padding:.3rem .7rem;box-shadow:var(--shadow);margin-bottom:.7rem;
       }
+      .load-more-row{align-self:center;margin:.1rem 0 .6rem}
+      .load-more-btn{
+        background:var(--surface);color:var(--accent);font-size:.82rem;font-weight:700;
+        border:1px solid var(--accent);border-radius:1rem;padding:.32rem .85rem;cursor:pointer;
+        box-shadow:var(--shadow);
+      }
+      .load-more-btn:disabled{opacity:.6;cursor:default}
       .sys-pill{
         align-self:center;background:var(--notice-bg);color:var(--notice-ink);font-size:.83rem;
         border-radius:.5rem;padding:.35rem .75rem;box-shadow:var(--shadow);
@@ -267,10 +274,10 @@
       }
       .sheet textarea.bio:focus{border-color:var(--green)}
       .credits-box{text-align:center;padding:.6rem 0 .2rem}
-      .credits-box .crown{font-size:2.6rem;line-height:1.1}
+
       .credits-box .big{font-size:1.35rem;font-weight:800;margin:.3rem 0 .1rem}
       /* Tela Sobre do criador: cabecalho com logo + linhas de informacao,
-         sem coroa gigante nem frases genericas. */
+         sem frases genericas. */
       #creditsOverlay .about-head{display:flex;align-items:center;gap:.9rem;margin:.2rem 0 .9rem}
       #creditsOverlay .about-logo{width:4rem;height:4rem;border-radius:1rem;object-fit:cover;flex:0 0 auto;background:#0d111c}
       #creditsOverlay .about-name{font-size:1.25rem;font-weight:800;margin:0;line-height:1.2}
@@ -841,7 +848,7 @@
       .w2-grid .rc,.w2-actions .rc{color:#fff}
       .panel-tab svg.wic{width:1.15rem;height:1.15rem;vertical-align:-.2em;margin-right:.25rem}
       .ceo-badge svg{width:.95rem;height:.95rem}
-      .crown svg{width:2.2rem;height:2.2rem}
+
       .pres-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:#8696a0;margin-right:.2rem}
       .pres-dot.on{background:#25d366}
       .w2-card .ico svg{width:1.35rem;height:1.35rem;vertical-align:-.2em}
@@ -1096,7 +1103,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           </button>
           <button type="button" id="menuCeo" style="display:none">
             <svg viewBox="0 0 24 24"><path d="M12 1 9 9H2l5.6 4.1L5.5 21 12 16.8 18.5 21l-2.1-7.9L22 9h-7l-3-8z"/></svg>
-            <span><span data-i18n="ceoRow">Painel do CEO</span> <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg><span class="sub" data-i18n="ceoRowSub">Só você tem esse poder, Benny</span></span>
+            <span><span data-i18n="ceoRow">Painel do CEO</span><span class="sub" data-i18n="ceoRowSub">Só você tem esse poder, Benny</span></span>
           </button>
           <button type="button" id="menuSettings">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94a7.07 7.07 0 0 0 0-1.88l2.03-1.58a.49.49 0 0 0 .12-.64l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.47-.41h-3.84a.48.48 0 0 0-.47.41l-.36 2.54a7.03 7.03 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.84a.48.48 0 0 0 .12.64l2.03 1.58a7.07 7.07 0 0 0 0 1.88l-2.03 1.58a.49.49 0 0 0-.12.64l1.92 3.32c.14.24.42.34.59.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7.03 7.03 0 0 0 1.62-.94l2.39.96c.22.1.49 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.64l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg>
@@ -1351,6 +1358,11 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           </div>
           <div class="wispid-result" id="wispIdSearchResult"></div>
           <h3 data-i18n="orCreateGroup">Ou criar um grupo</h3>
+          <h3 data-i18n="joinByLink">Entrar em grupo por link</h3>
+          <div class="wispid-search">
+            <input type="text" id="w2JoinInput" placeholder="Cole o link ou o código" data-i18n-ph="joinCodePh" autocomplete="off" maxlength="120" />
+            <button class="btn primary" id="w2JoinGo" type="button" data-i18n="joinByLink">Entrar em grupo por link</button>
+          </div>
         </div>
         <label for="newName" data-i18n="nameLabel">Nome</label>
         <input type="text" id="newName" placeholder="Ex.: Grupo da família" data-i18n-ph="newGroupNamePh" maxlength="40" />
@@ -1465,7 +1477,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
     <!-- Painel do CEO (só o Benny) -->
     <div class="overlay" id="ceoOverlay" role="dialog" aria-modal="true" aria-labelledby="ceoTitle">
       <div class="sheet">
-        <h2 id="ceoTitle"><span data-i18n="ceoPanel">Painel do CEO</span> <svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/></svg></h2>
+        <h2 id="ceoTitle"><span data-i18n="ceoPanel">Painel do CEO</span></h2>
         <p class="muted" id="ceoStats">Só você vê esta tela, Benny.</p>
         <h3><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> <span data-i18n="announceAll">Aviso pra todo mundo</span></h3>
         <p class="muted" data-i18n="announceHint">Escreve um aviso e ele aparece no topo do chat de todo mundo.</p>
@@ -1524,6 +1536,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         </div>
         <div class="sheet-actions" style="margin-top:.5rem">
           <button class="btn" id="contactStatusBtn" type="button" style="display:none"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3.5 2.5"/><circle cx="12" cy="12" r="3.5"/></svg> <span data-i18n="viewStatus">Ver status</span></button>
+          <button class="btn" id="contactReportBtn" type="button" style="display:none"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> <span data-i18n="reportAccount">Denunciar conta</span></button>
           <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
       </div>
@@ -1824,7 +1837,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
 
     <script>
       var W2_LANGS = {
-        "pt-BR": {"tabChats":"Conversas","tabCalls":"Ligações","tabUpdates":"Atualizações","tabTools":"Ferramentas","tools":"Ferramentas","toolsYours":"Do seu jeito","searchChats":"Pesquisar…","settingsSearch":"Pesquisar nas configurações","msgPh":"Mensagem","hello":"Olá, ","haveAccount":"Já tenho conta","newHere":"Sou novo aqui","yourName":"Seu nome","email":"E-mail","password":"Senha","signIn":"Entrar","createAccount":"Criar conta","forgotPass":"Esqueci minha senha","showPass":"Mostrar senha","hidePass":"Esconder senha","joinToChat":"entra pra conversar","onlineReal":"online · conectado de verdade","onlineCeo":"online · CEO do WispChat","settings":"Configurações","privacy":"Privacidade","privacySub":"Privacidade do Status, bloqueadas e mensagens temporárias","lists":"Listas","listsSub":"Gerencie pessoas e grupos","chatsSet":"Conversas","chatsSetSub":"Tema, papel de parede, histórico de conversas","appearance":"Aparência","appearanceSub":"Tema da conversa e tema do app","events":"Eventos","eventsSub":"Veja e gerencie eventos","notifs":"Notificações","notifsSub":"Aviso, som e selo de não lidas","notifsOn":"Ligadas","notifsOff":"Desligadas","storage":"Armazenamento e dados","storageSub":"Uso de rede, download automático e limpar dados","social":"Facebook e Instagram","socialSub":"Conecte suas contas (links do seu perfil)","a11y":"Acessibilidade","a11ySub":"Aumente o contraste, animação e tamanho da letra","appLanguage":"Idioma do app","langPickHint":"Escolhe o idioma do aplicativo. Vale na hora, sem fechar nada.","help":"Ajuda e feedback","helpSub":"Central de Ajuda, fale conosco","invite":"Convidar contatos","inviteSub":"Manda o WispChat pros amigos","myStickers":"Minhas figurinhas","stickersSaved":"guardadas neste celular","stickersHint":"Abre uma conversa e toca no botão de emoji pra ver suas figurinhas.","credits":"Créditos do criador","creditsSub":"Benny, CEO do WispChat","ceoPanel":"Painel do CEO","ceoPanelSub":"Aviso, pessoas e poderes","signOut":"Sair da conta","newChat":"Nova conversa","newGroup":"Novo grupo","status":"Status","calls":"Ligações","stickerPhoto":"Figurinha de foto","stickerPhrase":"Figurinha de frase","wallpaper":"Papel de parede","settingsRow":"Configurações","settingsRowSub":"Conta, privacidade, tema","statusPrivacy":"Privacidade do status","theme":"Tema","communities":"Comunidades","communitiesSub":"Seus grupos num lugar só","listsRow":"Listas","listsRowSub":"Organizar conversas","eventsRow":"Eventos","eventsRowSub":"Veja e gerencie eventos","devices":"Dispositivos conectados","devicesSub":"Este aparelho","helpRow":"Ajuda","helpRowSub":"Como o WispChat funciona","creditsRow":"Créditos do criador","creditsRowSub":"Quem fez o WispChat","ceoRow":"Painel do CEO","ceoRowSub":"Só você tem esse poder, Benny","broadcast":"Transmissões","broadcastSub":"Mandar a mesma mensagem pra várias conversas","favorites":"Favoritas","markRead":"Marcar tudo como lido","statusMSub":"Ver e postar na aba Atualizações","wallpaperMSub":"Fundo das conversas","settingsMSub":"Conta, privacidade, tema e mais","ceoMSub":"Só você tem esse poder, Benny","updateApp":"Atualizar WispChat","editProfile":"Editar perfil","changePhoto":"Trocar foto","removePhoto":"Remover foto","username":"Nome de usuário (@)","bio":"Bio (recado)","address":"Endereço","hours":"Horário","saveProfile":"Salvar perfil","wallpaperTitle":"Papel de parede","wallChatOnly":"Só esta conversa","wallAll":"Todas as conversas","wallCover":"Preencher","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto da galeria","wallDefault":"Voltar ao padrão","wallHintChat":"Fundo de “{name}” — ou de todas as conversas, você escolhe.","wallHintAll":"Escolhe o fundo de todas as conversas.","wallSizeLabel":"Tamanho do papel de parede","close":"Fechar","cancel":"Cancelar","save":"Salvar","done":"Pronto","understand":"Entendi","callsLogin":"Entra com e-mail e senha pra ligar","callsEmpty":"Suas ligações vão aparecer aqui.","callsNobody":"Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos","callsNone":"Nenhuma ligação ainda.","callsHint":"Toca no telefone ou na câmera pra ligar. A outra pessoa precisa estar com o WispChat aberto.","callsNew":"Nova ligação","callsHistory":"Histórico","themeDark":"Escuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Só eu","privExcept":"Meus contatos, exceto ","privOnly":"Só ","privPerson":" pessoa","privPeople":" pessoas","privPick":"Escolher pessoas","privAll":"Meus contatos","addStatus":"Adicionar status","statusText":"Texto","statusLayout":"Layout","statusVoice":"Voz","statusAi":"Imagens de IA","statusCamera":"Câmera","statusGallery":"Galeria","statusVideo":"Vídeo","statusRecent":"Recentes","statusHint":"Layout monta um status com várias fotos. Imagens de IA cria uma arte colorida com a sua frase, aqui no celular.","addStatusBtn":"＋ Adicionar status","statusPrivacyBtn":"Privacidade do Status","updates":"Atualizações","statusSec":"Status","yourStatus":"Seu status","statusLoginHint":"Entra com e-mail e senha pra ver os status dos amigos e postar o seu, igual no WhatsApp.","mute":"Silenciar notificações","unmute":"Reativar notificações","pin":"Fixar conversa","unpin":"Desafixar conversa","fav":"Adicionar às favoritas","unfav":"Tirar das favoritas","aboutVersion":"Versão","aboutCreator":"Criador","aboutRole":"Cargo","aboutCeoRole":"CEO e criador","aboutApp":"Aplicativo","aboutMessages":"Mensagens","aboutLaunch":"Lançamento","aboutLaunchDate":"Dezembro de 2026","aboutNote":"O WispChat é o aplicativo de mensagens do Benny. Só ele tem poderes de administração; todo mundo usa o chat normalmente.","helpTitle":"Como funciona?","authNamePh":"Ex.: Benny","authEmailPh":"seu@email.com","authPassPh":"Pelo menos 6 letras ou números","bratLabel":"Sua frase","bratCreate":"Criar e mandar",
+        "pt-BR": {"tabChats":"Conversas","tabCalls":"Ligações","tabUpdates":"Atualizações","tabTools":"Ferramentas","tools":"Ferramentas","toolsYours":"Do seu jeito","searchChats":"Pesquisar…","settingsSearch":"Pesquisar nas configurações","msgPh":"Mensagem","hello":"Olá, ","haveAccount":"Já tenho conta","newHere":"Sou novo aqui","yourName":"Seu nome","email":"E-mail","password":"Senha","signIn":"Entrar","createAccount":"Criar conta","forgotPass":"Esqueci minha senha","showPass":"Mostrar senha","hidePass":"Esconder senha","joinToChat":"entra pra conversar","onlineReal":"online · conectado de verdade","onlineCeo":"online · CEO do WispChat","settings":"Configurações","privacy":"Privacidade","privacySub":"Privacidade do Status, bloqueadas e mensagens temporárias","lists":"Listas","listsSub":"Gerencie pessoas e grupos","chatsSet":"Conversas","chatsSetSub":"Tema, papel de parede, histórico de conversas","appearance":"Aparência","appearanceSub":"Tema da conversa e tema do app","events":"Eventos","eventsSub":"Veja e gerencie eventos","notifs":"Notificações","notifsSub":"Aviso, som e selo de não lidas","notifsOn":"Ligadas","notifsOff":"Desligadas","storage":"Armazenamento e dados","storageSub":"Uso de rede, download automático e limpar dados","social":"Facebook e Instagram","socialSub":"Conecte suas contas (links do seu perfil)","a11y":"Acessibilidade","a11ySub":"Aumente o contraste, animação e tamanho da letra","appLanguage":"Idioma do app","langPickHint":"Escolhe o idioma do aplicativo. Vale na hora, sem fechar nada.","help":"Ajuda e feedback","helpSub":"Central de Ajuda, fale conosco","invite":"Convidar contatos","inviteSub":"Manda o WispChat pros amigos","myStickers":"Minhas figurinhas","stickersSaved":"guardadas neste celular","stickersHint":"Abre uma conversa e toca no botão de emoji pra ver suas figurinhas.","credits":"Créditos do criador","creditsSub":"Benny, CEO do WispChat","ceoPanel":"Painel do CEO","ceoPanelSub":"Aviso, pessoas e poderes","signOut":"Sair da conta","newChat":"Nova conversa","newGroup":"Novo grupo","status":"Status","calls":"Ligações","stickerPhoto":"Figurinha de foto","stickerPhrase":"Figurinha de frase","wallpaper":"Papel de parede","settingsRow":"Configurações","settingsRowSub":"Conta, privacidade, tema","statusPrivacy":"Privacidade do status","theme":"Tema","communities":"Comunidades","communitiesSub":"Seus grupos num lugar só","listsRow":"Listas","listsRowSub":"Organizar conversas","eventsRow":"Eventos","eventsRowSub":"Veja e gerencie eventos","devices":"Dispositivos conectados","devicesSub":"Este aparelho","helpRow":"Ajuda","helpRowSub":"Como o WispChat funciona","creditsRow":"Créditos do criador","creditsRowSub":"Quem fez o WispChat","ceoRow":"Painel do CEO","ceoRowSub":"Só você tem esse poder, Benny","broadcast":"Transmissões","broadcastSub":"Mandar a mesma mensagem pra várias conversas","favorites":"Favoritas","markRead":"Marcar tudo como lido","statusMSub":"Ver e postar na aba Atualizações","wallpaperMSub":"Fundo das conversas","settingsMSub":"Conta, privacidade, tema e mais","ceoMSub":"Só você tem esse poder, Benny","updateApp":"Atualizar WispChat","editProfile":"Editar perfil","changePhoto":"Trocar foto","removePhoto":"Remover foto","username":"Nome de usuário (@)","bio":"Bio (recado)","address":"Endereço","hours":"Horário","saveProfile":"Salvar perfil","wallpaperTitle":"Papel de parede","wallChatOnly":"Só esta conversa","wallAll":"Todas as conversas","wallCover":"Preencher","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto da galeria","wallDefault":"Voltar ao padrão","wallHintChat":"Fundo de “{name}” — ou de todas as conversas, você escolhe.","wallHintAll":"Escolhe o fundo de todas as conversas.","wallSizeLabel":"Tamanho do papel de parede","close":"Fechar","cancel":"Cancelar","save":"Salvar","done":"Pronto","understand":"Entendi","callsLogin":"Entra com e-mail e senha pra ligar","callsEmpty":"Suas ligações vão aparecer aqui.","callsNobody":"Ninguém mais tem conta ainda. Manda o arquivo novo pros amigos","callsNone":"Nenhuma ligação ainda.","callsHint":"Toca no telefone ou na câmera pra ligar. A outra pessoa precisa estar com o WispChat aberto.","callsNew":"Nova ligação","callsHistory":"Histórico","themeDark":"Escuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Só eu","privExcept":"Meus contatos, exceto ","privOnly":"Só ","privPerson":" pessoa","privPeople":" pessoas","privPick":"Escolher pessoas","privAll":"Meus contatos","addStatus":"Adicionar status","statusText":"Texto","statusLayout":"Layout","statusVoice":"Voz","statusAi":"Imagens de IA","statusCamera":"Câmera","statusGallery":"Galeria","statusVideo":"Vídeo","statusRecent":"Recentes","statusHint":"Layout monta um status com várias fotos. Imagens de IA cria uma arte colorida com a sua frase, aqui no celular.","addStatusBtn":"＋ Adicionar status","statusPrivacyBtn":"Privacidade do Status","updates":"Atualizações","statusSec":"Status","yourStatus":"Seu status","statusLoginHint":"Entra com e-mail e senha pra ver os status dos amigos e postar o seu, igual no WhatsApp.","mute":"Silenciar notificações","unmute":"Reativar notificações","pin":"Fixar conversa","unpin":"Desafixar conversa","fav":"Adicionar às favoritas","unfav":"Tirar das favoritas","aboutVersion":"Versão","aboutCreator":"Criador","aboutRole":"Cargo","aboutCeoRole":"CEO e criador","aboutApp":"Aplicativo","aboutMessages":"Mensagens","aboutLaunch":"Lançamento","aboutLaunchDate":"Dezembro de 2026","aboutNote":"O WispChat é o aplicativo de mensagens do Benny. Só ele tem poderes de administração; todo mundo usa o chat normalmente.","helpTitle":"Como funciona?","authNamePh":"Ex.: Benny","authEmailPh":"seu@email.com","authPassPh":"Pelo menos 6 letras ou números","bratLabel":"Sua frase","bratCreate":"Criar e mandar","bannedMsg":"Sua conta foi banida. Fale com o suporte.","inviteAlready":"Você já está neste grupo.","inviteCopied":"Link copiado!","inviteCopy":"Copiar link","inviteHint":"Quem tiver o link entra no grupo. Só administradores veem este link.","inviteInvalid":"Link de convite inválido.","inviteJoinQ":"Entrar no grupo {name}?","inviteJoinTitle":"Entrar no grupo","inviteJoined":"Você entrou no grupo!","inviteReset":"Redefinir link","inviteResetDone":"Link novo criado!","inviteResetQ":"Gerar um link novo? O link antigo para de funcionar.","inviteTitle":"Link de convite","joinByLink":"Entrar em grupo por link","joinByLinkHint":"Cola o link de convite do grupo ou só o código.","joinCodePh":"Link ou código do convite","reportAccount":"Denunciar conta","reportBanAccount":"Banir conta","reportBy":"Denunciado por","reportDetailPh":"Detalhe (opcional)","reportFake":"Conta falsa","reportIgnore":"Ignorar","reportResolvedBan":"Resolvida — conta banida","reportResolvedDismiss":"Resolvida — ignorada","verifiedBlue":"Verificado azul","verifiedGold":"Verificado dourado","verifiedUsersEmpty":"Ninguém verificado ainda.","verifiedUsersTitle":"Usuários verificados","verifyApproveBlue":"Aprovar azul","verifyApproveGold":"Aprovar dourado","verifyApprovedGold":"Verificação aprovada! O selo dourado agora aparece no nome da pessoa.","verifyRemove":"Remover verificado","verifyRemoveQ":"Tirar o selo verificado de {name}?","verifyRevoked":"Verificado removido.","verifySwapToBlue":"Trocar para azul","verifySwapToGold":"Trocar para dourado","verifyTypeChanged":"Selo trocado.",
         "accountNotFound":"Conta não encontrada. Toca em “Sou novo aqui”.",
         "add":"Adicionar",
         "addById":"Adicionar por ID",
@@ -2230,6 +2243,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” criada",
         "listPaneAria":"Lista de conversas",
         "loadingDots":"carregando…",
+        "loadOlder":"Carregar mensagens mais antigas",
         "loadingFuncs":"Buscando as funções novas…",
         "location":"Localização",
         "loggedOut":"Você saiu da conta. Até logo!",
@@ -2384,7 +2398,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Golpe ou fraude",
         "reportSent":"Denúncia enviada. O CEO vai ver.",
         "reportSpam":"Spam",
-        "reportsExplains":"Denúncias de mensagens feitas pelos usuários. Resolver marca como resolvida; Banir autor tira a pessoa do chat.",
+        "reportsExplains":"Denúncias de mensagens e de contas feitas pelos usuários. Resolver marca como resolvida; Banir tira a pessoa do chat.",
         "reportsTitle":"Denúncias",
         "repostStatus":"Repostar no meu status",
         "reverseNoLink":"Essa foto está só neste celular, sem link público. A busca por imagem precisa de um link. Salva a foto primeiro e manda o link, ou pesquisa pela foto salva na galeria.",
@@ -2455,12 +2469,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"Não consegui aprovar agora. Confere a internet e tenta de novo.",
         "verifyApproved":"Verificação aprovada! O selo azul agora aparece no nome da pessoa.",
         "verifyCeoAlready":"Você já é verificado como CEO do WispChat.",
-        "verifyCeoHint":"Quem pede o selo paga R$ 20,00 combinados com você fora do aplicativo. Aprove pra liberar o selo no nome da pessoa; negue pra ela poder pedir de novo.",
+        "verifyCeoHint":"Quem pede o selo paga R$ 20,00 combinados com você fora do aplicativo. Aprove em azul ou dourado pra liberar o selo no nome da pessoa; negue pra ela poder pedir de novo.",
         "verifyCeoOnly":"Só o CEO pode aprovar verificações.",
         "verifyDenied":"Pedido negado. A pessoa pode pedir de novo.",
         "verifyDeniedYou":"Seu pedido foi negado. Você pode pedir de novo.",
         "verifyDenyFail":"Não consegui negar agora. Confere a internet e tenta de novo.",
-        "verifyDesc":"Peça o selo azul de verificado no seu nome. Custa R$ 20,00, e o pagamento é combinado com o CEO depois do pedido — não há cobrança dentro do aplicativo.",
+        "verifyDesc":"Peça o selo de verificado no seu nome. O CEO escolhe azul ou dourado. Custa R$ 20,00, e o pagamento é combinado com o CEO depois do pedido — não há cobrança dentro do aplicativo.",
         "verifyLoadFail":"Não consegui carregar os pedidos. Tenta abrir o painel de novo.",
         "verifyLoading":"Carregando pedidos…",
         "verifyLoginFirst":"Entra primeiro pra pedir a verificação.",
@@ -2552,7 +2566,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "you":"Você",
         "youLower":"você"
       },
-        "en": {"tabChats":"Chats","tabCalls":"Calls","tabUpdates":"Updates","tabTools":"Tools","tools":"Tools","toolsYours":"Your way","searchChats":"Search…","settingsSearch":"Search settings","msgPh":"Message","hello":"Hi, ","haveAccount":"I already have an account","newHere":"I'm new here","yourName":"Your name","email":"Email","password":"Password","signIn":"Sign in","createAccount":"Create account","forgotPass":"Forgot my password","showPass":"Show password","hidePass":"Hide password","joinToChat":"sign in to chat","onlineReal":"online · really connected","onlineCeo":"online · WispChat CEO","settings":"Settings","privacy":"Privacy","privacySub":"Status privacy, blocked and disappearing messages","lists":"Lists","listsSub":"Manage people and groups","chatsSet":"Chats","chatsSetSub":"Theme, wallpaper, chat history","appearance":"Appearance","appearanceSub":"Chat theme and app theme","events":"Events","eventsSub":"See and manage events","notifs":"Notifications","notifsSub":"Alert, sound and unread badge","notifsOn":"On","notifsOff":"Off","storage":"Storage and data","storageSub":"Network usage, auto-download and clear data","social":"Facebook and Instagram","socialSub":"Connect your accounts (links from your profile)","a11y":"Accessibility","a11ySub":"Increase contrast, animation and font size","appLanguage":"App language","langPickHint":"Choose the app language. It applies right away, no need to close anything.","help":"Help and feedback","helpSub":"Help Center, contact us","invite":"Invite contacts","inviteSub":"Send WispChat to friends","myStickers":"My stickers","stickersSaved":"saved on this phone","stickersHint":"Open a chat and tap the emoji button to see your stickers.","credits":"Creator credits","creditsSub":"Benny, WispChat CEO","ceoPanel":"CEO panel","ceoPanelSub":"Announcement, people and powers","signOut":"Sign out","newChat":"New chat","newGroup":"New group","status":"Status","calls":"Calls","stickerPhoto":"Photo sticker","stickerPhrase":"Phrase sticker","wallpaper":"Wallpaper","settingsRow":"Settings","settingsRowSub":"Account, privacy, theme","statusPrivacy":"Status privacy","theme":"Theme","communities":"Communities","communitiesSub":"All your groups in one place","listsRow":"Lists","listsRowSub":"Organize chats","eventsRow":"Events","eventsRowSub":"See and manage events","devices":"Connected devices","devicesSub":"This device","helpRow":"Help","helpRowSub":"How WispChat works","creditsRow":"Creator credits","creditsRowSub":"Who made WispChat","ceoRow":"CEO panel","ceoRowSub":"Only you have this power, Benny","broadcast":"Broadcasts","broadcastSub":"Send the same message to several chats","favorites":"Favorites","markRead":"Mark all as read","statusMSub":"See and post in the Updates tab","wallpaperMSub":"Chat background","settingsMSub":"Account, privacy, theme and more","ceoMSub":"Only you have this power, Benny","updateApp":"Update WispChat","editProfile":"Edit profile","changePhoto":"Change photo","removePhoto":"Remove photo","username":"Username (@)","bio":"Bio (status message)","address":"Address","hours":"Hours","saveProfile":"Save profile","wallpaperTitle":"Wallpaper","wallChatOnly":"Only this chat","wallAll":"All chats","wallCover":"Fill","wallContain":"Fit","wallRepeat":"Repeat","wallPhoto":"Photo from gallery","wallDefault":"Back to default","wallHintChat":"Background of “{name}” — or all chats, you choose.","wallHintAll":"Choose the background for all chats.","wallSizeLabel":"Wallpaper size","close":"Close","cancel":"Cancel","save":"Save","done":"Done","understand":"Got it","callsLogin":"Sign in with email and password to call","callsEmpty":"Your calls will show up here.","callsNobody":"Nobody else has an account yet. Send the new file to friends","callsNone":"No calls yet.","callsHint":"Tap the phone or the camera to call. The other person needs WispChat open.","callsNew":"New call","callsHistory":"History","themeDark":"Dark","themeLight":"Light","themeAuto":"Automatic","privOnlyMe":"Only me","privExcept":"My contacts, except ","privOnly":"Only ","privPerson":" person","privPeople":" people","privPick":"Choose people","privAll":"My contacts","addStatus":"Add status","statusText":"Text","statusLayout":"Layout","statusVoice":"Voice","statusAi":"AI images","statusCamera":"Camera","statusGallery":"Gallery","statusVideo":"Video","statusRecent":"Recent","statusHint":"Layout builds a status with several photos. AI images creates a colorful art with your phrase, right on the phone.","addStatusBtn":"＋ Add status","statusPrivacyBtn":"Status privacy","updates":"Updates","statusSec":"Status","yourStatus":"Your status","statusLoginHint":"Sign in with email and password to see your friends' statuses and post yours, just like WhatsApp.","mute":"Mute notifications","unmute":"Unmute notifications","pin":"Pin chat","unpin":"Unpin chat","fav":"Add to favorites","unfav":"Remove from favorites","aboutVersion":"Version","aboutCreator":"Creator","aboutRole":"Role","aboutCeoRole":"CEO and creator","aboutApp":"App","aboutMessages":"Messages","aboutLaunch":"Launch","aboutLaunchDate":"December 2026","aboutNote":"WispChat is Benny's messaging app. Only he has admin powers; everyone else just uses the chat.","helpTitle":"How does it work?","authNamePh":"E.g.: Benny","authEmailPh":"you@email.com","authPassPh":"At least 6 letters or numbers","bratLabel":"Your phrase","bratCreate":"Create and send",
+        "en": {"tabChats":"Chats","tabCalls":"Calls","tabUpdates":"Updates","tabTools":"Tools","tools":"Tools","toolsYours":"Your way","searchChats":"Search…","settingsSearch":"Search settings","msgPh":"Message","hello":"Hi, ","haveAccount":"I already have an account","newHere":"I'm new here","yourName":"Your name","email":"Email","password":"Password","signIn":"Sign in","createAccount":"Create account","forgotPass":"Forgot my password","showPass":"Show password","hidePass":"Hide password","joinToChat":"sign in to chat","onlineReal":"online · really connected","onlineCeo":"online · WispChat CEO","settings":"Settings","privacy":"Privacy","privacySub":"Status privacy, blocked and disappearing messages","lists":"Lists","listsSub":"Manage people and groups","chatsSet":"Chats","chatsSetSub":"Theme, wallpaper, chat history","appearance":"Appearance","appearanceSub":"Chat theme and app theme","events":"Events","eventsSub":"See and manage events","notifs":"Notifications","notifsSub":"Alert, sound and unread badge","notifsOn":"On","notifsOff":"Off","storage":"Storage and data","storageSub":"Network usage, auto-download and clear data","social":"Facebook and Instagram","socialSub":"Connect your accounts (links from your profile)","a11y":"Accessibility","a11ySub":"Increase contrast, animation and font size","appLanguage":"App language","langPickHint":"Choose the app language. It applies right away, no need to close anything.","help":"Help and feedback","helpSub":"Help Center, contact us","invite":"Invite contacts","inviteSub":"Send WispChat to friends","myStickers":"My stickers","stickersSaved":"saved on this phone","stickersHint":"Open a chat and tap the emoji button to see your stickers.","credits":"Creator credits","creditsSub":"Benny, WispChat CEO","ceoPanel":"CEO panel","ceoPanelSub":"Announcement, people and powers","signOut":"Sign out","newChat":"New chat","newGroup":"New group","status":"Status","calls":"Calls","stickerPhoto":"Photo sticker","stickerPhrase":"Phrase sticker","wallpaper":"Wallpaper","settingsRow":"Settings","settingsRowSub":"Account, privacy, theme","statusPrivacy":"Status privacy","theme":"Theme","communities":"Communities","communitiesSub":"All your groups in one place","listsRow":"Lists","listsRowSub":"Organize chats","eventsRow":"Events","eventsRowSub":"See and manage events","devices":"Connected devices","devicesSub":"This device","helpRow":"Help","helpRowSub":"How WispChat works","creditsRow":"Creator credits","creditsRowSub":"Who made WispChat","ceoRow":"CEO panel","ceoRowSub":"Only you have this power, Benny","broadcast":"Broadcasts","broadcastSub":"Send the same message to several chats","favorites":"Favorites","markRead":"Mark all as read","statusMSub":"See and post in the Updates tab","wallpaperMSub":"Chat background","settingsMSub":"Account, privacy, theme and more","ceoMSub":"Only you have this power, Benny","updateApp":"Update WispChat","editProfile":"Edit profile","changePhoto":"Change photo","removePhoto":"Remove photo","username":"Username (@)","bio":"Bio (status message)","address":"Address","hours":"Hours","saveProfile":"Save profile","wallpaperTitle":"Wallpaper","wallChatOnly":"Only this chat","wallAll":"All chats","wallCover":"Fill","wallContain":"Fit","wallRepeat":"Repeat","wallPhoto":"Photo from gallery","wallDefault":"Back to default","wallHintChat":"Background of “{name}” — or all chats, you choose.","wallHintAll":"Choose the background for all chats.","wallSizeLabel":"Wallpaper size","close":"Close","cancel":"Cancel","save":"Save","done":"Done","understand":"Got it","callsLogin":"Sign in with email and password to call","callsEmpty":"Your calls will show up here.","callsNobody":"Nobody else has an account yet. Send the new file to friends","callsNone":"No calls yet.","callsHint":"Tap the phone or the camera to call. The other person needs WispChat open.","callsNew":"New call","callsHistory":"History","themeDark":"Dark","themeLight":"Light","themeAuto":"Automatic","privOnlyMe":"Only me","privExcept":"My contacts, except ","privOnly":"Only ","privPerson":" person","privPeople":" people","privPick":"Choose people","privAll":"My contacts","addStatus":"Add status","statusText":"Text","statusLayout":"Layout","statusVoice":"Voice","statusAi":"AI images","statusCamera":"Camera","statusGallery":"Gallery","statusVideo":"Video","statusRecent":"Recent","statusHint":"Layout builds a status with several photos. AI images creates a colorful art with your phrase, right on the phone.","addStatusBtn":"＋ Add status","statusPrivacyBtn":"Status privacy","updates":"Updates","statusSec":"Status","yourStatus":"Your status","statusLoginHint":"Sign in with email and password to see your friends' statuses and post yours, just like WhatsApp.","mute":"Mute notifications","unmute":"Unmute notifications","pin":"Pin chat","unpin":"Unpin chat","fav":"Add to favorites","unfav":"Remove from favorites","aboutVersion":"Version","aboutCreator":"Creator","aboutRole":"Role","aboutCeoRole":"CEO and creator","aboutApp":"App","aboutMessages":"Messages","aboutLaunch":"Launch","aboutLaunchDate":"December 2026","aboutNote":"WispChat is Benny's messaging app. Only he has admin powers; everyone else just uses the chat.","helpTitle":"How does it work?","authNamePh":"E.g.: Benny","authEmailPh":"you@email.com","authPassPh":"At least 6 letters or numbers","bratLabel":"Your phrase","bratCreate":"Create and send","bannedMsg":"Your account has been banned. Contact support.","inviteAlready":"You're already in this group.","inviteCopied":"Link copied!","inviteCopy":"Copy link","inviteHint":"Anyone with the link joins the group. Only admins see this link.","inviteInvalid":"Invalid invite link.","inviteJoinQ":"Join the group {name}?","inviteJoinTitle":"Join group","inviteJoined":"You joined the group!","inviteReset":"Reset link","inviteResetDone":"New link created!","inviteResetQ":"Generate a new link? The old link will stop working.","inviteTitle":"Invite link","joinByLink":"Join a group by link","joinByLinkHint":"Paste the group invite link or just the code.","joinCodePh":"Invite link or code","reportAccount":"Report account","reportBanAccount":"Ban account","reportBy":"Reported by","reportDetailPh":"Detail (optional)","reportFake":"Fake account","reportIgnore":"Dismiss","reportResolvedBan":"Solved — account banned","reportResolvedDismiss":"Solved — dismissed","verifiedBlue":"Blue verified","verifiedGold":"Gold verified","verifiedUsersEmpty":"Nobody verified yet.","verifiedUsersTitle":"Verified users","verifyApproveBlue":"Approve blue","verifyApproveGold":"Approve gold","verifyApprovedGold":"Verification approved! The gold badge now shows next to the person's name.","verifyRemove":"Remove verified","verifyRemoveQ":"Remove the verified badge from {name}?","verifyRevoked":"Verified badge removed.","verifySwapToBlue":"Switch to blue","verifySwapToGold":"Switch to gold","verifyTypeChanged":"Badge switched.",
         "accountNotFound":"Account not found. Tap “I'm new here”.",
         "add":"Add",
         "addById":"Add by ID",
@@ -2958,6 +2972,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” created",
         "listPaneAria":"Chat list",
         "loadingDots":"loading…",
+        "loadOlder":"Load older messages",
         "loadingFuncs":"Looking for the new features…",
         "location":"Location",
         "loggedOut":"You signed out. See you soon!",
@@ -3112,7 +3127,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Scam or fraud",
         "reportSent":"Report sent. The CEO will see it.",
         "reportSpam":"Spam",
-        "reportsExplains":"Message reports made by users. Resolve marks it as solved; Ban author removes the person from the chat.",
+        "reportsExplains":"Message and account reports made by users. Resolve marks it as solved; Ban removes the person from the chat.",
         "reportsTitle":"Reports",
         "repostStatus":"Repost to my status",
         "reverseNoLink":"This photo is only on this phone, with no public link. Image search needs a link. Save the photo first and send the link, or search using the photo saved in the gallery.",
@@ -3183,12 +3198,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"I couldn't approve now. Check the internet and try again.",
         "verifyApproved":"Verification approved! The blue badge now shows next to the person's name.",
         "verifyCeoAlready":"You are already verified as the WispChat CEO.",
-        "verifyCeoHint":"Whoever asks for the badge pays R$ 20.00 arranged with you outside the app. Approve to give the badge to that person; deny so they can request again.",
+        "verifyCeoHint":"Whoever asks for the badge pays R$ 20.00 arranged with you outside the app. Approve in blue or gold to give the badge to that person; deny so they can request again.",
         "verifyCeoOnly":"Only the CEO can approve verifications.",
         "verifyDenied":"Request denied. The person can request again.",
         "verifyDeniedYou":"Your request was denied. You can request again.",
         "verifyDenyFail":"I couldn't deny now. Check the internet and try again.",
-        "verifyDesc":"Ask for the blue verified badge next to your name. It costs R$ 20.00, and payment is arranged with the CEO after the request — there is no charge inside the app.",
+        "verifyDesc":"Ask for the verified badge next to your name. The CEO chooses blue or gold. It costs R$ 20.00, and payment is arranged with the CEO after the request — there is no charge inside the app.",
         "verifyLoadFail":"I couldn't load the requests. Try opening the panel again.",
         "verifyLoading":"Loading requests…",
         "verifyLoginFirst":"Sign in first to request verification.",
@@ -3280,7 +3295,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "you":"You",
         "youLower":"you"
       },
-        "es": {"tabChats":"Chats","tabCalls":"Llamadas","tabUpdates":"Novedades","tabTools":"Herramientas","tools":"Herramientas","toolsYours":"A tu manera","searchChats":"Buscar…","settingsSearch":"Buscar en ajustes","msgPh":"Mensaje","hello":"Hola, ","haveAccount":"Ya tengo cuenta","newHere":"Soy nuevo aquí","yourName":"Tu nombre","email":"Correo","password":"Contraseña","signIn":"Entrar","createAccount":"Crear cuenta","forgotPass":"Olvidé mi contraseña","showPass":"Mostrar contraseña","hidePass":"Ocultar contraseña","joinToChat":"entra para chatear","onlineReal":"en línea · conectado de verdad","onlineCeo":"en línea · CEO de WispChat","settings":"Ajustes","privacy":"Privacidad","privacySub":"Privacidad de estado, bloqueados y mensajes temporales","lists":"Listas","listsSub":"Gestiona personas y grupos","chatsSet":"Chats","chatsSetSub":"Tema, fondo de pantalla, historial de chats","appearance":"Apariencia","appearanceSub":"Tema del chat y tema de la app","events":"Eventos","eventsSub":"Ver y gestionar eventos","notifs":"Notificaciones","notifsSub":"Aviso, sonido y sello de no leídos","notifsOn":"Activadas","notifsOff":"Desactivadas","storage":"Almacenamiento y datos","storageSub":"Uso de red, descarga automática y borrar datos","social":"Facebook e Instagram","socialSub":"Conecta tus cuentas (enlaces de tu perfil)","a11y":"Accesibilidad","a11ySub":"Aumenta el contraste, la animación y el tamaño de letra","appLanguage":"Idioma de la app","langPickHint":"Elige el idioma de la aplicación. Se aplica al instante, sin cerrar nada.","help":"Ayuda y comentarios","helpSub":"Centro de ayuda, contáctanos","invite":"Invitar contactos","inviteSub":"Manda WispChat a tus amigos","myStickers":"Mis stickers","stickersSaved":"guardados en este teléfono","stickersHint":"Abre un chat y toca el botón de emoji para ver tus stickers.","credits":"Créditos del creador","creditsSub":"Benny, CEO de WispChat","ceoPanel":"Panel del CEO","ceoPanelSub":"Aviso, personas y poderes","signOut":"Cerrar sesión","newChat":"Nuevo chat","newGroup":"Nuevo grupo","status":"Estado","calls":"Llamadas","stickerPhoto":"Sticker de foto","stickerPhrase":"Sticker de frase","wallpaper":"Fondo de pantalla","settingsRow":"Ajustes","settingsRowSub":"Cuenta, privacidad, tema","statusPrivacy":"Privacidad del estado","theme":"Tema","communities":"Comunidades","communitiesSub":"Todos tus grupos en un solo lugar","listsRow":"Listas","listsRowSub":"Organizar chats","eventsRow":"Eventos","eventsRowSub":"Ver y gestionar eventos","devices":"Dispositivos conectados","devicesSub":"Este dispositivo","helpRow":"Ayuda","helpRowSub":"Cómo funciona WispChat","creditsRow":"Créditos del creador","creditsRowSub":"Quién hizo WispChat","ceoRow":"Panel del CEO","ceoRowSub":"Solo tú tienes este poder, Benny","broadcast":"Difusiones","broadcastSub":"Manda el mismo mensaje a varios chats","favorites":"Favoritos","markRead":"Marcar todo como leído","statusMSub":"Ver y publicar en la pestaña Novedades","wallpaperMSub":"Fondo de los chats","settingsMSub":"Cuenta, privacidad, tema y más","ceoMSub":"Solo tú tienes este poder, Benny","updateApp":"Actualizar WispChat","editProfile":"Editar perfil","changePhoto":"Cambiar foto","removePhoto":"Quitar foto","username":"Nombre de usuario (@)","bio":"Bio (mensaje)","address":"Dirección","hours":"Horario","saveProfile":"Guardar perfil","wallpaperTitle":"Fondo de pantalla","wallChatOnly":"Solo este chat","wallAll":"Todos los chats","wallCover":"Rellenar","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto de la galería","wallDefault":"Volver al predeterminado","wallHintChat":"Fondo de “{name}” — o de todos los chats, tú eliges.","wallHintAll":"Elige el fondo de todos los chats.","wallSizeLabel":"Tamaño del fondo de pantalla","close":"Cerrar","cancel":"Cancelar","save":"Guardar","done":"Listo","understand":"Entendido","callsLogin":"Entra con correo y contraseña para llamar","callsEmpty":"Tus llamadas aparecerán aquí.","callsNobody":"Nadie más tiene cuenta todavía. Manda el archivo nuevo a tus amigos","callsNone":"Aún no hay llamadas.","callsHint":"Toca el teléfono o la cámara para llamar. La otra persona necesita tener WispChat abierto.","callsNew":"Nueva llamada","callsHistory":"Historial","themeDark":"Oscuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Solo yo","privExcept":"Mis contactos, excepto ","privOnly":"Solo ","privPerson":" persona","privPeople":" personas","privPick":"Elegir personas","privAll":"Mis contactos","addStatus":"Añadir estado","statusText":"Texto","statusLayout":"Diseño","statusVoice":"Voz","statusAi":"Imágenes de IA","statusCamera":"Cámara","statusGallery":"Galería","statusVideo":"Vídeo","statusRecent":"Recientes","statusHint":"Diseño arma un estado con varias fotos. Imágenes de IA crea un arte colorido con tu frase, aquí en el teléfono.","addStatusBtn":"＋ Añadir estado","statusPrivacyBtn":"Privacidad del estado","updates":"Novedades","statusSec":"Estado","yourStatus":"Tu estado","statusLoginHint":"Entra con correo y contraseña para ver los estados de tus amigos y publicar el tuyo, igual que en WhatsApp.","mute":"Silenciar notificaciones","unmute":"Reactivar notificaciones","pin":"Fijar chat","unpin":"Quitar fijado","fav":"Añadir a favoritos","unfav":"Quitar de favoritos","aboutVersion":"Versión","aboutCreator":"Creador","aboutRole":"Cargo","aboutCeoRole":"CEO y creador","aboutApp":"Aplicación","aboutMessages":"Mensajes","aboutLaunch":"Lanzamiento","aboutLaunchDate":"Diciembre de 2026","aboutNote":"WispChat es la aplicación de mensajes de Benny. Solo él tiene poderes de administración; todo el mundo usa el chat normalmente.","helpTitle":"¿Cómo funciona?","authNamePh":"Ej.: Benny","authEmailPh":"tu@email.com","authPassPh":"Al menos 6 letras o números","bratLabel":"Tu frase","bratCreate":"Crear y enviar",
+        "es": {"tabChats":"Chats","tabCalls":"Llamadas","tabUpdates":"Novedades","tabTools":"Herramientas","tools":"Herramientas","toolsYours":"A tu manera","searchChats":"Buscar…","settingsSearch":"Buscar en ajustes","msgPh":"Mensaje","hello":"Hola, ","haveAccount":"Ya tengo cuenta","newHere":"Soy nuevo aquí","yourName":"Tu nombre","email":"Correo","password":"Contraseña","signIn":"Entrar","createAccount":"Crear cuenta","forgotPass":"Olvidé mi contraseña","showPass":"Mostrar contraseña","hidePass":"Ocultar contraseña","joinToChat":"entra para chatear","onlineReal":"en línea · conectado de verdad","onlineCeo":"en línea · CEO de WispChat","settings":"Ajustes","privacy":"Privacidad","privacySub":"Privacidad de estado, bloqueados y mensajes temporales","lists":"Listas","listsSub":"Gestiona personas y grupos","chatsSet":"Chats","chatsSetSub":"Tema, fondo de pantalla, historial de chats","appearance":"Apariencia","appearanceSub":"Tema del chat y tema de la app","events":"Eventos","eventsSub":"Ver y gestionar eventos","notifs":"Notificaciones","notifsSub":"Aviso, sonido y sello de no leídos","notifsOn":"Activadas","notifsOff":"Desactivadas","storage":"Almacenamiento y datos","storageSub":"Uso de red, descarga automática y borrar datos","social":"Facebook e Instagram","socialSub":"Conecta tus cuentas (enlaces de tu perfil)","a11y":"Accesibilidad","a11ySub":"Aumenta el contraste, la animación y el tamaño de letra","appLanguage":"Idioma de la app","langPickHint":"Elige el idioma de la aplicación. Se aplica al instante, sin cerrar nada.","help":"Ayuda y comentarios","helpSub":"Centro de ayuda, contáctanos","invite":"Invitar contactos","inviteSub":"Manda WispChat a tus amigos","myStickers":"Mis stickers","stickersSaved":"guardados en este teléfono","stickersHint":"Abre un chat y toca el botón de emoji para ver tus stickers.","credits":"Créditos del creador","creditsSub":"Benny, CEO de WispChat","ceoPanel":"Panel del CEO","ceoPanelSub":"Aviso, personas y poderes","signOut":"Cerrar sesión","newChat":"Nuevo chat","newGroup":"Nuevo grupo","status":"Estado","calls":"Llamadas","stickerPhoto":"Sticker de foto","stickerPhrase":"Sticker de frase","wallpaper":"Fondo de pantalla","settingsRow":"Ajustes","settingsRowSub":"Cuenta, privacidad, tema","statusPrivacy":"Privacidad del estado","theme":"Tema","communities":"Comunidades","communitiesSub":"Todos tus grupos en un solo lugar","listsRow":"Listas","listsRowSub":"Organizar chats","eventsRow":"Eventos","eventsRowSub":"Ver y gestionar eventos","devices":"Dispositivos conectados","devicesSub":"Este dispositivo","helpRow":"Ayuda","helpRowSub":"Cómo funciona WispChat","creditsRow":"Créditos del creador","creditsRowSub":"Quién hizo WispChat","ceoRow":"Panel del CEO","ceoRowSub":"Solo tú tienes este poder, Benny","broadcast":"Difusiones","broadcastSub":"Manda el mismo mensaje a varios chats","favorites":"Favoritos","markRead":"Marcar todo como leído","statusMSub":"Ver y publicar en la pestaña Novedades","wallpaperMSub":"Fondo de los chats","settingsMSub":"Cuenta, privacidad, tema y más","ceoMSub":"Solo tú tienes este poder, Benny","updateApp":"Actualizar WispChat","editProfile":"Editar perfil","changePhoto":"Cambiar foto","removePhoto":"Quitar foto","username":"Nombre de usuario (@)","bio":"Bio (mensaje)","address":"Dirección","hours":"Horario","saveProfile":"Guardar perfil","wallpaperTitle":"Fondo de pantalla","wallChatOnly":"Solo este chat","wallAll":"Todos los chats","wallCover":"Rellenar","wallContain":"Ajustar","wallRepeat":"Repetir","wallPhoto":"Foto de la galería","wallDefault":"Volver al predeterminado","wallHintChat":"Fondo de “{name}” — o de todos los chats, tú eliges.","wallHintAll":"Elige el fondo de todos los chats.","wallSizeLabel":"Tamaño del fondo de pantalla","close":"Cerrar","cancel":"Cancelar","save":"Guardar","done":"Listo","understand":"Entendido","callsLogin":"Entra con correo y contraseña para llamar","callsEmpty":"Tus llamadas aparecerán aquí.","callsNobody":"Nadie más tiene cuenta todavía. Manda el archivo nuevo a tus amigos","callsNone":"Aún no hay llamadas.","callsHint":"Toca el teléfono o la cámara para llamar. La otra persona necesita tener WispChat abierto.","callsNew":"Nueva llamada","callsHistory":"Historial","themeDark":"Oscuro","themeLight":"Claro","themeAuto":"Automático","privOnlyMe":"Solo yo","privExcept":"Mis contactos, excepto ","privOnly":"Solo ","privPerson":" persona","privPeople":" personas","privPick":"Elegir personas","privAll":"Mis contactos","addStatus":"Añadir estado","statusText":"Texto","statusLayout":"Diseño","statusVoice":"Voz","statusAi":"Imágenes de IA","statusCamera":"Cámara","statusGallery":"Galería","statusVideo":"Vídeo","statusRecent":"Recientes","statusHint":"Diseño arma un estado con varias fotos. Imágenes de IA crea un arte colorido con tu frase, aquí en el teléfono.","addStatusBtn":"＋ Añadir estado","statusPrivacyBtn":"Privacidad del estado","updates":"Novedades","statusSec":"Estado","yourStatus":"Tu estado","statusLoginHint":"Entra con correo y contraseña para ver los estados de tus amigos y publicar el tuyo, igual que en WhatsApp.","mute":"Silenciar notificaciones","unmute":"Reactivar notificaciones","pin":"Fijar chat","unpin":"Quitar fijado","fav":"Añadir a favoritos","unfav":"Quitar de favoritos","aboutVersion":"Versión","aboutCreator":"Creador","aboutRole":"Cargo","aboutCeoRole":"CEO y creador","aboutApp":"Aplicación","aboutMessages":"Mensajes","aboutLaunch":"Lanzamiento","aboutLaunchDate":"Diciembre de 2026","aboutNote":"WispChat es la aplicación de mensajes de Benny. Solo él tiene poderes de administración; todo el mundo usa el chat normalmente.","helpTitle":"¿Cómo funciona?","authNamePh":"Ej.: Benny","authEmailPh":"tu@email.com","authPassPh":"Al menos 6 letras o números","bratLabel":"Tu frase","bratCreate":"Crear y enviar","bannedMsg":"Tu cuenta fue baneada. Contacta con soporte.","inviteAlready":"Ya estás en este grupo.","inviteCopied":"¡Link copiado!","inviteCopy":"Copiar link","inviteHint":"Quien tenga el link entra al grupo. Solo los admins ven este link.","inviteInvalid":"Link de invitación inválido.","inviteJoinQ":"¿Entrar al grupo {name}?","inviteJoinTitle":"Entrar al grupo","inviteJoined":"¡Entraste al grupo!","inviteReset":"Restablecer link","inviteResetDone":"¡Link nuevo creado!","inviteResetQ":"¿Generar un link nuevo? El link viejo dejará de funcionar.","inviteTitle":"Link de invitación","joinByLink":"Entrar a un grupo por link","joinByLinkHint":"Pega el link de invitación del grupo o solo el código.","joinCodePh":"Link o código de invitación","reportAccount":"Denunciar cuenta","reportBanAccount":"Banear cuenta","reportBy":"Denunciado por","reportDetailPh":"Detalle (opcional)","reportFake":"Cuenta falsa","reportIgnore":"Ignorar","reportResolvedBan":"Resuelta — cuenta baneada","reportResolvedDismiss":"Resuelta — ignorada","verifiedBlue":"Verificado azul","verifiedGold":"Verificado dorado","verifiedUsersEmpty":"Nadie verificado todavía.","verifiedUsersTitle":"Usuarios verificados","verifyApproveBlue":"Aprobar azul","verifyApproveGold":"Aprobar dorado","verifyApprovedGold":"¡Verificación aprobada! El sello dorado ahora aparece junto al nombre de la persona.","verifyRemove":"Quitar verificado","verifyRemoveQ":"¿Quitar el sello verificado de {name}?","verifyRevoked":"Verificado eliminado.","verifySwapToBlue":"Cambiar a azul","verifySwapToGold":"Cambiar a dorado","verifyTypeChanged":"Sello cambiado.",
         "accountNotFound":"Cuenta no encontrada. Toca “Soy nuevo aquí”.",
         "add":"Añadir",
         "addById":"Añadir por ID",
@@ -3686,6 +3701,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” creada",
         "listPaneAria":"Lista de chats",
         "loadingDots":"cargando…",
+        "loadOlder":"Cargar mensajes más antiguos",
         "loadingFuncs":"Buscando las funciones nuevas…",
         "location":"Ubicación",
         "loggedOut":"Cerraste sesión. ¡Hasta luego!",
@@ -3840,7 +3856,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Estafa o fraude",
         "reportSent":"Denuncia enviada. El CEO la verá.",
         "reportSpam":"Spam",
-        "reportsExplains":"Denuncias de mensajes hechas por los usuarios. Resolver la marca como resuelta; Expulsar al autor saca a la persona del chat.",
+        "reportsExplains":"Denuncias de mensajes y de cuentas hechas por los usuarios. Resolver marca como resuelta; Banear saca a la persona del chat.",
         "reportsTitle":"Denuncias",
         "repostStatus":"Republicar en mi estado",
         "reverseNoLink":"Esta foto solo está en este teléfono, sin enlace público. La búsqueda por imagen necesita un enlace. Guarda la foto primero y envía el enlace, o busca con la foto guardada en la galería.",
@@ -3911,12 +3927,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"No pude aprobar ahora. Revisa el internet e inténtalo de nuevo.",
         "verifyApproved":"¡Verificación aprobada! El sello azul ahora aparece junto al nombre de la persona.",
         "verifyCeoAlready":"Ya estás verificado como CEO de WispChat.",
-        "verifyCeoHint":"Quien pide el sello paga R$ 20,00 acordados contigo fuera de la aplicación. Aprueba para liberar el sello en el nombre de la persona; deniega para que pueda pedirlo de nuevo.",
+        "verifyCeoHint":"Quien pide el sello paga R$ 20,00 acordados contigo fuera de la aplicación. Aprueba en azul o dorado para dar el sello a esa persona; niega para que pueda pedir de nuevo.",
         "verifyCeoOnly":"Solo el CEO puede aprobar verificaciones.",
         "verifyDenied":"Solicitud denegada. La persona puede pedirla de nuevo.",
         "verifyDeniedYou":"Tu solicitud fue denegada. Puedes pedirla de nuevo.",
         "verifyDenyFail":"No pude denegar ahora. Revisa el internet e inténtalo de nuevo.",
-        "verifyDesc":"Pide el sello azul de verificado junto a tu nombre. Cuesta R$ 20,00, y el pago se acuerda con el CEO después del pedido — no hay cobro dentro de la aplicación.",
+        "verifyDesc":"Pide el sello de verificado junto a tu nombre. El CEO elige azul o dorado. Cuesta R$ 20,00, y el pago se acuerda con el CEO después del pedido — no hay cobro dentro de la aplicación.",
         "verifyLoadFail":"No pude cargar las solicitudes. Intenta abrir el panel de nuevo.",
         "verifyLoading":"Cargando solicitudes…",
         "verifyLoginFirst":"Entra primero para pedir la verificación.",
@@ -4008,7 +4024,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "you":"Tú",
         "youLower":"tú"
       },
-        "fr": {"tabChats":"Discussions","tabCalls":"Appels","tabUpdates":"Actus","tabTools":"Outils","tools":"Outils","toolsYours":"À votre façon","searchChats":"Rechercher…","settingsSearch":"Rechercher dans les réglages","msgPh":"Message","hello":"Salut, ","haveAccount":"J'ai déjà un compte","newHere":"Je suis nouveau ici","yourName":"Votre nom","email":"E-mail","password":"Mot de passe","signIn":"Se connecter","createAccount":"Créer un compte","forgotPass":"Mot de passe oublié","showPass":"Afficher le mot de passe","hidePass":"Masquer le mot de passe","joinToChat":"connectez-vous pour discuter","onlineReal":"en ligne · vraiment connecté","onlineCeo":"en ligne · PDG de WispChat","settings":"Réglages","privacy":"Confidentialité","privacySub":"Confidentialité du statut, bloqués et messages éphémères","lists":"Listes","listsSub":"Gérer les personnes et les groupes","chatsSet":"Discussions","chatsSetSub":"Thème, fond d'écran, historique","appearance":"Apparence","appearanceSub":"Thème de discussion et thème de l'appli","events":"Événements","eventsSub":"Voir et gérer les événements","notifs":"Notifications","notifsSub":"Alerte, son et badge de non lus","notifsOn":"Activées","notifsOff":"Désactivées","storage":"Stockage et données","storageSub":"Utilisation du réseau, téléchargement auto et effacer les données","social":"Facebook et Instagram","socialSub":"Connectez vos comptes (liens de votre profil)","a11y":"Accessibilité","a11ySub":"Augmenter le contraste, l'animation et la taille de police","appLanguage":"Langue de l'appli","langPickHint":"Choisissez la langue de l'application. Elle s'applique tout de suite, sans rien fermer.","help":"Aide et commentaires","helpSub":"Centre d'aide, contactez-nous","invite":"Inviter des contacts","inviteSub":"Envoyez WispChat à vos amis","myStickers":"Mes stickers","stickersSaved":"enregistrés sur ce téléphone","stickersHint":"Ouvrez une discussion et touchez le bouton emoji pour voir vos stickers.","credits":"Crédits du créateur","creditsSub":"Benny, PDG de WispChat","ceoPanel":"Panneau du PDG","ceoPanelSub":"Annonce, personnes et pouvoirs","signOut":"Se déconnecter","newChat":"Nouvelle discussion","newGroup":"Nouveau groupe","status":"Statut","calls":"Appels","stickerPhoto":"Sticker photo","stickerPhrase":"Sticker phrase","wallpaper":"Fond d'écran","settingsRow":"Réglages","settingsRowSub":"Compte, confidentialité, thème","statusPrivacy":"Confidentialité du statut","theme":"Thème","communities":"Communautés","communitiesSub":"Tous vos groupes au même endroit","listsRow":"Listes","listsRowSub":"Organiser les discussions","eventsRow":"Événements","eventsRowSub":"Voir et gérer les événements","devices":"Appareils connectés","devicesSub":"Cet appareil","helpRow":"Aide","helpRowSub":"Comment fonctionne WispChat","creditsRow":"Crédits du créateur","creditsRowSub":"Qui a créé WispChat","ceoRow":"Panneau du PDG","ceoRowSub":"Vous seul avez ce pouvoir, Benny","broadcast":"Diffusions","broadcastSub":"Envoyer le même message à plusieurs discussions","favorites":"Favoris","markRead":"Tout marquer comme lu","statusMSub":"Voir et publier dans l'onglet Actus","wallpaperMSub":"Arrière-plan des discussions","settingsMSub":"Compte, confidentialité, thème et plus","ceoMSub":"Vous seul avez ce pouvoir, Benny","updateApp":"Mettre à jour WispChat","editProfile":"Modifier le profil","changePhoto":"Changer la photo","removePhoto":"Retirer la photo","username":"Nom d'utilisateur (@)","bio":"Bio (message)","address":"Adresse","hours":"Horaires","saveProfile":"Enregistrer le profil","wallpaperTitle":"Fond d'écran","wallChatOnly":"Cette discussion seulement","wallAll":"Toutes les discussions","wallCover":"Remplir","wallContain":"Ajuster","wallRepeat":"Répéter","wallPhoto":"Photo de la galerie","wallDefault":"Revenir par défaut","wallHintChat":"Arrière-plan de « {name} » — ou de toutes les discussions, à vous de choisir.","wallHintAll":"Choisissez l'arrière-plan de toutes les discussions.","wallSizeLabel":"Taille du fond d'écran","close":"Fermer","cancel":"Annuler","save":"Enregistrer","done":"Terminé","understand":"Compris","callsLogin":"Connectez-vous avec e-mail et mot de passe pour appeler","callsEmpty":"Vos appels apparaîtront ici.","callsNobody":"Personne d'autre n'a de compte pour l'instant. Envoyez le nouveau fichier à vos amis","callsNone":"Aucun appel pour l'instant.","callsHint":"Touchez le téléphone ou la caméra pour appeler. L'autre personne doit avoir WispChat ouvert.","callsNew":"Nouvel appel","callsHistory":"Historique","themeDark":"Sombre","themeLight":"Clair","themeAuto":"Automatique","privOnlyMe":"Moi seulement","privExcept":"Mes contacts, sauf ","privOnly":"Seulement ","privPerson":" personne","privPeople":" personnes","privPick":"Choisir des personnes","privAll":"Mes contacts","addStatus":"Ajouter un statut","statusText":"Texte","statusLayout":"Mise en page","statusVoice":"Voix","statusAi":"Images IA","statusCamera":"Appareil photo","statusGallery":"Galerie","statusVideo":"Vidéo","statusRecent":"Récents","statusHint":"La mise en page crée un statut avec plusieurs photos. Images IA crée un visuel coloré avec votre phrase, ici sur le téléphone.","addStatusBtn":"＋ Ajouter un statut","statusPrivacyBtn":"Confidentialité du statut","updates":"Actus","statusSec":"Statut","yourStatus":"Votre statut","statusLoginHint":"Connectez-vous avec e-mail et mot de passe pour voir les statuts de vos amis et publier le vôtre, comme sur WhatsApp.","mute":"Couper les notifications","unmute":"Réactiver les notifications","pin":"Épingler la discussion","unpin":"Désépingler la discussion","fav":"Ajouter aux favoris","unfav":"Retirer des favoris","aboutVersion":"Version","aboutCreator":"Créateur","aboutRole":"Fonction","aboutCeoRole":"PDG et créateur","aboutApp":"Application","aboutMessages":"Messages","aboutLaunch":"Lancement","aboutLaunchDate":"Décembre 2026","aboutNote":"WispChat est l'application de messagerie de Benny. Lui seul a les pouvoirs d'administration ; tout le monde utilise le chat normalement.","helpTitle":"Comment ça marche ?","authNamePh":"Ex. : Benny","authEmailPh":"vous@email.com","authPassPh":"Au moins 6 lettres ou chiffres","bratLabel":"Votre phrase","bratCreate":"Créer et envoyer",
+        "fr": {"tabChats":"Discussions","tabCalls":"Appels","tabUpdates":"Actus","tabTools":"Outils","tools":"Outils","toolsYours":"À votre façon","searchChats":"Rechercher…","settingsSearch":"Rechercher dans les réglages","msgPh":"Message","hello":"Salut, ","haveAccount":"J'ai déjà un compte","newHere":"Je suis nouveau ici","yourName":"Votre nom","email":"E-mail","password":"Mot de passe","signIn":"Se connecter","createAccount":"Créer un compte","forgotPass":"Mot de passe oublié","showPass":"Afficher le mot de passe","hidePass":"Masquer le mot de passe","joinToChat":"connectez-vous pour discuter","onlineReal":"en ligne · vraiment connecté","onlineCeo":"en ligne · PDG de WispChat","settings":"Réglages","privacy":"Confidentialité","privacySub":"Confidentialité du statut, bloqués et messages éphémères","lists":"Listes","listsSub":"Gérer les personnes et les groupes","chatsSet":"Discussions","chatsSetSub":"Thème, fond d'écran, historique","appearance":"Apparence","appearanceSub":"Thème de discussion et thème de l'appli","events":"Événements","eventsSub":"Voir et gérer les événements","notifs":"Notifications","notifsSub":"Alerte, son et badge de non lus","notifsOn":"Activées","notifsOff":"Désactivées","storage":"Stockage et données","storageSub":"Utilisation du réseau, téléchargement auto et effacer les données","social":"Facebook et Instagram","socialSub":"Connectez vos comptes (liens de votre profil)","a11y":"Accessibilité","a11ySub":"Augmenter le contraste, l'animation et la taille de police","appLanguage":"Langue de l'appli","langPickHint":"Choisissez la langue de l'application. Elle s'applique tout de suite, sans rien fermer.","help":"Aide et commentaires","helpSub":"Centre d'aide, contactez-nous","invite":"Inviter des contacts","inviteSub":"Envoyez WispChat à vos amis","myStickers":"Mes stickers","stickersSaved":"enregistrés sur ce téléphone","stickersHint":"Ouvrez une discussion et touchez le bouton emoji pour voir vos stickers.","credits":"Crédits du créateur","creditsSub":"Benny, PDG de WispChat","ceoPanel":"Panneau du PDG","ceoPanelSub":"Annonce, personnes et pouvoirs","signOut":"Se déconnecter","newChat":"Nouvelle discussion","newGroup":"Nouveau groupe","status":"Statut","calls":"Appels","stickerPhoto":"Sticker photo","stickerPhrase":"Sticker phrase","wallpaper":"Fond d'écran","settingsRow":"Réglages","settingsRowSub":"Compte, confidentialité, thème","statusPrivacy":"Confidentialité du statut","theme":"Thème","communities":"Communautés","communitiesSub":"Tous vos groupes au même endroit","listsRow":"Listes","listsRowSub":"Organiser les discussions","eventsRow":"Événements","eventsRowSub":"Voir et gérer les événements","devices":"Appareils connectés","devicesSub":"Cet appareil","helpRow":"Aide","helpRowSub":"Comment fonctionne WispChat","creditsRow":"Crédits du créateur","creditsRowSub":"Qui a créé WispChat","ceoRow":"Panneau du PDG","ceoRowSub":"Vous seul avez ce pouvoir, Benny","broadcast":"Diffusions","broadcastSub":"Envoyer le même message à plusieurs discussions","favorites":"Favoris","markRead":"Tout marquer comme lu","statusMSub":"Voir et publier dans l'onglet Actus","wallpaperMSub":"Arrière-plan des discussions","settingsMSub":"Compte, confidentialité, thème et plus","ceoMSub":"Vous seul avez ce pouvoir, Benny","updateApp":"Mettre à jour WispChat","editProfile":"Modifier le profil","changePhoto":"Changer la photo","removePhoto":"Retirer la photo","username":"Nom d'utilisateur (@)","bio":"Bio (message)","address":"Adresse","hours":"Horaires","saveProfile":"Enregistrer le profil","wallpaperTitle":"Fond d'écran","wallChatOnly":"Cette discussion seulement","wallAll":"Toutes les discussions","wallCover":"Remplir","wallContain":"Ajuster","wallRepeat":"Répéter","wallPhoto":"Photo de la galerie","wallDefault":"Revenir par défaut","wallHintChat":"Arrière-plan de « {name} » — ou de toutes les discussions, à vous de choisir.","wallHintAll":"Choisissez l'arrière-plan de toutes les discussions.","wallSizeLabel":"Taille du fond d'écran","close":"Fermer","cancel":"Annuler","save":"Enregistrer","done":"Terminé","understand":"Compris","callsLogin":"Connectez-vous avec e-mail et mot de passe pour appeler","callsEmpty":"Vos appels apparaîtront ici.","callsNobody":"Personne d'autre n'a de compte pour l'instant. Envoyez le nouveau fichier à vos amis","callsNone":"Aucun appel pour l'instant.","callsHint":"Touchez le téléphone ou la caméra pour appeler. L'autre personne doit avoir WispChat ouvert.","callsNew":"Nouvel appel","callsHistory":"Historique","themeDark":"Sombre","themeLight":"Clair","themeAuto":"Automatique","privOnlyMe":"Moi seulement","privExcept":"Mes contacts, sauf ","privOnly":"Seulement ","privPerson":" personne","privPeople":" personnes","privPick":"Choisir des personnes","privAll":"Mes contacts","addStatus":"Ajouter un statut","statusText":"Texte","statusLayout":"Mise en page","statusVoice":"Voix","statusAi":"Images IA","statusCamera":"Appareil photo","statusGallery":"Galerie","statusVideo":"Vidéo","statusRecent":"Récents","statusHint":"La mise en page crée un statut avec plusieurs photos. Images IA crée un visuel coloré avec votre phrase, ici sur le téléphone.","addStatusBtn":"＋ Ajouter un statut","statusPrivacyBtn":"Confidentialité du statut","updates":"Actus","statusSec":"Statut","yourStatus":"Votre statut","statusLoginHint":"Connectez-vous avec e-mail et mot de passe pour voir les statuts de vos amis et publier le vôtre, comme sur WhatsApp.","mute":"Couper les notifications","unmute":"Réactiver les notifications","pin":"Épingler la discussion","unpin":"Désépingler la discussion","fav":"Ajouter aux favoris","unfav":"Retirer des favoris","aboutVersion":"Version","aboutCreator":"Créateur","aboutRole":"Fonction","aboutCeoRole":"PDG et créateur","aboutApp":"Application","aboutMessages":"Messages","aboutLaunch":"Lancement","aboutLaunchDate":"Décembre 2026","aboutNote":"WispChat est l'application de messagerie de Benny. Lui seul a les pouvoirs d'administration ; tout le monde utilise le chat normalement.","helpTitle":"Comment ça marche ?","authNamePh":"Ex. : Benny","authEmailPh":"vous@email.com","authPassPh":"Au moins 6 lettres ou chiffres","bratLabel":"Votre phrase","bratCreate":"Créer et envoyer","bannedMsg":"Votre compte a été banni. Contactez le support.","inviteAlready":"Vous êtes déjà dans ce groupe.","inviteCopied":"Lien copié !","inviteCopy":"Copier le lien","inviteHint":"Quiconque a le lien rejoint le groupe. Seuls les admins voient ce lien.","inviteInvalid":"Lien d'invitation invalide.","inviteJoinQ":"Rejoindre le groupe {name} ?","inviteJoinTitle":"Rejoindre le groupe","inviteJoined":"Vous avez rejoint le groupe !","inviteReset":"Réinitialiser le lien","inviteResetDone":"Nouveau lien créé !","inviteResetQ":"Générer un nouveau lien ? L'ancien lien ne fonctionnera plus.","inviteTitle":"Lien d'invitation","joinByLink":"Rejoindre un groupe par lien","joinByLinkHint":"Collez le lien d'invitation du groupe ou juste le code.","joinCodePh":"Lien ou code d'invitation","reportAccount":"Signaler le compte","reportBanAccount":"Bannir le compte","reportBy":"Signalé par","reportDetailPh":"Détail (facultatif)","reportFake":"Faux compte","reportIgnore":"Ignorer","reportResolvedBan":"Résolu — compte banni","reportResolvedDismiss":"Résolu — ignoré","verifiedBlue":"Vérifié bleu","verifiedGold":"Vérifié doré","verifiedUsersEmpty":"Personne vérifié pour l'instant.","verifiedUsersTitle":"Utilisateurs vérifiés","verifyApproveBlue":"Approuver bleu","verifyApproveGold":"Approuver doré","verifyApprovedGold":"Vérification approuvée ! Le badge doré apparaît désormais à côté du nom de la personne.","verifyRemove":"Retirer la vérification","verifyRemoveQ":"Retirer le badge vérifié de {name} ?","verifyRevoked":"Badge vérifié retiré.","verifySwapToBlue":"Passer au bleu","verifySwapToGold":"Passer au doré","verifyTypeChanged":"Badge changé.",
         "accountNotFound":"Compte introuvable. Touchez « Je suis nouveau ici ».",
         "add":"Ajouter",
         "addById":"Ajouter par ID",
@@ -4414,6 +4430,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” créée",
         "listPaneAria":"Liste des discussions",
         "loadingDots":"chargement…",
+        "loadOlder":"Charger les messages plus anciens",
         "loadingFuncs":"Recherche des nouvelles fonctions…",
         "location":"Localisation",
         "loggedOut":"Vous vous êtes déconnecté. À bientôt !",
@@ -4568,7 +4585,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Arnaque ou fraude",
         "reportSent":"Signalement envoyé. Le CEO le verra.",
         "reportSpam":"Spam",
-        "reportsExplains":"Signalements de messages faits par les utilisateurs. Résoudre marque comme résolu ; Bannir l'auteur retire la personne de la discussion.",
+        "reportsExplains":"Signalements de messages et de comptes faits par les utilisateurs. Résoudre marque comme résolu ; Bannir retire la personne du chat.",
         "reportsTitle":"Signalements",
         "repostStatus":"Repartager sur mon statut",
         "reverseNoLink":"Cette photo est uniquement sur ce téléphone, sans lien public. La recherche par image a besoin d'un lien. Enregistrez d'abord la photo et envoyez le lien, ou cherchez avec la photo enregistrée dans la galerie.",
@@ -4639,12 +4656,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"Impossible d'approuver pour le moment. Vérifiez internet et réessayez.",
         "verifyApproved":"Vérification approuvée ! Le badge bleu apparaît désormais à côté du nom de la personne.",
         "verifyCeoAlready":"Vous êtes déjà vérifié en tant que CEO de WispChat.",
-        "verifyCeoHint":"La personne qui demande le badge paie 20,00 R$ convenus avec vous en dehors de l'application. Approuvez pour donner le badge à la personne ; refusez pour qu'elle puisse redemander.",
+        "verifyCeoHint":"La personne qui demande le badge paie 20,00 R$ convenus avec vous en dehors de l'application. Approuvez en bleu ou doré pour donner le badge à cette personne ; refusez pour qu'elle puisse redemander.",
         "verifyCeoOnly":"Seul le CEO peut approuver les vérifications.",
         "verifyDenied":"Demande refusée. La personne peut redemander.",
         "verifyDeniedYou":"Votre demande a été refusée. Vous pouvez la redemander.",
         "verifyDenyFail":"Impossible de refuser pour le moment. Vérifiez internet et réessayez.",
-        "verifyDesc":"Demandez le badge bleu de vérification à côté de votre nom. Cela coûte 20,00 R$, et le paiement est convenu avec le CEO après la demande — aucun paiement dans l'application.",
+        "verifyDesc":"Demandez le badge vérifié à côté de votre nom. Le PDG choisit bleu ou doré. Cela coûte 20,00 R$, et le paiement est convenu avec le PDG après la demande — aucun paiement dans l'application.",
         "verifyLoadFail":"Impossible de charger les demandes. Essayez de rouvrir le panneau.",
         "verifyLoading":"Chargement des demandes…",
         "verifyLoginFirst":"Connectez-vous d'abord pour demander la vérification.",
@@ -4736,7 +4753,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "you":"Vous",
         "youLower":"vous"
       },
-        "de": {"tabChats":"Chats","tabCalls":"Anrufe","tabUpdates":"Aktuelles","tabTools":"Tools","tools":"Tools","toolsYours":"Nach Ihrem Geschmack","searchChats":"Suchen…","settingsSearch":"Einstellungen durchsuchen","msgPh":"Nachricht","hello":"Hallo, ","haveAccount":"Ich habe schon ein Konto","newHere":"Ich bin neu hier","yourName":"Ihr Name","email":"E-Mail","password":"Passwort","signIn":"Anmelden","createAccount":"Konto erstellen","forgotPass":"Passwort vergessen","showPass":"Passwort anzeigen","hidePass":"Passwort ausblenden","joinToChat":"melden Sie sich an, um zu chatten","onlineReal":"online · wirklich verbunden","onlineCeo":"online · WispChat-CEO","settings":"Einstellungen","privacy":"Datenschutz","privacySub":"Status-Datenschutz, Blockierte und temporäre Nachrichten","lists":"Listen","listsSub":"Personen und Gruppen verwalten","chatsSet":"Chats","chatsSetSub":"Design, Hintergrund, Chatverlauf","appearance":"Darstellung","appearanceSub":"Chat-Design und App-Design","events":"Termine","eventsSub":"Termine ansehen und verwalten","notifs":"Benachrichtigungen","notifsSub":"Hinweis, Ton und ungelesen-Badge","notifsOn":"Ein","notifsOff":"Aus","storage":"Speicher und Daten","storageSub":"Netzverbrauch, Auto-Download und Daten löschen","social":"Facebook und Instagram","socialSub":"Konten verbinden (Links aus Ihrem Profil)","a11y":"Bedienungshilfen","a11ySub":"Kontrast, Animation und Schriftgröße erhöhen","appLanguage":"App-Sprache","langPickHint":"Wählen Sie die Sprache der App. Sie gilt sofort, ohne etwas zu schließen.","help":"Hilfe und Feedback","helpSub":"Hilfebereich, kontaktieren Sie uns","invite":"Kontakte einladen","inviteSub":"Schicken Sie WispChat an Freunde","myStickers":"Meine Sticker","stickersSaved":"auf diesem Handy gespeichert","stickersHint":"Öffnen Sie einen Chat und tippen Sie auf den Emoji-Button, um Ihre Sticker zu sehen.","credits":"Credits des Erstellers","creditsSub":"Benny, WispChat-CEO","ceoPanel":"CEO-Bereich","ceoPanelSub":"Ankündigung, Personen und Befugnisse","signOut":"Abmelden","newChat":"Neuer Chat","newGroup":"Neue Gruppe","status":"Status","calls":"Anrufe","stickerPhoto":"Foto-Sticker","stickerPhrase":"Text-Sticker","wallpaper":"Hintergrund","settingsRow":"Einstellungen","settingsRowSub":"Konto, Datenschutz, Design","statusPrivacy":"Status-Datenschutz","theme":"Design","communities":"Communitys","communitiesSub":"Alle Ihre Gruppen an einem Ort","listsRow":"Listen","listsRowSub":"Chats organisieren","eventsRow":"Termine","eventsRowSub":"Termine ansehen und verwalten","devices":"Verbundene Geräte","devicesSub":"Dieses Gerät","helpRow":"Hilfe","helpRowSub":"So funktioniert WispChat","creditsRow":"Credits des Erstellers","creditsRowSub":"Wer WispChat gemacht hat","ceoRow":"CEO-Bereich","ceoRowSub":"Nur Sie haben diese Macht, Benny","broadcast":"Broadcasts","broadcastSub":"Dieselbe Nachricht an mehrere Chats senden","favorites":"Favoriten","markRead":"Alle als gelesen markieren","statusMSub":"Im Tab Aktuelles ansehen und posten","wallpaperMSub":"Chat-Hintergrund","settingsMSub":"Konto, Datenschutz, Design und mehr","ceoMSub":"Nur Sie haben diese Macht, Benny","updateApp":"WispChat aktualisieren","editProfile":"Profil bearbeiten","changePhoto":"Foto ändern","removePhoto":"Foto entfernen","username":"Benutzername (@)","bio":"Bio (Nachricht)","address":"Adresse","hours":"Zeiten","saveProfile":"Profil speichern","wallpaperTitle":"Hintergrund","wallChatOnly":"Nur dieser Chat","wallAll":"Alle Chats","wallCover":"Ausfüllen","wallContain":"Anpassen","wallRepeat":"Wiederholen","wallPhoto":"Foto aus der Galerie","wallDefault":"Zum Standard zurück","wallHintChat":"Hintergrund von „{name}“ – oder aller Chats, Sie wählen.","wallHintAll":"Wählen Sie den Hintergrund aller Chats.","wallSizeLabel":"Hintergrundgröße","close":"Schließen","cancel":"Abbrechen","save":"Speichern","done":"Fertig","understand":"Verstanden","callsLogin":"Melden Sie sich mit E-Mail und Passwort an, um anzurufen","callsEmpty":"Ihre Anrufe erscheinen hier.","callsNobody":"Niemand sonst hat noch ein Konto. Schicken Sie die neue Datei an Freunde","callsNone":"Noch keine Anrufe.","callsHint":"Tippen Sie auf Telefon oder Kamera, um anzurufen. Die andere Person braucht WispChat geöffnet.","callsNew":"Neuer Anruf","callsHistory":"Verlauf","themeDark":"Dunkel","themeLight":"Hell","themeAuto":"Automatisch","privOnlyMe":"Nur ich","privExcept":"Meine Kontakte, außer ","privOnly":"Nur ","privPerson":" Person","privPeople":" Personen","privPick":"Personen wählen","privAll":"Meine Kontakte","addStatus":"Status hinzufügen","statusText":"Text","statusLayout":"Layout","statusVoice":"Stimme","statusAi":"KI-Bilder","statusCamera":"Kamera","statusGallery":"Galerie","statusVideo":"Video","statusRecent":"Neueste","statusHint":"Layout baut einen Status aus mehreren Fotos. KI-Bilder erstellt bunte Kunst mit Ihrem Satz, hier auf dem Handy.","addStatusBtn":"＋ Status hinzufügen","statusPrivacyBtn":"Status-Datenschutz","updates":"Aktuelles","statusSec":"Status","yourStatus":"Ihr Status","statusLoginHint":"Melden Sie sich mit E-Mail und Passwort an, um die Status Ihrer Freunde zu sehen und Ihren zu posten, wie bei WhatsApp.","mute":"Benachrichtigungen stumm schalten","unmute":"Benachrichtigungen wieder einschalten","pin":"Chat anpinnen","unpin":"Chat loslösen","fav":"Zu Favoriten hinzufügen","unfav":"Aus Favoriten entfernen","aboutVersion":"Version","aboutCreator":"Ersteller","aboutRole":"Rolle","aboutCeoRole":"CEO und Ersteller","aboutApp":"App","aboutMessages":"Nachrichten","aboutLaunch":"Veröffentlichung","aboutLaunchDate":"Dezember 2026","aboutNote":"WispChat ist Bennys Messaging-App. Nur er hat Admin-Rechte; alle anderen nutzen den Chat ganz normal.","helpTitle":"Wie funktioniert das?","authNamePh":"Z. B.: Benny","authEmailPh":"sie@email.com","authPassPh":"Mindestens 6 Buchstaben oder Zahlen","bratLabel":"Dein Satz","bratCreate":"Erstellen und senden",
+        "de": {"tabChats":"Chats","tabCalls":"Anrufe","tabUpdates":"Aktuelles","tabTools":"Tools","tools":"Tools","toolsYours":"Nach Ihrem Geschmack","searchChats":"Suchen…","settingsSearch":"Einstellungen durchsuchen","msgPh":"Nachricht","hello":"Hallo, ","haveAccount":"Ich habe schon ein Konto","newHere":"Ich bin neu hier","yourName":"Ihr Name","email":"E-Mail","password":"Passwort","signIn":"Anmelden","createAccount":"Konto erstellen","forgotPass":"Passwort vergessen","showPass":"Passwort anzeigen","hidePass":"Passwort ausblenden","joinToChat":"melden Sie sich an, um zu chatten","onlineReal":"online · wirklich verbunden","onlineCeo":"online · WispChat-CEO","settings":"Einstellungen","privacy":"Datenschutz","privacySub":"Status-Datenschutz, Blockierte und temporäre Nachrichten","lists":"Listen","listsSub":"Personen und Gruppen verwalten","chatsSet":"Chats","chatsSetSub":"Design, Hintergrund, Chatverlauf","appearance":"Darstellung","appearanceSub":"Chat-Design und App-Design","events":"Termine","eventsSub":"Termine ansehen und verwalten","notifs":"Benachrichtigungen","notifsSub":"Hinweis, Ton und ungelesen-Badge","notifsOn":"Ein","notifsOff":"Aus","storage":"Speicher und Daten","storageSub":"Netzverbrauch, Auto-Download und Daten löschen","social":"Facebook und Instagram","socialSub":"Konten verbinden (Links aus Ihrem Profil)","a11y":"Bedienungshilfen","a11ySub":"Kontrast, Animation und Schriftgröße erhöhen","appLanguage":"App-Sprache","langPickHint":"Wählen Sie die Sprache der App. Sie gilt sofort, ohne etwas zu schließen.","help":"Hilfe und Feedback","helpSub":"Hilfebereich, kontaktieren Sie uns","invite":"Kontakte einladen","inviteSub":"Schicken Sie WispChat an Freunde","myStickers":"Meine Sticker","stickersSaved":"auf diesem Handy gespeichert","stickersHint":"Öffnen Sie einen Chat und tippen Sie auf den Emoji-Button, um Ihre Sticker zu sehen.","credits":"Credits des Erstellers","creditsSub":"Benny, WispChat-CEO","ceoPanel":"CEO-Bereich","ceoPanelSub":"Ankündigung, Personen und Befugnisse","signOut":"Abmelden","newChat":"Neuer Chat","newGroup":"Neue Gruppe","status":"Status","calls":"Anrufe","stickerPhoto":"Foto-Sticker","stickerPhrase":"Text-Sticker","wallpaper":"Hintergrund","settingsRow":"Einstellungen","settingsRowSub":"Konto, Datenschutz, Design","statusPrivacy":"Status-Datenschutz","theme":"Design","communities":"Communitys","communitiesSub":"Alle Ihre Gruppen an einem Ort","listsRow":"Listen","listsRowSub":"Chats organisieren","eventsRow":"Termine","eventsRowSub":"Termine ansehen und verwalten","devices":"Verbundene Geräte","devicesSub":"Dieses Gerät","helpRow":"Hilfe","helpRowSub":"So funktioniert WispChat","creditsRow":"Credits des Erstellers","creditsRowSub":"Wer WispChat gemacht hat","ceoRow":"CEO-Bereich","ceoRowSub":"Nur Sie haben diese Macht, Benny","broadcast":"Broadcasts","broadcastSub":"Dieselbe Nachricht an mehrere Chats senden","favorites":"Favoriten","markRead":"Alle als gelesen markieren","statusMSub":"Im Tab Aktuelles ansehen und posten","wallpaperMSub":"Chat-Hintergrund","settingsMSub":"Konto, Datenschutz, Design und mehr","ceoMSub":"Nur Sie haben diese Macht, Benny","updateApp":"WispChat aktualisieren","editProfile":"Profil bearbeiten","changePhoto":"Foto ändern","removePhoto":"Foto entfernen","username":"Benutzername (@)","bio":"Bio (Nachricht)","address":"Adresse","hours":"Zeiten","saveProfile":"Profil speichern","wallpaperTitle":"Hintergrund","wallChatOnly":"Nur dieser Chat","wallAll":"Alle Chats","wallCover":"Ausfüllen","wallContain":"Anpassen","wallRepeat":"Wiederholen","wallPhoto":"Foto aus der Galerie","wallDefault":"Zum Standard zurück","wallHintChat":"Hintergrund von „{name}“ – oder aller Chats, Sie wählen.","wallHintAll":"Wählen Sie den Hintergrund aller Chats.","wallSizeLabel":"Hintergrundgröße","close":"Schließen","cancel":"Abbrechen","save":"Speichern","done":"Fertig","understand":"Verstanden","callsLogin":"Melden Sie sich mit E-Mail und Passwort an, um anzurufen","callsEmpty":"Ihre Anrufe erscheinen hier.","callsNobody":"Niemand sonst hat noch ein Konto. Schicken Sie die neue Datei an Freunde","callsNone":"Noch keine Anrufe.","callsHint":"Tippen Sie auf Telefon oder Kamera, um anzurufen. Die andere Person braucht WispChat geöffnet.","callsNew":"Neuer Anruf","callsHistory":"Verlauf","themeDark":"Dunkel","themeLight":"Hell","themeAuto":"Automatisch","privOnlyMe":"Nur ich","privExcept":"Meine Kontakte, außer ","privOnly":"Nur ","privPerson":" Person","privPeople":" Personen","privPick":"Personen wählen","privAll":"Meine Kontakte","addStatus":"Status hinzufügen","statusText":"Text","statusLayout":"Layout","statusVoice":"Stimme","statusAi":"KI-Bilder","statusCamera":"Kamera","statusGallery":"Galerie","statusVideo":"Video","statusRecent":"Neueste","statusHint":"Layout baut einen Status aus mehreren Fotos. KI-Bilder erstellt bunte Kunst mit Ihrem Satz, hier auf dem Handy.","addStatusBtn":"＋ Status hinzufügen","statusPrivacyBtn":"Status-Datenschutz","updates":"Aktuelles","statusSec":"Status","yourStatus":"Ihr Status","statusLoginHint":"Melden Sie sich mit E-Mail und Passwort an, um die Status Ihrer Freunde zu sehen und Ihren zu posten, wie bei WhatsApp.","mute":"Benachrichtigungen stumm schalten","unmute":"Benachrichtigungen wieder einschalten","pin":"Chat anpinnen","unpin":"Chat loslösen","fav":"Zu Favoriten hinzufügen","unfav":"Aus Favoriten entfernen","aboutVersion":"Version","aboutCreator":"Ersteller","aboutRole":"Rolle","aboutCeoRole":"CEO und Ersteller","aboutApp":"App","aboutMessages":"Nachrichten","aboutLaunch":"Veröffentlichung","aboutLaunchDate":"Dezember 2026","aboutNote":"WispChat ist Bennys Messaging-App. Nur er hat Admin-Rechte; alle anderen nutzen den Chat ganz normal.","helpTitle":"Wie funktioniert das?","authNamePh":"Z. B.: Benny","authEmailPh":"sie@email.com","authPassPh":"Mindestens 6 Buchstaben oder Zahlen","bratLabel":"Dein Satz","bratCreate":"Erstellen und senden","bannedMsg":"Dein Konto wurde gesperrt. Wende dich an den Support.","inviteAlready":"Du bist schon in dieser Gruppe.","inviteCopied":"Link kopiert!","inviteCopy":"Link kopieren","inviteHint":"Wer den Link hat, tritt der Gruppe bei. Nur Admins sehen diesen Link.","inviteInvalid":"Ungültiger Einladungslink.","inviteJoinQ":"Der Gruppe {name} beitreten?","inviteJoinTitle":"Gruppe beitreten","inviteJoined":"Du bist der Gruppe beigetreten!","inviteReset":"Link zurücksetzen","inviteResetDone":"Neuer Link erstellt!","inviteResetQ":"Neuen Link erstellen? Der alte Link funktioniert dann nicht mehr.","inviteTitle":"Einladungslink","joinByLink":"Gruppe per Link beitreten","joinByLinkHint":"Füge den Einladungslink der Gruppe oder nur den Code ein.","joinCodePh":"Einladungslink oder Code","reportAccount":"Konto melden","reportBanAccount":"Konto sperren","reportBy":"Gemeldet von","reportDetailPh":"Detail (optional)","reportFake":"Gefälschtes Konto","reportIgnore":"Ignorieren","reportResolvedBan":"Gelöst — Konto gesperrt","reportResolvedDismiss":"Gelöst — ignoriert","verifiedBlue":"Blau verifiziert","verifiedGold":"Gold verifiziert","verifiedUsersEmpty":"Noch niemand verifiziert.","verifiedUsersTitle":"Verifizierte Nutzer","verifyApproveBlue":"Blau genehmigen","verifyApproveGold":"Gold genehmigen","verifyApprovedGold":"Verifizierung genehmigt! Das goldene Abzeichen erscheint jetzt neben dem Namen der Person.","verifyRemove":"Verifizierung entfernen","verifyRemoveQ":"Das verifizierte Abzeichen von {name} entfernen?","verifyRevoked":"Verifiziertes Abzeichen entfernt.","verifySwapToBlue":"Zu Blau wechseln","verifySwapToGold":"Zu Gold wechseln","verifyTypeChanged":"Abzeichen gewechselt.",
         "accountNotFound":"Konto nicht gefunden. Tippe auf „Ich bin neu hier“.",
         "add":"Hinzufügen",
         "addById":"Per ID hinzufügen",
@@ -5142,6 +5159,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” erstellt",
         "listPaneAria":"Chatliste",
         "loadingDots":"lädt…",
+        "loadOlder":"Ältere Nachrichten laden",
         "loadingFuncs":"Neue Funktionen werden gesucht…",
         "location":"Standort",
         "loggedOut":"Du hast dich abgemeldet. Bis bald!",
@@ -5296,7 +5314,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Betrug",
         "reportSent":"Meldung gesendet. Der CEO wird sie sehen.",
         "reportSpam":"Spam",
-        "reportsExplains":"Meldungen von Nachrichten, die Nutzer gemacht haben. Lösen markiert sie als gelöst; Autor bannen entfernt die Person aus dem Chat.",
+        "reportsExplains":"Meldungen von Nachrichten und Konten durch Nutzer. Lösen markiert als gelöst; Sperren entfernt die Person aus dem Chat.",
         "reportsTitle":"Meldungen",
         "repostStatus":"In meinem Status reposten",
         "reverseNoLink":"Dieses Foto ist nur auf diesem Handy, ohne öffentlichen Link. Die Bildersuche braucht einen Link. Speichere das Foto zuerst und schicke den Link, oder suche mit dem in der Galerie gespeicherten Foto.",
@@ -5367,12 +5385,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"Genehmigung gerade nicht möglich. Prüfe das Internet und versuche es erneut.",
         "verifyApproved":"Verifizierung genehmigt! Das blaue Abzeichen erscheint jetzt neben dem Namen der Person.",
         "verifyCeoAlready":"Du bist bereits als CEO von WispChat verifiziert.",
-        "verifyCeoHint":"Wer das Abzeichen möchte, zahlt R$ 20,00, die außerhalb der App mit dir vereinbart werden. Genehmige, um der Person das Abzeichen zu geben; lehne ab, damit sie erneut anfragen kann.",
+        "verifyCeoHint":"Wer das Abzeichen möchte, zahlt R$ 20,00, die außerhalb der App mit dir vereinbart werden. Genehmige in Blau oder Gold, um der Person das Abzeichen zu geben; lehne ab, damit sie erneut anfragen kann.",
         "verifyCeoOnly":"Nur der CEO kann Verifizierungen genehmigen.",
         "verifyDenied":"Anfrage abgelehnt. Die Person kann erneut anfragen.",
         "verifyDeniedYou":"Deine Anfrage wurde abgelehnt. Du kannst erneut anfragen.",
         "verifyDenyFail":"Ablehnung gerade nicht möglich. Prüfe das Internet und versuche es erneut.",
-        "verifyDesc":"Bitte um das blaue Verifiziert-Abzeichen neben deinem Namen. Es kostet R$ 20,00, die Zahlung wird nach der Anfrage mit dem CEO vereinbart — es gibt keine Zahlung in der App.",
+        "verifyDesc":"Bitte um das verifizierte Abzeichen neben deinem Namen. Der CEO wählt Blau oder Gold. Es kostet R$ 20,00, und die Zahlung wird nach der Anfrage mit dem CEO vereinbart — keine Zahlung in der App.",
         "verifyLoadFail":"Die Anfragen konnten nicht geladen werden. Versuche, das Panel erneut zu öffnen.",
         "verifyLoading":"Anfragen werden geladen…",
         "verifyLoginFirst":"Melde dich zuerst an, um die Verifizierung anzufragen.",
@@ -5464,7 +5482,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "you":"Du",
         "youLower":"du"
       },
-        "it": {"tabChats":"Chat","tabCalls":"Chiamate","tabUpdates":"Aggiornamenti","tabTools":"Strumenti","tools":"Strumenti","toolsYours":"A modo tuo","searchChats":"Cerca…","settingsSearch":"Cerca nelle impostazioni","msgPh":"Messaggio","hello":"Ciao, ","haveAccount":"Ho già un account","newHere":"Sono nuovo qui","yourName":"Il tuo nome","email":"Email","password":"Password","signIn":"Accedi","createAccount":"Crea account","forgotPass":"Password dimenticata","showPass":"Mostra password","hidePass":"Nascondi password","joinToChat":"accedi per chattare","onlineReal":"online · connesso davvero","onlineCeo":"online · CEO di WispChat","settings":"Impostazioni","privacy":"Privacy","privacySub":"Privacy dello stato, bloccati e messaggi effimeri","lists":"Liste","listsSub":"Gestisci persone e gruppi","chatsSet":"Chat","chatsSetSub":"Tema, sfondo, cronologia chat","appearance":"Aspetto","appearanceSub":"Tema della chat e tema dell'app","events":"Eventi","eventsSub":"Vedi e gestisci gli eventi","notifs":"Notifiche","notifsSub":"Avviso, suono e badge non letti","notifsOn":"Attive","notifsOff":"Disattive","storage":"Archiviazione e dati","storageSub":"Uso rete, download automatico e cancella dati","social":"Facebook e Instagram","socialSub":"Collega i tuoi account (link dal tuo profilo)","a11y":"Accessibilità","a11ySub":"Aumenta contrasto, animazione e dimensione testo","appLanguage":"Lingua dell'app","langPickHint":"Scegli la lingua dell'applicazione. Vale subito, senza chiudere niente.","help":"Aiuto e feedback","helpSub":"Centro assistenza, contattaci","invite":"Invita contatti","inviteSub":"Manda WispChat agli amici","myStickers":"I miei sticker","stickersSaved":"salvati su questo telefono","stickersHint":"Apri una chat e tocca il pulsante emoji per vedere i tuoi sticker.","credits":"Crediti del creatore","creditsSub":"Benny, CEO di WispChat","ceoPanel":"Pannello CEO","ceoPanelSub":"Avviso, persone e poteri","signOut":"Esci","newChat":"Nuova chat","newGroup":"Nuovo gruppo","status":"Stato","calls":"Chiamate","stickerPhoto":"Sticker foto","stickerPhrase":"Sticker frase","wallpaper":"Sfondo","settingsRow":"Impostazioni","settingsRowSub":"Account, privacy, tema","statusPrivacy":"Privacy dello stato","theme":"Tema","communities":"Comunità","communitiesSub":"Tutti i tuoi gruppi in un posto","listsRow":"Liste","listsRowSub":"Organizza le chat","eventsRow":"Eventi","eventsRowSub":"Vedi e gestisci gli eventi","devices":"Dispositivi collegati","devicesSub":"Questo dispositivo","helpRow":"Aiuto","helpRowSub":"Come funziona WispChat","creditsRow":"Crediti del creatore","creditsRowSub":"Chi ha fatto WispChat","ceoRow":"Pannello CEO","ceoRowSub":"Solo tu hai questo potere, Benny","broadcast":"Broadcast","broadcastSub":"Manda lo stesso messaggio a più chat","favorites":"Preferiti","markRead":"Segna tutto come letto","statusMSub":"Vedi e pubblica nella scheda Aggiornamenti","wallpaperMSub":"Sfondo delle chat","settingsMSub":"Account, privacy, tema e altro","ceoMSub":"Solo tu hai questo potere, Benny","updateApp":"Aggiorna WispChat","editProfile":"Modifica profilo","changePhoto":"Cambia foto","removePhoto":"Rimuovi foto","username":"Nome utente (@)","bio":"Bio (messaggio)","address":"Indirizzo","hours":"Orari","saveProfile":"Salva profilo","wallpaperTitle":"Sfondo","wallChatOnly":"Solo questa chat","wallAll":"Tutte le chat","wallCover":"Riempi","wallContain":"Adatta","wallRepeat":"Ripeti","wallPhoto":"Foto dalla galleria","wallDefault":"Torna al predefinito","wallHintChat":"Sfondo di “{name}” — o di tutte le chat, scegli tu.","wallHintAll":"Scegli lo sfondo di tutte le chat.","wallSizeLabel":"Dimensione dello sfondo","close":"Chiudi","cancel":"Annulla","save":"Salva","done":"Fatto","understand":"Capito","callsLogin":"Accedi con email e password per chiamare","callsEmpty":"Le tue chiamate appariranno qui.","callsNobody":"Nessun altro ha ancora un account. Manda il nuovo file agli amici","callsNone":"Ancora nessuna chiamata.","callsHint":"Tocca il telefono o la fotocamera per chiamare. L'altra persona deve avere WispChat aperto.","callsNew":"Nuova chiamata","callsHistory":"Cronologia","themeDark":"Scuro","themeLight":"Chiaro","themeAuto":"Automatico","privOnlyMe":"Solo io","privExcept":"I miei contatti, tranne ","privOnly":"Solo ","privPerson":" persona","privPeople":" persone","privPick":"Scegli persone","privAll":"I miei contatti","addStatus":"Aggiungi stato","statusText":"Testo","statusLayout":"Layout","statusVoice":"Voce","statusAi":"Immagini IA","statusCamera":"Fotocamera","statusGallery":"Galleria","statusVideo":"Video","statusRecent":"Recenti","statusHint":"Layout crea uno stato con più foto. Immagini IA crea un'arte colorata con la tua frase, qui sul telefono.","addStatusBtn":"＋ Aggiungi stato","statusPrivacyBtn":"Privacy dello stato","updates":"Aggiornamenti","statusSec":"Stato","yourStatus":"Il tuo stato","statusLoginHint":"Accedi con email e password per vedere gli stati dei tuoi amici e pubblicare il tuo, come su WhatsApp.","mute":"Silenzia notifiche","unmute":"Riattiva notifiche","pin":"Fissa chat","unpin":"Togli fissaggio","fav":"Aggiungi ai preferiti","unfav":"Togli dai preferiti","aboutVersion":"Versione","aboutCreator":"Creatore","aboutRole":"Ruolo","aboutCeoRole":"CEO e creatore","aboutApp":"App","aboutMessages":"Messaggi","aboutLaunch":"Lancio","aboutLaunchDate":"Dicembre 2026","aboutNote":"WispChat è l'app di messaggi di Benny. Solo lui ha i poteri di amministrazione; tutti gli altri usano la chat normalmente.","helpTitle":"Come funziona?","authNamePh":"Es.: Benny","authEmailPh":"tu@email.com","authPassPh":"Almeno 6 lettere o numeri","bratLabel":"La tua frase","bratCreate":"Crea e invia",
+        "it": {"tabChats":"Chat","tabCalls":"Chiamate","tabUpdates":"Aggiornamenti","tabTools":"Strumenti","tools":"Strumenti","toolsYours":"A modo tuo","searchChats":"Cerca…","settingsSearch":"Cerca nelle impostazioni","msgPh":"Messaggio","hello":"Ciao, ","haveAccount":"Ho già un account","newHere":"Sono nuovo qui","yourName":"Il tuo nome","email":"Email","password":"Password","signIn":"Accedi","createAccount":"Crea account","forgotPass":"Password dimenticata","showPass":"Mostra password","hidePass":"Nascondi password","joinToChat":"accedi per chattare","onlineReal":"online · connesso davvero","onlineCeo":"online · CEO di WispChat","settings":"Impostazioni","privacy":"Privacy","privacySub":"Privacy dello stato, bloccati e messaggi effimeri","lists":"Liste","listsSub":"Gestisci persone e gruppi","chatsSet":"Chat","chatsSetSub":"Tema, sfondo, cronologia chat","appearance":"Aspetto","appearanceSub":"Tema della chat e tema dell'app","events":"Eventi","eventsSub":"Vedi e gestisci gli eventi","notifs":"Notifiche","notifsSub":"Avviso, suono e badge non letti","notifsOn":"Attive","notifsOff":"Disattive","storage":"Archiviazione e dati","storageSub":"Uso rete, download automatico e cancella dati","social":"Facebook e Instagram","socialSub":"Collega i tuoi account (link dal tuo profilo)","a11y":"Accessibilità","a11ySub":"Aumenta contrasto, animazione e dimensione testo","appLanguage":"Lingua dell'app","langPickHint":"Scegli la lingua dell'applicazione. Vale subito, senza chiudere niente.","help":"Aiuto e feedback","helpSub":"Centro assistenza, contattaci","invite":"Invita contatti","inviteSub":"Manda WispChat agli amici","myStickers":"I miei sticker","stickersSaved":"salvati su questo telefono","stickersHint":"Apri una chat e tocca il pulsante emoji per vedere i tuoi sticker.","credits":"Crediti del creatore","creditsSub":"Benny, CEO di WispChat","ceoPanel":"Pannello CEO","ceoPanelSub":"Avviso, persone e poteri","signOut":"Esci","newChat":"Nuova chat","newGroup":"Nuovo gruppo","status":"Stato","calls":"Chiamate","stickerPhoto":"Sticker foto","stickerPhrase":"Sticker frase","wallpaper":"Sfondo","settingsRow":"Impostazioni","settingsRowSub":"Account, privacy, tema","statusPrivacy":"Privacy dello stato","theme":"Tema","communities":"Comunità","communitiesSub":"Tutti i tuoi gruppi in un posto","listsRow":"Liste","listsRowSub":"Organizza le chat","eventsRow":"Eventi","eventsRowSub":"Vedi e gestisci gli eventi","devices":"Dispositivi collegati","devicesSub":"Questo dispositivo","helpRow":"Aiuto","helpRowSub":"Come funziona WispChat","creditsRow":"Crediti del creatore","creditsRowSub":"Chi ha fatto WispChat","ceoRow":"Pannello CEO","ceoRowSub":"Solo tu hai questo potere, Benny","broadcast":"Broadcast","broadcastSub":"Manda lo stesso messaggio a più chat","favorites":"Preferiti","markRead":"Segna tutto come letto","statusMSub":"Vedi e pubblica nella scheda Aggiornamenti","wallpaperMSub":"Sfondo delle chat","settingsMSub":"Account, privacy, tema e altro","ceoMSub":"Solo tu hai questo potere, Benny","updateApp":"Aggiorna WispChat","editProfile":"Modifica profilo","changePhoto":"Cambia foto","removePhoto":"Rimuovi foto","username":"Nome utente (@)","bio":"Bio (messaggio)","address":"Indirizzo","hours":"Orari","saveProfile":"Salva profilo","wallpaperTitle":"Sfondo","wallChatOnly":"Solo questa chat","wallAll":"Tutte le chat","wallCover":"Riempi","wallContain":"Adatta","wallRepeat":"Ripeti","wallPhoto":"Foto dalla galleria","wallDefault":"Torna al predefinito","wallHintChat":"Sfondo di “{name}” — o di tutte le chat, scegli tu.","wallHintAll":"Scegli lo sfondo di tutte le chat.","wallSizeLabel":"Dimensione dello sfondo","close":"Chiudi","cancel":"Annulla","save":"Salva","done":"Fatto","understand":"Capito","callsLogin":"Accedi con email e password per chiamare","callsEmpty":"Le tue chiamate appariranno qui.","callsNobody":"Nessun altro ha ancora un account. Manda il nuovo file agli amici","callsNone":"Ancora nessuna chiamata.","callsHint":"Tocca il telefono o la fotocamera per chiamare. L'altra persona deve avere WispChat aperto.","callsNew":"Nuova chiamata","callsHistory":"Cronologia","themeDark":"Scuro","themeLight":"Chiaro","themeAuto":"Automatico","privOnlyMe":"Solo io","privExcept":"I miei contatti, tranne ","privOnly":"Solo ","privPerson":" persona","privPeople":" persone","privPick":"Scegli persone","privAll":"I miei contatti","addStatus":"Aggiungi stato","statusText":"Testo","statusLayout":"Layout","statusVoice":"Voce","statusAi":"Immagini IA","statusCamera":"Fotocamera","statusGallery":"Galleria","statusVideo":"Video","statusRecent":"Recenti","statusHint":"Layout crea uno stato con più foto. Immagini IA crea un'arte colorata con la tua frase, qui sul telefono.","addStatusBtn":"＋ Aggiungi stato","statusPrivacyBtn":"Privacy dello stato","updates":"Aggiornamenti","statusSec":"Stato","yourStatus":"Il tuo stato","statusLoginHint":"Accedi con email e password per vedere gli stati dei tuoi amici e pubblicare il tuo, come su WhatsApp.","mute":"Silenzia notifiche","unmute":"Riattiva notifiche","pin":"Fissa chat","unpin":"Togli fissaggio","fav":"Aggiungi ai preferiti","unfav":"Togli dai preferiti","aboutVersion":"Versione","aboutCreator":"Creatore","aboutRole":"Ruolo","aboutCeoRole":"CEO e creatore","aboutApp":"App","aboutMessages":"Messaggi","aboutLaunch":"Lancio","aboutLaunchDate":"Dicembre 2026","aboutNote":"WispChat è l'app di messaggi di Benny. Solo lui ha i poteri di amministrazione; tutti gli altri usano la chat normalmente.","helpTitle":"Come funziona?","authNamePh":"Es.: Benny","authEmailPh":"tu@email.com","authPassPh":"Almeno 6 lettere o numeri","bratLabel":"La tua frase","bratCreate":"Crea e invia","bannedMsg":"Il tuo account è stato bannato. Contatta il supporto.","inviteAlready":"Sei già in questo gruppo.","inviteCopied":"Link copiato!","inviteCopy":"Copia link","inviteHint":"Chi ha il link entra nel gruppo. Solo gli admin vedono questo link.","inviteInvalid":"Link d'invito non valido.","inviteJoinQ":"Entrare nel gruppo {name}?","inviteJoinTitle":"Entra nel gruppo","inviteJoined":"Sei entrato nel gruppo!","inviteReset":"Reimposta link","inviteResetDone":"Nuovo link creato!","inviteResetQ":"Generare un nuovo link? Il vecchio link smetterà di funzionare.","inviteTitle":"Link d'invito","joinByLink":"Entra in un gruppo tramite link","joinByLinkHint":"Incolla il link d'invito del gruppo o solo il codice.","joinCodePh":"Link o codice d'invito","reportAccount":"Segnala account","reportBanAccount":"Banna account","reportBy":"Segnalato da","reportDetailPh":"Dettaglio (facoltativo)","reportFake":"Account falso","reportIgnore":"Ignora","reportResolvedBan":"Risolto — account bannato","reportResolvedDismiss":"Risolto — ignorato","verifiedBlue":"Verificato blu","verifiedGold":"Verificato dorato","verifiedUsersEmpty":"Nessuno verificato ancora.","verifiedUsersTitle":"Utenti verificati","verifyApproveBlue":"Approva blu","verifyApproveGold":"Approva dorato","verifyApprovedGold":"Verifica approvata! Il badge dorato ora appare accanto al nome della persona.","verifyRemove":"Rimuovi verifica","verifyRemoveQ":"Rimuovere il badge verificato da {name}?","verifyRevoked":"Badge verificato rimosso.","verifySwapToBlue":"Passa al blu","verifySwapToGold":"Passa al dorato","verifyTypeChanged":"Badge cambiato.",
         "accountNotFound":"Account non trovato. Tocca “Sono nuovo qui”.",
         "add":"Aggiungi",
         "addById":"Aggiungi tramite ID",
@@ -5870,6 +5888,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "listCreatedSuffix":"” creata",
         "listPaneAria":"Elenco chat",
         "loadingDots":"caricamento…",
+        "loadOlder":"Carica messaggi meno recenti",
         "loadingFuncs":"Ricerca delle nuove funzioni…",
         "location":"Posizione",
         "loggedOut":"Hai effettuato l'accesso uscito. A presto!",
@@ -6024,7 +6043,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "reportScam":"Truffa o frode",
         "reportSent":"Segnalazione inviata. Il CEO la vedrà.",
         "reportSpam":"Spam",
-        "reportsExplains":"Segnalazioni di messaggi fatte dagli utenti. Risolvi la segna come risolta; Banna autore rimuove la persona dalla chat.",
+        "reportsExplains":"Segnalazioni di messaggi e account fatte dagli utenti. Risolvere segna come risolto; Bannare rimuove la persona dalla chat.",
         "reportsTitle":"Segnalazioni",
         "repostStatus":"Ricondividi nel mio stato",
         "reverseNoLink":"Questa foto è solo su questo telefono, senza link pubblico. La ricerca per immagini ha bisogno di un link. Salva prima la foto e invia il link, oppure cerca con la foto salvata nella galleria.",
@@ -6095,12 +6114,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "verifyApproveFail":"Non sono riuscito ad approvare ora. Controlla internet e riprova.",
         "verifyApproved":"Verifica approvata! Il badge blu ora appare accanto al nome della persona.",
         "verifyCeoAlready":"Sei già verificato come CEO di WispChat.",
-        "verifyCeoHint":"Chi richiede il badge paga R$ 20,00 concordati con te fuori dall'app. Approva per dare il badge alla persona; rifiuta per permetterle di richiederlo di nuovo.",
+        "verifyCeoHint":"Chi richiede il badge paga R$ 20,00 concordati con te fuori dall'app. Approva in blu o dorato per dare il badge a quella persona; rifiuta per permetterle di richiederlo di nuovo.",
         "verifyCeoOnly":"Solo il CEO può approvare le verifiche.",
         "verifyDenied":"Richiesta rifiutata. La persona può richiederla di nuovo.",
         "verifyDeniedYou":"La tua richiesta è stata rifiutata. Puoi richiederla di nuovo.",
         "verifyDenyFail":"Non sono riuscito a rifiutare ora. Controlla internet e riprova.",
-        "verifyDesc":"Richiedi il badge blu di verifica accanto al tuo nome. Costa R$ 20,00 e il pagamento si concorda con il CEO dopo la richiesta — nessun addebito dentro l'app.",
+        "verifyDesc":"Chiedi il badge verificato accanto al tuo nome. Il CEO sceglie blu o dorato. Costa R$ 20,00 e il pagamento viene concordato con il CEO dopo la richiesta — nessun addebito dentro l'app.",
         "verifyLoadFail":"Non sono riuscito a caricare le richieste. Prova a riaprire il pannello.",
         "verifyLoading":"Caricamento richieste…",
         "verifyLoginFirst":"Accedi prima per richiedere la verifica.",
@@ -6228,7 +6247,6 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         'clip': '<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>',
         'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
         'copy': '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
-        'crown': '<path d="M2.5 7.5L7 10.5l5-6 5 6 4.5-3L20 17.5H4L2.5 7.5z"/><line x1="5" y1="21" x2="19" y2="21"/>',
         'db': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
         'dots': '<circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.4" fill="currentColor" stroke="none"/>',
         'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
@@ -6442,12 +6460,6 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           if (u) return u.name;
         }
         return chat.name;
-      }
-      /* Coroa do CEO em SVG (o nome em si fica só texto, sem emoji) */
-      function ceoCrownFor(chat) {
-        if (!chat || !chat.otherUid) return "";
-        var u = userByUid(chat.otherUid);
-        return (u && isCeoUser(u)) ? " " + wic("crown") : "";
       }
       var activeId = null;
       var filter = "all";
@@ -6687,7 +6699,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             '<span class="avatar-wrap"><span class="avatar" style="background:' + esc(c.color) + '">' + avatarHtml(c) + "</span>" +
             (c.otherUid && isOnlineUser(userByUid(c.otherUid))
               ? '<i class="presence-dot" aria-label="' + t("onlineNowLower") + '" data-i18n-aria="onlineNowLower"></i>' : "") + "</span>" +
-            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + ceoCrownFor(c) + verifiedBadgeForChat(c) + "</span>" +
+            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + verifiedBadgeForChat(c) + "</span>" +
             '<span class="last">' + esc(lastPreview(c)) + "</span></span>" +
             '<span class="side"><span class="time">' + esc(lastTime(c)) + "</span>" +
             (c.unread ? '<span class="badge">' + c.unread + "</span>" : "") +
@@ -6711,7 +6723,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         var av = $("headAvatar");
         av.style.background = c.color;
         av.innerHTML = avatarHtml(c);
-        $("headName").innerHTML = esc(chatDisplayName(c)) + ceoCrownFor(c) + verifiedBadgeForChat(c);
+        $("headName").innerHTML = esc(chatDisplayName(c)) + verifiedBadgeForChat(c);
         var status = c.status.split("·")[0].trim();
         if (c.otherUid) {
           var ou = userByUid(c.otherUid);
@@ -6901,7 +6913,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           var sName = m.sender || (senderUser ? senderUser.name : (chat ? chatDisplayName(chat) : ""));
           if (sName) {
             var sLabel = esc(sName) +
-              (isCeoUser(senderUser) ? " " + wic("crown") + " CEO" : "") +
+              (isCeoUser(senderUser) ? " CEO" : "") +
               (m.senderId ? verifiedBadge(m.senderId) : verifiedBadgeForUser(senderUser));
             /* Tocar no nome da pessoa no grupo abre o perfil dela */
             inner += m.senderId
@@ -7010,6 +7022,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         }
         var prevTop = messagesEl.scrollTop;
         var html = '<div class="day-pill">' + t("today") + '</div>';
+        /* v3.9: só as 50 últimas carregam; as mais antigas vêm por aqui. */
+        if (mode === "real" && c.hasMoreOlder) {
+          html += '<div class="load-more-row"><button type="button" class="load-more-btn" data-loadmore' +
+            (c.loadingOlder ? " disabled" : "") + '>' +
+            (c.loadingOlder ? t("loadingDots") : t("loadOlder")) + '</button></div>';
+        }
         var firstForChat = renderedMsgChatId !== c.id;
         var atBottom = firstForChat || w36ForceBottom ||
           (messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight < 120);
@@ -7025,6 +7043,9 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             '<div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>';
         }
         messagesEl.innerHTML = html;
+        Array.prototype.forEach.call(messagesEl.querySelectorAll("[data-loadmore]"), function (btn) {
+          btn.addEventListener("click", function () { loadMoreOlder(c.id); });
+        });
         Array.prototype.forEach.call(messagesEl.querySelectorAll("[data-msg]"), function (el) {
           el.addEventListener("click", function () {
             if (Date.now() - lastSwipeAt < 400) return;
@@ -7057,6 +7078,12 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         messagesEl.scrollTop = keepScroll ? prevTop : (atBottom ? messagesEl.scrollHeight : prevTop);
         w36ForceBottom = false;
       }
+      /* v3.9: rolar até o topo do chat também carrega as mais antigas. */
+      messagesEl.addEventListener("scroll", function () {
+        if (messagesEl.scrollTop > 60) return;
+        var c = chatById(activeId);
+        if (c && c.hasMoreOlder && !c.loadingOlder) loadMoreOlder(c.id);
+      });
       function renderAll(keepScroll) {
         renderList(); renderHead(); renderMessages(keepScroll); renderStatusRow();
       }
@@ -7861,7 +7888,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           ? '<img src="' + esc(photo) + '" alt="" />'
           : esc(initials($("profileNameInput").value.trim() || myName));
         $("profileCeoBadge").innerHTML = (isCEO()
-          ? '<span class="ceo-badge">' + wic("crown") + ' ' + t("aboutCeoRole") + ' do WispChat</span>' : "") +
+          ? '<span class="ceo-badge">' + t("aboutCeoRole") + ' do WispChat</span>' : "") +
           (fbUser ? verifiedBadge(fbUser.uid) : "");
       }
       function openProfile() {
@@ -7972,6 +7999,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         var list = $("ceoUserList");
         if (!realUsers.length) {
           list.innerHTML = '<p class="muted">' + t("hubNoAccounts") + '</p>';
+          renderCeoVerified();
           loadVerificationRequests();
           return;
         }
@@ -7979,7 +8007,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           var photo = safePhoto(u.photo);
           var avatar = photo ? '<img src="' + esc(photo) + '" alt="" />' : esc(initials(u.name));
           var action = "";
-          if (isCeoUser(u)) action = '<span class="ceo-badge">' + wic("crown") + ' CEO</span>';
+          if (isCeoUser(u)) action = '<span class="ceo-badge">CEO</span>';
           else if (u.banned) action = '<button type="button" class="mini-btn" data-unban="' + esc(u.uid) + '">Desbanir</button>';
           else action = '<button type="button" class="mini-btn danger" data-ban="' + esc(u.uid) + '">Banir</button>';
           return '<div class="user-pick">' +
@@ -7994,7 +8022,47 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         Array.prototype.forEach.call(list.querySelectorAll("[data-unban]"), function (btn) {
           btn.addEventListener("click", function () { setBanned(btn.getAttribute("data-unban"), false); });
         });
+        renderCeoVerified();
         loadVerificationRequests();
+      }
+
+      /* ---------- Usuários verificados (só o CEO) ---------- */
+      function renderCeoVerified() {
+        if (!isCEO()) return;
+        var sec = document.getElementById("ceoVerifiedSection");
+        if (!sec) {
+          sec = document.createElement("div");
+          sec.id = "ceoVerifiedSection";
+          sec.className = "ceo-verify-section";
+          var list = document.getElementById("ceoUserList");
+          if (list && list.parentNode) list.parentNode.insertBefore(sec, list.nextSibling);
+          else return;
+        }
+        var verified = realUsers.filter(function (u) { return !isCeoUser(u) && verifiedTypeOf(u); });
+        var html = '<h3>' + t("verifiedUsersTitle") + '</h3>';
+        if (!verified.length) {
+          html += '<p class="muted">' + t("verifiedUsersEmpty") + '</p>';
+        } else {
+          html += verified.map(function (u) {
+            var ty = verifiedTypeOf(u);
+            var other = ty === "gold" ? "blue" : "gold";
+            var photo = safePhoto(u.photo);
+            var avatar = photo ? '<img src="' + esc(photo) + '" alt="" />' : esc(initials(u.name));
+            return '<div class="user-pick">' +
+              '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
+              '<span class="grow">' + esc(u.name) + verifiedBadgeForUser(u) +
+              '<span class="sub">' + (ty === "gold" ? t("verifiedGold") : t("verifiedBlue")) + "</span></span>" +
+              '<button type="button" class="mini-btn" data-verify-swap="' + esc(u.uid) + '" data-verify-to="' + other + '">' + (other === "gold" ? t("verifySwapToGold") : t("verifySwapToBlue")) + '</button> ' +
+              '<button type="button" class="mini-btn danger" data-verify-remove="' + esc(u.uid) + '" data-verify-name="' + esc(u.name) + '">' + t("verifyRemove") + '</button></div>';
+          }).join("");
+        }
+        sec.innerHTML = html;
+        Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-swap]"), function (b) {
+          b.addEventListener("click", function () { setVerifiedType(b.getAttribute("data-verify-swap"), b.getAttribute("data-verify-to")); });
+        });
+        Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-remove]"), function (b) {
+          b.addEventListener("click", function () { removeVerification(b.getAttribute("data-verify-remove"), b.getAttribute("data-verify-name")); });
+        });
       }
       function setBanned(uid, banned) {
         if (!isCEO()) return;
@@ -8065,9 +8133,11 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           (u.hours ? t("contactHoursLabel") + u.hours : "") +
           (u.address ? "\n" + u.address : "");
         $("contactCeoBadge").innerHTML = (isCeoUser(u)
-          ? '<span class="ceo-badge">' + wic("crown") + ' ' + t("aboutCeoRole") + ' do WispChat</span>' : "") +
+          ? '<span class="ceo-badge">' + t("aboutCeoRole") + ' do WispChat</span>' : "") +
           verifiedBadge(target);
         $("contactStatusBtn").style.display = statusOfUser(target) ? "" : "none";
+        var repBtn = $("contactReportBtn");
+        if (repBtn) repBtn.style.display = (target === (fbUser && fbUser.uid) || isCeoUser(u)) ? "none" : "";
         openOverlay("contactOverlay");
       }
       $("contactPrivateBtn").addEventListener("click", function () {
@@ -8077,6 +8147,54 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       $("contactStatusBtn").addEventListener("click", function () {
         if (contactUid) openStatusViewer(contactUid);
       });
+      $("contactReportBtn").addEventListener("click", function () {
+        if (contactUid) openReportAccount(contactUid);
+      });
+      /* Denunciar a CONTA de alguém (não a mensagem): motivos + detalhe
+         opcional. Vai para a coleção "reports" e aparece no painel do CEO,
+         que decide banir ou ignorar. O CEO nunca pode ser denunciado. */
+      function openReportAccount(uid) {
+        var u = userByUid(uid);
+        if (!u || isCeoUser(u)) return;
+        var reasons = [t("reportSpam"), t("reportBad"), t("reportFake"), t("reportHarass"), t("reportOther")];
+        openHub(t("reportAccount") + " — " + u.name,
+          '<p class="muted">' + t("reportPickReason") + '</p>' +
+          '<textarea class="bio" id="w2ReportDetail" maxlength="300" placeholder="' + esc(t("reportDetailPh")) + '"></textarea>' +
+          reasons.map(function (r) {
+            return '<button type="button" class="hub-row" data-w2accreason="' + esc(r) + '"><span class="mid">' +
+              esc(r) + '</span><span>›</span></button>';
+          }).join(""),
+          function (body) {
+            Array.prototype.forEach.call(body.querySelectorAll("[data-w2accreason]"), function (btn) {
+              btn.addEventListener("click", function () {
+                var detailEl = document.getElementById("w2ReportDetail");
+                submitReportAccount(uid, btn.getAttribute("data-w2accreason"), detailEl ? detailEl.value.trim() : "");
+              });
+            });
+          });
+      }
+      function submitReportAccount(uid, reason, detail) {
+        var u = userByUid(uid);
+        if (!u || isCeoUser(u)) return;
+        var rep = {
+          kind: "account",
+          reporterUid: fbUser ? fbUser.uid : "", reporterName: myName || "",
+          reportedUid: uid, reportedName: u.name || "",
+          reason: reason || t("reportOther"), detail: detail || "",
+          ts: Date.now(), createdAt: Date.now(), status: "pending"
+        };
+        function done(id) {
+          rep.id = id || ("local-" + rep.ts);
+          if (typeof W35 !== "undefined" && W35.localReports) W35.localReports.unshift(rep);
+          closeOverlays();
+          toast(t("reportSent"));
+        }
+        if (mode === "real" && window.firebase && firebase.firestore) {
+          firebase.firestore().collection("reports").add(rep)
+            .then(function (ref) { done(ref && ref.id); })
+            .catch(function () { done(null); });
+        } else { done(null); }
+      }
 
       /* Tocar no nome do grupo mostra os participantes */
       function openGroupInfo() {
@@ -8106,7 +8224,6 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             (!me && u && isOnlineUser(u) ? '<i class="presence-dot"></i>' : "") +
             "</span>" +
             '<span class="grow">' + esc(name) +
-            (isCeoUser(u) || (me && isCEO()) ? " " + wic("crown") : "") +
             verifiedBadge(uid) +
             '<span class="sub">' + (me ? esc(sub) : presenceShort(u)) + (bio ? " · " + esc(bio) : "") + "</span></span></button>";
         }).join("");
@@ -9127,7 +9244,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       function updateChrome() {
         var nameEl = $("profileName"), statusEl = $("profileStatus"), av = $("profileAvatar");
         if (mode === "real" && fbUser) {
-          nameEl.innerHTML = t("hello") + esc(myName) + (isCEO() ? " " + wic("crown") : "") + (fbUser ? verifiedBadge(fbUser.uid) : "");
+          nameEl.innerHTML = t("hello") + esc(myName) + (fbUser ? verifiedBadge(fbUser.uid) : "");
           statusEl.textContent = isCEO()
             ? t("onlineCeo")
             : (myBio || t("onlineReal"));
@@ -9651,7 +9768,9 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         };
         DocRef.prototype.onSnapshot = function (cb, errCb) {
           var self = this;
-          return pollSnapshot(function () { return self.get(); }, cb, errCb, 6000);
+          /* v3.9: 6 s -> 12 s (cada poll é 1 leitura; perfil e aviso
+             não precisam de 6 s). */
+          return pollSnapshot(function () { return self.get(); }, cb, errCb, 12000);
         };
 
         function CollectionRef(path) {
@@ -9724,24 +9843,17 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             }));
             return snap;
           };
-          if (this.whereClauses.length) {
-            var parent = this.path.slice(0, -1);
+          /* v3.9: o Firestore cobra 1 leitura por documento devolvido.
+             Antes o .get() sem where listava até 1000 docs e só depois
+             cortava no cliente — limitToLast(200) relia o chat inteiro
+             a cada poll. Agora, quando há orderBy/limit, a consulta vai
+             por runQuery com orderBy+limit NO SERVIDOR: só os docs
+             pedidos voltam (e são cobrados). Sem orderBy/limit, a lista
+             antiga continua igual. */
+          var runStructured = function (structured) {
+            var parent = self.path.slice(0, -1);
             var url = FS_BASE + (parent.length
               ? "/" + parent.map(encodeURIComponent).join("/") : "") + ":runQuery";
-            var filters = this.whereClauses.map(function (w) {
-              return {
-                fieldFilter: {
-                  field: { fieldPath: w.field },
-                  op: w.op === "array-contains" ? "ARRAY_CONTAINS" : "EQUAL",
-                  value: encodeValue(w.value)
-                }
-              };
-            });
-            var structured = {
-              from: [{ collectionId: this.path[this.path.length - 1] }],
-              where: filters.length === 1 ? filters[0]
-                : { compositeFilter: { op: "AND", filters: filters } }
-            };
             return fsFetch(url, {
               method: "POST",
               body: JSON.stringify({ structuredQuery: structured })
@@ -9755,6 +9867,39 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
               });
               return finish(docs);
             });
+          };
+          var structured = {
+            from: [{ collectionId: this.path[this.path.length - 1] }]
+          };
+          if (this.whereClauses.length) {
+            var filters = this.whereClauses.map(function (w) {
+              return {
+                fieldFilter: {
+                  field: { fieldPath: w.field },
+                  op: w.op === "array-contains" ? "ARRAY_CONTAINS"
+                    : w.op === ">" ? "GREATER_THAN"
+                    : w.op === ">=" ? "GREATER_THAN_OR_EQUAL"
+                    : w.op === "<" ? "LESS_THAN"
+                    : w.op === "<=" ? "LESS_THAN_OR_EQUAL" : "EQUAL",
+                  value: encodeValue(w.value)
+                }
+              };
+            });
+            structured.where = filters.length === 1 ? filters[0]
+              : { compositeFilter: { op: "AND", filters: filters } };
+          }
+          if (this.orderField) {
+            /* limitToLast no servidor = ordem inversa + limite; o
+               finish() reordena pra crescente e corta do mesmo jeito. */
+            structured.orderBy = [{
+              field: { fieldPath: this.orderField },
+              direction: this.limitLastN ? "DESCENDING" : "ASCENDING"
+            }];
+          }
+          var lim = this.limitN || this.limitLastN;
+          if (lim) structured.limit = lim;
+          if (this.whereClauses.length || this.orderField || lim) {
+            return runStructured(structured);
           }
           var listUrl = docUrl(this.path) + "?pageSize=1000";
           var all = [];
@@ -9776,9 +9921,13 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         };
         CollectionRef.prototype.onSnapshot = function (cb, errCb) {
           var self = this;
-          var isMessages = this.path[this.path.length - 1] === "messages";
-          return pollSnapshot(function () { return self.get(); }, cb, errCb,
-            isMessages ? 3000 : 6000);
+          /* v3.9: cada poll relê a coleção inteira (1 leitura por doc).
+             Conversas ficam em 6 s (é de onde vem o aviso de mensagem
+             nova); o resto vai pra 12 s. Mensagens não usam mais
+             onSnapshot (ver listenMessages). */
+          var last = this.path[this.path.length - 1];
+          var iv = last === "messages" ? 3000 : last === "chats" ? 6000 : 12000;
+          return pollSnapshot(function () { return self.get(); }, cb, errCb, iv);
         };
 
         function firestoreFn() {
@@ -10182,6 +10331,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             if (mode === "real" && fbUser && fbUser.uid === user.uid) startPresence();
           });
           listenMe(user);
+          setTimeout(handleJoinLink, 800);
           listenAnnouncement();
           ensureGlobalGroup();
           listenUsers();
@@ -10200,10 +10350,10 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             if (!doc.exists) return;
             var d = doc.data();
             if (d.banned && !isCEO()) {
-              toast(t("hubAccountBlocked"));
+              toast(t("bannedMsg"));
               if (window.firebase) firebase.auth().signOut().catch(function () {});
               setTimeout(function () {
-                showAuthError("Conta bloqueada pelo CEO. Fala com o Benny.");
+                showAuthError(t("bannedMsg"));
               }, 600);
               return;
             }
@@ -10256,7 +10406,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           snap.forEach(function (doc) {
             var d = doc.data();
             realUsers.push({
-              uid: doc.id, name: d.name || t("noName"), role: d.role || "", verified: !!d.verified,
+              uid: doc.id, name: d.name || t("noName"), role: d.role || "", verified: (d.verified === "gold" ? "gold" : (d.verified === "blue" || d.verified === true ? "blue" : null)),
               username: d.username || "",
               address: d.address || "", hours: d.hours || "",
               bio: d.bio || "", photo: safePhoto(d.photo), banned: !!d.banned,
@@ -10318,6 +10468,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           lastSenderId: d.lastSenderId || "",
           desc: d.desc || "", createdBy: d.createdBy || "",
           admins: d.admins || [], photo: d.photo || null,
+          inviteCode: d.inviteCode || "",
           perms: d.perms || {}
         };
       }
@@ -10455,55 +10606,208 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           chatsRetry.schedule(quota);
         });
       }
+      /* ---------- v3.9: mensagens lendo menos ----------
+         Antes o listener relia as 200 últimas mensagens a cada 3 s —
+         e, como o .get() listava o chat inteiro no servidor, relia
+         TODAS as mensagens do chat a cada poll. Agora:
+         - abrir o chat lê só as 50 últimas (limitToLast 50, com
+           limite no servidor);
+         - a cada 4 s o app pergunta só o que chegou depois da última
+           mensagem conhecida (quase sempre 0 docs = 1 leitura);
+         - a cada ~20 s relê a janela de 50 pra atualizar ticks,
+           reações e apagados;
+         - mensagem antiga só carrega no "Carregar mensagens mais
+           antigas" (botão no topo ou rolar até o topo), de 50 em 50.
+         Nada muda no envio, nos ticks nem nas reações. */
+      var MSG_PAGE = 50, MSG_CAP = 300;
+      function mapMsgDoc(doc) {
+        var d = doc.data();
+        var mine = d.senderId === fbUser.uid;
+        var readBy = {}, deliveredBy = {}, votes = {};
+        Object.keys(d).forEach(function (k) {
+          if (k.indexOf("read_") === 0) readBy[k.slice(5)] = d[k];
+          if (k.indexOf("delivered_") === 0) deliveredBy[k.slice(10)] = d[k];
+          if (k.indexOf("vote_") === 0) votes[k.slice(5)] = d[k];
+        });
+        return {
+          id: doc.id, from: mine ? "me" : "them",
+          text: d.text || "", type: d.type || "text",
+          kind: d.kind || null, dur: d.dur || 0,
+          sender: !mine ? (d.senderName || null) : null,
+          senderId: d.senderId || null,
+          quoteTitle: d.quoteTitle || null, quoteText: d.quoteText || null,
+          src: (d.image && /^data:image\/(jpeg|png|gif|webp);base64,/.test(d.image)) ? d.image
+            : (d.audio && /^data:audio\/[a-z0-9.+-]+(?:;[^;,]+)*;base64,/i.test(d.audio)) ? d.audio : null,
+          time: d.time || "",
+          reaction: d.reaction || null, deleted: !!d.deleted,
+          deletedBy: d.deletedBy || null, deletedByAdmin: !!d.deletedByAdmin,
+          forwarded: !!d.forwarded, channelId: d.channelId || null,
+          channelName: d.channelName || null, ts: d.ts || 0, temp: !!d.temp,
+          videoSrc: (d.video && /^data:video\//.test(d.video)) ? d.video : null,
+          readBy: readBy, deliveredBy: deliveredBy,
+          extra: d.extra || null, votes: votes
+        };
+      }
+      /* Junta docs novos aos já carregados (sem duplicar por id),
+         ordena por ts e guarda o mais antigo / mais novo já visto —
+         é deles que dependem o "carregar mais" e o poll incremental.
+         A janela viva fica com no máximo MSG_CAP mensagens na memória;
+         se o teto cortar as mais antigas, o botão volta pra trazê-las. */
+      /* Devolve quantas mensagens o teto cortou: se cortou alguma, há
+         mensagem mais antiga que a da tela — o botão tem que voltar. */
+      function mergeMsgsInto(c, docs, keepAll) {
+        var byId = {}, noId = [];
+        c.messages.forEach(function (m) {
+          if (m.id) byId[m.id] = m; else noId.push(m);
+        });
+        docs.forEach(function (doc) {
+          var m = mapMsgDoc(doc);
+          byId[m.id] = m;
+        });
+        var merged = Object.keys(byId).map(function (k) { return byId[k]; });
+        merged = merged.concat(noId);
+        merged.sort(function (a, b) {
+          return (a.ts || 0) - (b.ts || 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        });
+        var dropped = 0;
+        if (!keepAll && merged.length > MSG_CAP) {
+          dropped = merged.length - MSG_CAP;
+          merged = merged.slice(merged.length - MSG_CAP);
+        }
+        c.messages = merged;
+        if (merged.length) {
+          var n = merged[merged.length - 1].ts || 0;
+          if (n > (c._newestTs || 0)) c._newestTs = n;
+        }
+        return dropped;
+      }
+      function markDeliveredFor(c) {
+        c.messages.forEach(function (m) {
+          if (m.from !== "me" && m.id &&
+              !(m.deliveredBy && m.deliveredBy[fbUser.uid])) {
+            markReceipt(c.id, m.id, "delivered");
+          }
+        });
+      }
       function listenMessages(chatId) {
         if (!chatId || messagesChatId === chatId) return;
         if (unsubMessages) unsubMessages();
         messagesChatId = chatId;
         var chat = chatById(chatId);
         if (chat && !chat.messages.length) renderMessages();
-        unsubMessages = firebase.firestore().collection("chats").doc(chatId)
-          .collection("messages").orderBy("ts", "asc").limitToLast(200)
-          .onSnapshot(function (snap) {
+        var stopped = false, timer = null, tickN = 0, errStreak = 0;
+        function msgQuery() {
+          return firebase.firestore().collection("chats").doc(chatId)
+            .collection("messages").orderBy("ts", "asc");
+        }
+        function fullRefresh() {
+          return msgQuery().limitToLast(MSG_PAGE).get().then(function (snap) {
             var c = chatById(chatId);
             if (!c) return;
-            c.messages = [];
-            snap.forEach(function (doc) {
-              var d = doc.data();
-              var mine = d.senderId === fbUser.uid;
-              var readBy = {}, deliveredBy = {}, votes = {};
-              Object.keys(d).forEach(function (k) {
-                if (k.indexOf("read_") === 0) readBy[k.slice(5)] = d[k];
-                if (k.indexOf("delivered_") === 0) deliveredBy[k.slice(10)] = d[k];
-                if (k.indexOf("vote_") === 0) votes[k.slice(5)] = d[k];
-              });
-              c.messages.push({
-                id: doc.id, from: mine ? "me" : "them",
-                text: d.text || "", type: d.type || "text",
-                kind: d.kind || null, dur: d.dur || 0,
-                sender: !mine ? (d.senderName || null) : null,
-                senderId: d.senderId || null,
-                quoteTitle: d.quoteTitle || null, quoteText: d.quoteText || null,
-                src: (d.image && /^data:image\/(jpeg|png|gif|webp);base64,/.test(d.image)) ? d.image
-                  : (d.audio && /^data:audio\/[a-z0-9.+-]+(?:;[^;,]+)*;base64,/i.test(d.audio)) ? d.audio : null,
-                time: d.time || "",
-                reaction: d.reaction || null, deleted: !!d.deleted,
-                deletedBy: d.deletedBy || null, deletedByAdmin: !!d.deletedByAdmin,
-                forwarded: !!d.forwarded, channelId: d.channelId || null,
-                channelName: d.channelName || null, ts: d.ts || 0, temp: !!d.temp,
-                videoSrc: (d.video && /^data:video\//.test(d.video)) ? d.video : null,
-                readBy: readBy, deliveredBy: deliveredBy,
-                extra: d.extra || null, votes: votes
-              });
-            });
-            c.messages.forEach(function (m) {
-              if (m.from !== "me" && m.id &&
-                  !(m.deliveredBy && m.deliveredBy[fbUser.uid])) {
-                markReceipt(chatId, m.id, "delivered");
-              }
-            });
+            var dropped = mergeMsgsInto(c, snap.docs);
+            if (dropped > 0) c.hasMoreOlder = true;
+            else if (snap.size < MSG_PAGE) c.hasMoreOlder = false;
+            else if (!c._loadedAllOlder) c.hasMoreOlder = true;
+            markDeliveredFor(c);
             if (chatId === activeId) { renderAll(); markReadActive(); }
             else renderList();
+          });
+        }
+        function scheduleNext(ms) {
+          if (stopped) return;
+          timer = setTimeout(tick, ms);
+        }
+        function tick() {
+          timer = null;
+          if (stopped) return;
+          if (typeof document !== "undefined" && document.hidden) {
+            scheduleNext(4000);
+            return;
+          }
+          tickN++;
+          var p;
+          if (tickN % 5 === 1) {
+            p = fullRefresh();
+          } else {
+            var c = chatById(chatId);
+            var newest = (c && c._newestTs) || 0;
+            p = msgQuery().where("ts", ">=", newest).orderBy("ts", "asc").get()
+              .then(function (snap) {
+                var cc = chatById(chatId);
+                if (!cc) return;
+                var known = {};
+                cc.messages.forEach(function (m) { if (m.id) known[m.id] = 1; });
+                var fresh = [];
+                snap.forEach(function (doc) {
+                  if (!known[doc.id]) fresh.push(doc);
+                });
+                if (!fresh.length) return;
+                if (mergeMsgsInto(cc, fresh) > 0) cc.hasMoreOlder = true;
+                markDeliveredFor(cc);
+                if (chatId === activeId) { renderAll(); markReadActive(); }
+                else renderList();
+              });
+          }
+          p.then(function () {
+            errStreak = 0;
+            scheduleNext(4000);
           }, function () {
+            errStreak++;
+            scheduleNext(errStreak >= 3 ? 15000 : 4000);
+          });
+        }
+        unsubMessages = function () {
+          stopped = true;
+          if (timer) { clearTimeout(timer); timer = null; }
+        };
+        /* Primeira carga: janela de 50. Se falhar, avisa igual a antes
+           e o poll tenta de novo sozinho (sem aviso nas próximas). */
+        fullRefresh().then(function () {
+          tickN = 1;
+          scheduleNext(4000);
+        }, function () {
+          toast(t("failLoadMsgs"));
+          scheduleNext(4000);
+        });
+      }
+      /* Carrega as 50 mensagens anteriores às já carregadas. O "<="
+         relê a da borda junto (já conhecida, descartada por id) pra
+         não perder nenhuma se duas tiverem o mesmo ts. */
+      function loadMoreOlder(chatId) {
+        var c = chatById(chatId);
+        if (!c || c.loadingOlder || !c.hasMoreOlder || !c.messages.length) return;
+        if (mode !== "real" || !fbUser || !(window.firebase && firebase.firestore)) return;
+        c.loadingOlder = true;
+        renderMessages(true);
+        var oldH = messagesEl.scrollHeight, oldTop = messagesEl.scrollTop;
+        /* cursor = a mais antiga que está na tela agora (não o mínimo
+           de sempre: o teto pode ter tirado as mais antigas da tela e
+           o botão tem que trazer elas de volta). */
+        var oldest = c.messages.length ? (c.messages[0].ts || 0) : 0;
+        firebase.firestore().collection("chats").doc(chatId).collection("messages")
+          .where("ts", "<=", oldest).orderBy("ts", "asc").limitToLast(MSG_PAGE).get()
+          .then(function (snap) {
+            var known = {};
+            c.messages.forEach(function (m) { if (m.id) known[m.id] = 1; });
+            var fresh = [];
+            snap.forEach(function (doc) {
+              if (!known[doc.id]) fresh.push(doc);
+            });
+            fresh.forEach(function (doc) {
+              /* já vista: não anima como mensagem nova */
+              seenMsgKeys[c.id + "|" + doc.id] = 1;
+            });
+            if (fresh.length) mergeMsgsInto(c, fresh, true);
+            if (snap.size < MSG_PAGE || !fresh.length) {
+              c._loadedAllOlder = true;
+              c.hasMoreOlder = false;
+            }
+            c.loadingOlder = false;
+            renderMessages(true);
+            messagesEl.scrollTop = oldTop + (messagesEl.scrollHeight - oldH);
+          }, function () {
+            c.loadingOlder = false;
+            renderMessages(true);
             toast(t("failLoadMsgs"));
           });
       }
@@ -10621,6 +10925,14 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           : "Entra primeiro pra conversar de verdade.";
         $("createBtn").textContent = real ? t("hubNewGroup") : t("create");
         if (real) renderRealUsers();
+        if (!window._w2JoinWired) {
+          window._w2JoinWired = true;
+          $("w2JoinGo").addEventListener("click", function () {
+            var v = $("w2JoinInput").value || "";
+            closeOverlays();
+            joinGroupByCode(v);
+          });
+        }
       }
       function renderRealUsers() {
         var others = realUsers.filter(function (u) {
@@ -10638,7 +10950,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           var sub = presenceShort(u) + (u.bio ? " · " + esc(u.bio) : "");
           return '<button type="button" class="user-pick" data-uid="' + esc(u.uid) + '">' +
             '<span class="avatar small" style="background:' + colorFor(u.uid) + '">' + avatar + "</span>" +
-            '<span class="grow">' + esc(u.name) + (isCeoUser(u) ? " " + wic("crown") : "") + verifiedBadgeForUser(u) +
+            '<span class="grow">' + esc(u.name) + verifiedBadgeForUser(u) +
             (sub ? '<span class="sub">' + sub + "</span>" : "") +
             "</span></button>";
         }).join("");
@@ -10672,6 +10984,87 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           toast(t("failOpenChat"));
         });
       }
+/* Link de convite por grupo (v3.9): cada grupo tem um inviteCode de 10
+   caracteres (letras+numeros, sem 0/O/1/l/I para nao confundir). So entra
+   no grupo por link ou sendo adicionado por alguem — nao existe lista
+   publica de grupos para entrar. */
+var INVITE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+function makeInviteCode() {
+  var c = "";
+  for (var i = 0; i < 10; i++) c += INVITE_CHARS[Math.floor(Math.random() * INVITE_CHARS.length)];
+  return c;
+}
+function inviteLinkFor(code) {
+  return "https://ackerman-chat-9cd5f.web.app/?join=" + code;
+}
+function extractJoinCode(text) {
+  if (!text) return "";
+  var s = String(text).trim();
+  var m = s.match(/[?&]join=([A-Za-z0-9]{10})/);
+  if (m) return m[1];
+  if (/^[A-Za-z0-9]{10}$/.test(s)) return s;
+  return "";
+}
+/* Entrar num grupo pelo codigo do link: procura o grupo pelo inviteCode,
+   pergunta antes de entrar e adiciona o usuario aos membros. */
+function joinGroupByCode(code) {
+  code = extractJoinCode(code);
+  if (!code) { toast(t("inviteInvalid")); return; }
+  if (mode !== "real" || !(window.firebase && firebase.firestore) || !fbUser) { toast(t("inviteInvalid")); return; }
+  var me = fbUser.uid;
+  var db = firebase.firestore();
+  db.collection("chats").where("inviteCode", "==", code).limit(1).get()
+    .then(function (qs) {
+      if (qs.empty) { toast(t("inviteInvalid")); return; }
+      var d = qs.docs[0];
+      var c = d.data() || {};
+      if ((c.members || []).indexOf(me) !== -1) {
+        pendingOpenId = d.id;
+        openChat(d.id);
+        toast(t("inviteAlready"));
+        return;
+      }
+      var name = c.name || t("group");
+      openHub(t("inviteJoinTitle"),
+        '<p>' + esc(t("inviteJoinQ").replace("{name}", name)) + '</p>' +
+        '<div class="sheet-actions"><button class="btn" id="w2JoinYes" type="button">' + t("joinByLink") + '</button></div>',
+        function (body) {
+          body.querySelector("#w2JoinYes").addEventListener("click", function () {
+            var ref = db.collection("chats").doc(d.id);
+            var patch = { members: firebase.firestore.FieldValue.arrayUnion(me) };
+            patch["memberNames." + me] = myName || "";
+            ref.update(patch).then(function () {
+              closeOverlays();
+              pendingOpenId = d.id;
+              openChat(d.id);
+              toast(t("inviteJoined"));
+            }).catch(function () { toast(t("failNowNet")); });
+          });
+        });
+    })
+    .catch(function () { toast(t("failNowNet")); });
+}
+/* Abrir o app com ?join=<codigo> na URL: guarda o codigo se ainda nao
+   estiver logado e entra no grupo quando o modo real estiver pronto. */
+function handleJoinLink() {
+  var code = "";
+  try {
+    code = new URLSearchParams(window.location.search).get("join") || "";
+  } catch (e) { code = ""; }
+  if (!code) {
+    try { code = window.localStorage.getItem("w2PendingJoin") || ""; } catch (e) { code = ""; }
+  }
+  if (!code) return;
+  if (!fbUser) {
+    try { window.localStorage.setItem("w2PendingJoin", code); } catch (e) {}
+    return;
+  }
+  try { window.localStorage.removeItem("w2PendingJoin"); } catch (e) {}
+  if (window.history && window.history.replaceState) {
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+  }
+  joinGroupByCode(code);
+}
       function createRealGroup(name) {
         if (!(window.firebase && firebase.firestore)) {
           toast("Ainda carregando as conversas, espera um segundinho e toca de novo.");
@@ -10686,7 +11079,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         var ref = firebase.firestore().collection("chats").doc();
         pendingOpenId = ref.id;
         ref.set({
-          type: "group", name: name, members: members, memberNames: names,
+          type: "group", name: name, inviteCode: makeInviteCode(), members: members, memberNames: names,
           createdBy: fbUser.uid, lastMessage: myName + " criou o grupo",
           lastTime: nowTime(0), lastAt: Date.now()
         }).then(function () {
@@ -11041,9 +11434,9 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           [wic("calendar"), t("eventsRow"), t("eventsRowSub"), function () { openEvents(); }],
           [wic("laptop"), t("devices"), t("devicesSub"), function () { openDevices(); }],
           [wic("help"), t("helpRow"), t("helpRowSub"), function () { openOverlay("helpOverlay"); }],
-          [wic("crown"), t("creditsRow"), t("creditsRowSub"), function () { openOverlay("creditsOverlay"); }]
+          [wic("star"), t("creditsRow"), t("creditsRowSub"), function () { openOverlay("creditsOverlay"); }]
         ];
-        if (isCEO()) rows.splice(2, 0, [wic("crown"), t("ceoRow"), t("ceoRowSub"), function () {
+        if (isCEO()) rows.splice(2, 0, [wic("shield"), t("ceoRow"), t("ceoRowSub"), function () {
           renderCeoPanel(); openOverlay("ceoOverlay");
         }]);
         $("toolsList").innerHTML = rows.map(function (r, i) {
@@ -11069,7 +11462,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       function openSettings() { renderSettings(); openOverlay("settingsOverlay"); }
       function renderSettings() {
         var logged = mode === "real" && fbUser;
-        $("setName").innerHTML = logged ? esc(myName) + (isCEO() ? " " + wic("crown") : "") + verifiedBadge(fbUser.uid) : "WispChat";
+        $("setName").innerHTML = logged ? esc(myName) + verifiedBadge(fbUser.uid) : "WispChat";
         $("setSub").textContent = logged
           ? ((myUsername ? "@" + myUsername + " · " : "") + (myBio || t("onlineReal")))
           : "Entra pra conversar";
@@ -11119,9 +11512,9 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
               toast(t("stickersHint"));
             }
           }],
-          [wic("crown"), t("credits"), t("creditsSub"), "", function () { closeOverlays(); openOverlay("creditsOverlay"); }]
+          [wic("star"), t("credits"), t("creditsSub"), "", function () { closeOverlays(); openOverlay("creditsOverlay"); }]
         ];
-        if (isCEO()) items.splice(1, 0, [wic("crown"), t("ceoPanel"), t("ceoPanelSub"), "", function () {
+        if (isCEO()) items.splice(1, 0, [wic("shield"), t("ceoPanel"), t("ceoPanelSub"), "", function () {
           closeOverlays(); renderCeoPanel(); openOverlay("ceoOverlay");
         }]);
         if (logged) items.push([wic("logout"), t("signOut"), fbUser.email || "", "", function () {
@@ -11457,16 +11850,15 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           checkIncoming(callDocs);
         }, function () { callsListening = false; });
       }
+      /* v3.9: o .get() aqui relia as ligações pra você a cada 4 s
+         (no mínimo 1 leitura por vez, ~900/hora com o app aberto) só
+         pra achar ligação chegando — mas o listener de onSnapshot já
+         entrega a ligação na hora. O intervalo agora só reacorda o
+         listener se ele tiver morrido; sem leitura nenhuma. */
       setInterval(function () {
         if (mode !== "real" || !fbUser || activeCall || incomingCall) return;
         ensureCallsListener();
-        firebase.firestore().collection("calls").where("to", "==", fbUser.uid).get()
-          .then(function (snap) {
-            var list = [];
-            snap.forEach(function (doc) { var d = doc.data(); d.id = doc.id; list.push(d); });
-            checkIncoming(list);
-          }).catch(function () {});
-      }, 4000);
+      }, 15000);
       function checkIncoming(list) {
         if (activeCall || incomingCall || !fbUser) return;
         var now = Date.now();
@@ -11499,7 +11891,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           return '<div class="row-item">' +
             '<span class="avatar" style="background:' + colorFor(u.uid) + '">' +
             (safePhoto(u.photo) ? '<img src="' + esc(u.photo) + '" alt="" />' : esc(initials(u.name))) + "</span>" +
-            '<span class="mid"><span class="name">' + esc(u.name) + (isCeoUser(u) ? " " + wic("crown") : "") + verifiedBadgeForUser(u) + "</span>" +
+            '<span class="mid"><span class="name">' + esc(u.name) + verifiedBadgeForUser(u) + "</span>" +
             '<span class="sub">' + esc(u.username ? "@" + u.username : (isOnlineUser(u) ? "online" : lastSeenText(u))) + "</span></span>" +
             '<span class="call-actions">' +
             '<button type="button" data-call-voice="' + esc(u.uid) + '" aria-label="' + t("viewerCallWith") + esc(u.name) + '"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></button>' +
@@ -11857,7 +12249,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             '<span class="avatar-wrap"><span class="avatar" style="background:' + esc(c.color) + '">' + avatarHtml(c) + "</span>" +
             (c.otherUid && isOnlineUser(userByUid(c.otherUid))
               ? '<i class="presence-dot" aria-label="' + t("onlineNowLower") + '" data-i18n-aria="onlineNowLower"></i>' : "") + "</span>" +
-            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + ceoCrownFor(c) + verifiedBadgeForChat(c) + "</span>" +
+            '<span class="mid"><span class="name">' + esc(chatDisplayName(c)) + verifiedBadgeForChat(c) + "</span>" +
             '<span class="last' + (typing ? " typing-now" : "") + '">' +
             esc(typing ? t("typing") : lastPreview(c)) + "</span></span>" +
             '<span class="side"><span class="time">' + esc(lastTime(c)) + "</span>" +
@@ -13206,7 +13598,7 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <script>
 (function(){
 "use strict";
-var W2_VERSION="3.8";
+var W2_VERSION="3.9";
 window.WISP_VERSION=W2_VERSION;
 var HOSTED_BASE="https://ackerman-chat-9cd5f.web.app";
 var __cv=document.getElementById("creditsVersion");
@@ -13780,7 +14172,7 @@ function memberRow(c,uid){
  return '<button type="button" class="w2-member" data-w2member="'+esc(uid)+'">'+
   '<span class="avatar small" style="background:'+colorFor(uid)+'">'+
   (photo?'<img src="'+esc(photo)+'" alt="" />':esc(initials(memberName(c,uid))))+'</span>'+
-  '<span class="grow">'+esc(memberName(c,uid))+(me&&typeof isCEO==="function"&&isCEO()?" "+wic("crown"):"")+verifiedBadge(uid)+
+  '<span class="grow">'+esc(memberName(c,uid))+verifiedBadge(uid)+
   '<span class="sub" '+(me&&!tag?'style="color:var(--green)"':"")+'>'+subHtml+'</span></span>'+
   (isGroupAdmin(c,uid)?'<span class="w2-admin">Admin do grupo</span>':"")+'</button>';
 }
@@ -13799,7 +14191,18 @@ function groupMedia(c){
 function groupSettings(c){
  var muted=typeof isMutedChat==="function"&&isMutedChat(c.id);
  var temp=!!(prefs.tempChats&&prefs.tempChats[c.id]);
- return '<button type="button" class="w2-row" data-w2g="perms"><span>' + wic("settings") + '</span>'+
+ /* Link de convite (v3.9): grupos antigos sem inviteCode ganham um na
+    primeira vez que a tela de info abre (so o admin grava). */
+ var isAdmin=isGroupAdmin(c,fbUser.uid);
+ if(isAdmin&&!c.inviteCode){var nc=makeInviteCode();c.inviteCode=nc;updChat(c,{inviteCode:nc},false);}
+ var inviteHtml="";
+ if(c.inviteCode){
+  inviteHtml='<div class="w2-row"><span>'+wic("link")+'</span>'+
+   '<span style="flex:1">'+t("inviteTitle")+'<span class="sub" style="word-break:break-all">'+esc(inviteLinkFor(c.inviteCode))+'</span></span></div>'+
+   '<button type="button" class="w2-row" data-w2g="copyinvite"><span>'+wic("copy")+'</span><span style="flex:1">'+t("inviteCopy")+'</span><span>›</span></button>'+
+   (isAdmin?'<button type="button" class="w2-row" data-w2g="resetinvite"><span>'+wic("refresh")+'</span><span style="flex:1">'+t("inviteReset")+'</span><span>›</span></button>':"");
+ }
+ return inviteHtml+'<button type="button" class="w2-row" data-w2g="perms"><span>' + wic("settings") + '</span>'+
   '<span style="flex:1">' + t("groupPerms") + '</span><span>›</span></button>'+
   '<button type="button" class="w2-row" data-w2g="notif"><span>' + wic("bell") + '</span>'+
   '<span style="flex:1">' + t("notifs") + '<span class="sub">'+(muted?"Silenciadas " + wic("belloff"):t("notifsOn"))+
@@ -14011,6 +14414,21 @@ function permsHub(c){
 }
 window.groupAction=function(c,k){
  if(k==="menu")return groupMenu(c);
+ if(k==="copyinvite"){
+  var link=inviteLinkFor(c.inviteCode||"");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(link).then(function(){toast(t("inviteCopied"))}).catch(function(){w2ShareText(link)});
+  }else{w2ShareText(link)}
+  return}
+ if(k==="resetinvite"){
+  if(!isGroupAdmin(c,fbUser.uid))return;
+  openHub(t("inviteReset"),'<p>'+t("inviteResetQ")+'</p>'+
+   '<div class="sheet-actions"><button class="btn danger" id="w2ResetYes" type="button">'+t("inviteReset")+'</button></div>',
+   function(body){body.querySelector("#w2ResetYes").addEventListener("click",function(){
+    var nc2=makeInviteCode();c.inviteCode=nc2;
+    updChat(c,{inviteCode:nc2},t("inviteResetDone"));closeOverlays();w2RenderGroupInfo();
+   })});
+  return}
  if(k==="add")return addMembers(c);
  if(k==="rename")return editField(c,wic("edit")+" " + t("edit") + " nome",t("nameLabel") + " do grupo",c.name,50,function(v){
   if(!v)return;updChat(c,{name:v},t("nameLabel") + " do grupo trocado");
@@ -15740,12 +16158,34 @@ if(msgBox&&window.MutationObserver){
   W35.paintCeoReports = function () {
     var list = $("ceoReportsList");
     if (!list) return;
+    function resolveAccountReport(id, status) {
+      if (id && id.indexOf("local-") !== 0 && window.firebase && firebase.firestore) {
+        firebase.firestore().collection("reports").doc(id).update({ status: status })
+          .then(function () { renderCeoPanel(); })
+          .catch(function () { toast(t("failNowNet")); });
+      } else {
+        W35.localReports.forEach(function (r) { if (String(r.id) === String(id)) r.status = status; });
+        renderCeoPanel();
+      }
+    }
     function render(items) {
       if (!items.length) {
         list.innerHTML = '<p class="muted">' + t("noReports") + '</p>';
         return;
       }
       list.innerHTML = items.map(function (r) {
+        if (r.reportedUid || r.kind === "account") {
+          var pending = r.status === "pending";
+          var stLabel = r.status === "resolved-ban" ? t("reportResolvedBan") : (r.status === "resolved-dismiss" ? t("reportResolvedDismiss") : "");
+          return '<div class="user-pick">' +
+            '<span class="grow">' + safeEsc(r.reportedName || t("someone")) + " · " + safeEsc(r.reason || t("reportReasonFallback")) +
+            '<span class="sub">' + (r.detail ? safeEsc(r.detail.slice(0, 80)) + " · " : "") + t("reportBy") + " " + safeEsc(r.reporterName || t("someone")) +
+            (stLabel ? " · " + stLabel : "") + "</span></span>" +
+            (pending
+              ? '<span><button type="button" class="mini-btn danger" data-w35banaccount="' + safeEsc(r.reportedUid || "") + '" data-w35report="' + safeEsc(r.id || "") + '">' + t("reportBanAccount") + '</button> ' +
+                '<button type="button" class="mini-btn" data-w35dismiss="' + safeEsc(r.id || "") + '">' + t("reportIgnore") + '</button></span>'
+              : "") + '</div>';
+        }
         return '<div class="user-pick">' +
           '<span class="grow">' + safeEsc(r.reason || t("reportReasonFallback")) + " · " + safeEsc(r.authorName || t("someone")) +
           '<span class="sub">' + safeEsc((r.text || "").slice(0, 80)) +
@@ -15772,6 +16212,22 @@ if(msgBox&&window.MutationObserver){
         btn.addEventListener("click", function () {
           var uid = btn.getAttribute("data-w35ban");
           if (uid) setBanned(uid, true);
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-w35banaccount]"), function (btn) {
+        btn.addEventListener("click", function () {
+          var uid = btn.getAttribute("data-w35banaccount");
+          var id = btn.getAttribute("data-w35report");
+          if (!uid) return;
+          var u = (typeof userByUid === "function") ? userByUid(uid) : null;
+          if (u && isCeoUser(u)) return;
+          setBanned(uid, true);
+          resolveAccountReport(id, "resolved-ban");
+        });
+      });
+      Array.prototype.forEach.call(list.querySelectorAll("[data-w35dismiss]"), function (btn) {
+        btn.addEventListener("click", function () {
+          resolveAccountReport(btn.getAttribute("data-w35dismiss"), "resolved-dismiss");
         });
       });
     }
@@ -16768,22 +17224,42 @@ function resetWispIdSearch() {
 </script>
 
 <script>
-// ===== v3.5 verified =====
-// Selo de verificado: icone SVG igual ao do Instagram (circulo azul com
-// check branco). Nunca emoji. A coroa do CEO continua em todos os lugares;
-// o selo e um acrescimo, nunca substitui a coroa.
+// ===== v3.5 verified (v3.9: dois tipos) =====
+// Selo de verificado: icone SVG igual ao do Instagram (circulo com check
+// branco). Nunca emoji. Dois tipos, e quem decide e o CEO: azul (#0095F6)
+// e o selo normal; dourado (gradiente #E8C766 -> #C9A227) e o selo do CEO
+// e de quem o CEO escolher. Na v3.9 a coroa do CEO foi removida: o selo
+// dourado e o que marca o CEO. O campo users/{uid}.verified guarda o
+// tipo: "blue" | "gold" | null (o valor antigo true vale como azul).
 var VERIFIED_SVG = '<span class="verified-badge" role="img" aria-label="' + t("verified") + '" data-i18n-aria="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0095F6"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
-function isVerifiedUid(uid) {
-  if (!uid) return false;
-  if (fbUser && uid === fbUser.uid && isCEO()) return true;
-  var u = userByUid(uid);
-  return !!(u && (isCeoUser(u) || u.verified));
+var VERIFIED_SVG_GOLD = '<span class="verified-badge gold" role="img" aria-label="' + t("verified") + '" data-i18n-aria="verified"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="wispGoldGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8C766"/><stop offset="1" stop-color="#C9A227"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#wispGoldGrad)"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function normalizeVerified(v) {
+  if (v === "gold") return "gold";
+  if (v === "blue" || v === true) return "blue";
+  return null;
 }
-function verifiedBadge(uid) { return isVerifiedUid(uid) ? VERIFIED_SVG : ""; }
+function verifiedTypeOf(u) {
+  if (!u) return null;
+  if (isCeoUser(u)) return "gold";
+  return normalizeVerified(u.verified);
+}
+function verifiedTypeOfUid(uid) {
+  if (!uid) return null;
+  if (fbUser && uid === fbUser.uid && isCEO()) return "gold";
+  return verifiedTypeOf(userByUid(uid));
+}
+function isVerifiedUid(uid) {
+  return !!verifiedTypeOfUid(uid);
+}
+function verifiedBadge(uid) {
+  var ty = verifiedTypeOfUid(uid);
+  return ty === "gold" ? VERIFIED_SVG_GOLD : (ty === "blue" ? VERIFIED_SVG : "");
+}
 function verifiedBadgeForUser(u) {
   if (!u) return "";
-  if (fbUser && u.uid === fbUser.uid && isCEO()) return VERIFIED_SVG;
-  return (isCeoUser(u) || u.verified) ? VERIFIED_SVG : "";
+  var ty = verifiedTypeOf(u);
+  if (fbUser && u.uid === fbUser.uid && isCEO()) ty = "gold";
+  return ty === "gold" ? VERIFIED_SVG_GOLD : (ty === "blue" ? VERIFIED_SVG : "");
 }
 function verifiedBadgeForChat(c) { return (c && c.otherUid) ? verifiedBadge(c.otherUid) : ""; }
 function nameWithBadge(nome, uid) { return esc(nome) + verifiedBadge(uid); }
@@ -16919,13 +17395,17 @@ function loadVerificationRequests(force) {
         return '<div class="user-pick">' +
           '<span class="grow">' + esc(r.name || t("noName")) +
           '<span class="sub">' + t("verifyRequestedOn") + esc(when) + ' · R$ 20,00</span></span>' +
-          '<button type="button" class="mini-btn" data-verify-approve="' + esc(r.uid) + '">' + t("approve") + '</button>' +
+          '<button type="button" class="mini-btn" data-verify-approve-blue="' + esc(r.uid) + '">' + t("verifyApproveBlue") + '</button> ' +
+          '<button type="button" class="mini-btn" data-verify-approve-gold="' + esc(r.uid) + '">' + t("verifyApproveGold") + '</button> ' +
           '<button type="button" class="mini-btn danger" data-verify-deny="' + esc(r.uid) + '">' + t("deny") + '</button></div>';
       }).join("");
     }
     sec.innerHTML = html;
-    Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-approve]"), function (b) {
-      b.addEventListener("click", function () { approveVerification(b.getAttribute("data-verify-approve")); });
+    Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-approve-blue]"), function (b) {
+      b.addEventListener("click", function () { approveVerification(b.getAttribute("data-verify-approve-blue"), "blue"); });
+    });
+    Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-approve-gold]"), function (b) {
+      b.addEventListener("click", function () { approveVerification(b.getAttribute("data-verify-approve-gold"), "gold"); });
     });
     Array.prototype.forEach.call(sec.querySelectorAll("[data-verify-deny]"), function (b) {
       b.addEventListener("click", function () { denyVerification(b.getAttribute("data-verify-deny")); });
@@ -16960,21 +17440,58 @@ function loadVerificationRequests(force) {
     }).catch(function () { loadAll(); });
   } catch (e) { loadAll(); }
 }
-function approveVerification(uid) {
+function approveVerification(uid, type) {
   if (!isCEO()) { toast(t("verifyCeoOnly")); return; }
+  type = (type === "gold") ? "gold" : "blue";
   var db = verifyDb();
   if (!db) { toast(t("verifyApproveFail")); return; }
-  db.collection("users").doc(uid).set({ verified: true }, { merge: true }).then(function () {
-    return db.collection("verificationRequests").doc(uid).set({ status: "approved" }, { merge: true });
+  db.collection("users").doc(uid).set({ verified: type }, { merge: true }).then(function () {
+    return db.collection("verificationRequests").doc(uid).set({ status: "approved", verifiedType: type }, { merge: true });
   }).then(function () {
-    for (var i = 0; i < realUsers.length; i++) if (realUsers[i].uid === uid) realUsers[i].verified = true;
+    for (var i = 0; i < realUsers.length; i++) if (realUsers[i].uid === uid) realUsers[i].verified = type;
     verifyReqsLoadedAt = 0;
     loadVerificationRequests(true);
     renderAll(true);
-    toast(t("verifyApproved"));
+    toast(type === "gold" ? t("verifyApprovedGold") : t("verifyApproved"));
   }).catch(function () {
     toast(t("verifyApproveFail"));
   });
+}
+/* Trocar o selo de azul para dourado (ou de volta) — direto na lista de
+   verificados do painel do CEO, sem precisar remover e dar de novo. */
+function setVerifiedType(uid, type) {
+  if (!isCEO()) return;
+  type = (type === "gold") ? "gold" : "blue";
+  var db = verifyDb();
+  if (!db) { toast(t("verifyApproveFail")); return; }
+  db.collection("users").doc(uid).set({ verified: type }, { merge: true }).then(function () {
+    for (var i = 0; i < realUsers.length; i++) if (realUsers[i].uid === uid) realUsers[i].verified = type;
+    renderCeoPanel();
+    renderAll(true);
+    toast(t("verifyTypeChanged"));
+  }).catch(function () { toast(t("verifyApproveFail")); });
+}
+/* Tirar o selo de alguém: apaga o campo verified e marca o pedido
+   de verificação como revogado (se existir). */
+function removeVerification(uid, name) {
+  if (!isCEO()) return;
+  openHub(t("verifyRemove"), '<p>' + esc(t("verifyRemoveQ").replace("{name}", name || t("someone"))) + '</p>' +
+    '<div class="sheet-actions"><button class="btn danger" id="w2VerifyRemoveYes" type="button">' + t("verifyRemove") + '</button></div>',
+    function (body) {
+      body.querySelector("#w2VerifyRemoveYes").addEventListener("click", function () {
+        var db = verifyDb();
+        if (!db) { toast(t("verifyApproveFail")); return; }
+        db.collection("users").doc(uid).set({ verified: firebase.firestore.FieldValue.delete() }, { merge: true }).then(function () {
+          return db.collection("verificationRequests").doc(uid).set({ status: "revoked" }, { merge: true });
+        }).then(function () {
+          for (var i = 0; i < realUsers.length; i++) if (realUsers[i].uid === uid) realUsers[i].verified = null;
+          closeOverlays();
+          renderCeoPanel();
+          renderAll(true);
+          toast(t("verifyRevoked"));
+        }).catch(function () { toast(t("verifyApproveFail")); });
+      });
+    });
 }
 function denyVerification(uid) {
   if (!isCEO()) { toast(t("verifyCeoOnly")); return; }
