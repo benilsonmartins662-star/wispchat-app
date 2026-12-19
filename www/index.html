@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="wisp-version" content="3.9" />
+    <meta name="wisp-version" content="4.0" />
     <link rel="icon" href="data:," />
     <title>WispChat</title>
     <style>
@@ -1530,6 +1530,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           <p class="big" id="contactName"></p>
           <p class="presence-line" id="contactPresence"></p>
           <p class="muted" id="contactBio"></p>
+          <p class="muted" id="contactWispId" style="display:none"></p>
         </div>
         <div class="sheet-actions">
           <button class="btn primary" id="contactPrivateBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <span data-i18n="chatPrivately">Conversar no privado</span></button>
@@ -1554,6 +1555,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         <div class="status-colors" id="statusColors"></div>
         <input type="file" id="statusFileInput" accept="image/*" class="sr-only" aria-label="Escolher foto pro status" data-i18n-aria="pickStatusPhotoAria" />
         <div class="sheet-actions">
+          <button class="btn" id="statusVideoPickBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-3v10l-7-3z"/></svg> Vídeo</button>
           <button class="btn" id="statusPhotoBtn" type="button"><svg class="wic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> Foto</button>
           <button class="btn" id="statusRemovePhotoBtn" type="button" style="display:none">Tirar foto</button>
         </div>
@@ -1795,7 +1797,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           <button class="btn" data-close type="button" data-i18n="close">Fechar</button>
         </div>
         <input type="file" id="statusLayoutInput" accept="image/*" multiple class="sr-only" aria-label="Escolher fotos pro layout do status" data-i18n-aria="pickLayoutPhotosAria" />
-        <input type="file" id="statusVideoInput" accept="video/*" capture="environment" class="sr-only" aria-label="Gravar vídeo pro status" data-i18n-aria="recordStatusVideoAria" />
+        <input type="file" id="statusVideoInput" accept="video/*" class="sr-only" aria-label="Gravar vídeo pro status" data-i18n-aria="recordStatusVideoAria" />
       </div>
     </div>
 
@@ -2498,6 +2500,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Vídeo: toca pra gravar, toca de novo pra parar e mandar.",
         "videoStatusTitle":"Status de vídeo",
         "videoTooBig":"Esse vídeo ficou grande demais. Grava um mais curtinho",
+        "statusVideoUploading":"Enviando vídeo…","statusVideoStorageOff":"Para vídeos grandes, ative o Armazenamento no console do Firebase (é grátis). Por enquanto só cabem vídeos bem curtinhos.","statusVideoStorageRules":"O Armazenamento não deixou enviar o vídeo. Confira as regras do Storage no console do Firebase.","profileLoading":"Carregando perfil…","updateStuckTitle":"O app não abriu direito.","updateUseLocal":"Usar a versão do celular",
         "videoTooBigStatus":"Esse vídeo é grande demais pra caber no status. Grava um mais curtinho.",
         "videoTooLongPick":"Esse vídeo tem mais de 90 segundos. Escolhe um mais curtinho.",
         "videoTooLongRecord":"Esse vídeo tem mais de 90 segundos. Grava um mais curtinho.",
@@ -3227,6 +3230,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Video: tap to record, tap again to stop and send.",
         "videoStatusTitle":"Video status",
         "videoTooBig":"That video is too long. Record a shorter one",
+        "statusVideoUploading":"Uploading video…","statusVideoStorageOff":"For bigger videos, turn on Storage in the Firebase console (it's free). For now only very short videos fit.","statusVideoStorageRules":"Storage refused the video upload. Check the Storage rules in the Firebase console.","profileLoading":"Loading profile…","updateStuckTitle":"The app didn't open properly.","updateUseLocal":"Use the phone version",
         "videoTooBigStatus":"That video is too big for a status. Record a shorter one.",
         "videoTooLongPick":"That video is over 90 seconds. Choose a shorter one.",
         "videoTooLongRecord":"That video is over 90 seconds. Record a shorter one.",
@@ -3956,6 +3960,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Video: toca para grabar, toca de nuevo para parar y enviar.",
         "videoStatusTitle":"Estado de video",
         "videoTooBig":"Ese video quedó demasiado largo. Graba uno más corto",
+        "statusVideoUploading":"Subiendo video…","statusVideoStorageOff":"Para videos grandes, activa Storage en la consola de Firebase (es gratis). Por ahora solo caben videos muy cortos.","statusVideoStorageRules":"Storage rechazó el video. Revisa las reglas de Storage en la consola de Firebase.","profileLoading":"Cargando perfil…","updateStuckTitle":"La app no abrió bien.","updateUseLocal":"Usar la versión del teléfono",
         "videoTooBigStatus":"Ese video es demasiado grande para un estado. Graba uno más corto.",
         "videoTooLongPick":"Ese video dura más de 90 segundos. Elige uno más corto.",
         "videoTooLongRecord":"Ese video dura más de 90 segundos. Graba uno más corto.",
@@ -4685,6 +4690,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Vidéo : touchez pour enregistrer, touchez à nouveau pour arrêter et envoyer.",
         "videoStatusTitle":"Statut vidéo",
         "videoTooBig":"Cette vidéo est trop longue. Enregistrez-en une plus courte",
+        "statusVideoUploading":"Envoi de la vidéo…","statusVideoStorageOff":"Pour les grandes vidéos, activez Storage dans la console Firebase (c'est gratuit). Pour l'instant, seules les très courtes vidéos passent.","statusVideoStorageRules":"Storage a refusé l'envoi de la vidéo. Vérifiez les règles Storage dans la console Firebase.","profileLoading":"Chargement du profil…","updateStuckTitle":"L'app ne s'est pas bien ouverte.","updateUseLocal":"Utiliser la version du téléphone",
         "videoTooBigStatus":"Cette vidéo est trop grande pour un statut. Enregistrez-en une plus courte.",
         "videoTooLongPick":"Cette vidéo dure plus de 90 secondes. Choisissez-en une plus courte.",
         "videoTooLongRecord":"Cette vidéo dure plus de 90 secondes. Enregistrez-en une plus courte.",
@@ -5414,6 +5420,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Video: tippen zum Aufnehmen, erneut tippen zum Stoppen und Senden.",
         "videoStatusTitle":"Video-Status",
         "videoTooBig":"Dieses Video ist zu lang. Nimm ein kürzeres auf",
+        "statusVideoUploading":"Video wird hochgeladen…","statusVideoStorageOff":"Für größere Videos aktiviere Storage in der Firebase-Konsole (kostenlos). Vorerst passen nur sehr kurze Videos.","statusVideoStorageRules":"Storage hat den Upload abgelehnt. Prüfe die Storage-Regeln in der Firebase-Konsole.","profileLoading":"Profil wird geladen…","updateStuckTitle":"Die App hat sich nicht richtig geöffnet.","updateUseLocal":"Handy-Version verwenden",
         "videoTooBigStatus":"Dieses Video ist zu groß für einen Status. Nimm ein kürzeres auf.",
         "videoTooLongPick":"Dieses Video ist länger als 90 Sekunden. Wähle ein kürzeres.",
         "videoTooLongRecord":"Dieses Video ist länger als 90 Sekunden. Nimm ein kürzeres auf.",
@@ -6143,6 +6150,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         "videoRecHint":"Video: tocca per registrare, tocca di nuovo per fermare e inviare.",
         "videoStatusTitle":"Stato video",
         "videoTooBig":"Questo video è troppo lungo. Registrane uno più corto",
+        "statusVideoUploading":"Caricamento video…","statusVideoStorageOff":"Per video grandi, attiva Storage nella console Firebase (è gratis). Per ora entrano solo video molto corti.","statusVideoStorageRules":"Storage ha rifiutato il caricamento. Controlla le regole di Storage nella console Firebase.","profileLoading":"Caricamento profilo…","updateStuckTitle":"L'app non si è aperta bene.","updateUseLocal":"Usa la versione del telefono",
         "videoTooBigStatus":"Questo video è troppo grande per uno stato. Registrane uno più corto.",
         "videoTooLongPick":"Questo video dura più di 90 secondi. Scegline uno più corto.",
         "videoTooLongRecord":"Questo video dura più di 90 secondi. Registrane uno più corto.",
@@ -6398,7 +6406,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       var unsubMe = null, unsubAnnounce = null;
       var unsubStatuses = null, unsubStatusViews = null;
       var realStatuses = [], statusViews = [];
-      var presenceTimer = null, contactUid = null;
+      var presenceTimer = null, contactUid = null, contactUser = null;
       var receiptAttempted = {}, usersDisplaySig = "";
       var announceTs = 0, announceDismissedTs = 0;
       function isCEO() {
@@ -6764,10 +6772,18 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
             '" aria-label="' + t("viewerProfileOf") + esc(u.name) + '" style="background:' + colorFor(u.uid) + '">' +
             (photo ? '<img src="' + esc(photo) + '" alt="" />' : esc(initials(u.name))) + "</button>";
         }
-        /* Robos de teste e grupos: usa a foto/nome da conversa */
+        /* Sem o usuário na lista (ainda carregando ou lista vazia): usa a
+           foto/nome da conversa, mas continua sendo um botão que abre o
+           perfil — o perfil busca o usuário direto no banco. */
         var name = m.sender || (chat ? chat.name : "?");
         var inner = (chat && chat.type !== "group") ? chat.avatar : esc(initials(name));
         if (m.sender === "WispBot") inner = SWORD;
+        var fallUid = m.senderId || (chat && chat.otherUid) || "";
+        if (fallUid) {
+          return '<button type="button" class="avatar msg-ava" data-avatar="' + esc(fallUid) +
+            '" aria-label="' + t("viewerProfileOf") + esc(name) + '" style="background:' +
+            esc(chat ? chat.color : "#008069") + '">' + inner + "</button>";
+        }
         return '<span class="avatar msg-ava" aria-hidden="true" style="background:' +
           esc(chat ? chat.color : "#008069") + '">' + inner + "</span>";
       }
@@ -8115,13 +8131,51 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         }
         /* Ver o próprio perfil aqui mostra a leitura dele, igual ao de
            qualquer pessoa. Editar o perfil só em Configurações, no topo. */
-        var u = (fbUser && target === fbUser.uid)
-          ? { uid: fbUser.uid, name: myName, bio: myBio, photo: myPhoto,
-              username: myUsername, hours: myHours, address: myAddress,
-              online: true, lastSeen: 0 }
-          : userByUid(target);
-        if (!u) return;
+        if (fbUser && target === fbUser.uid) {
+          paintContactProfile({ uid: fbUser.uid, name: myName, bio: myBio, photo: myPhoto,
+            username: myUsername, hours: myHours, address: myAddress,
+            online: true, lastSeen: 0,
+            wispId: (typeof myWispId !== "undefined" ? myWispId : "") });
+          return;
+        }
+        var u = userByUid(target);
+        if (u) { paintContactProfile(u); return; }
+        /* v4.0: a lista de pessoas pode ainda não ter carregado (ou ter
+           caído) — busca o usuário direto no banco em vez de não abrir
+           nada. Se nem isso funcionar, abre com o que a conversa sabe. */
+        toast(t("profileLoading"));
+        var done = false;
+        function fallback() {
+          if (done) return; done = true;
+          var name = (c && c.memberNames && c.memberNames[target]) || (c ? (c.name || "WispChat") : "WispChat");
+          paintContactProfile({ uid: target, name: name, bio: "", photo: "", username: "",
+            hours: "", address: "", online: false, lastSeen: 0, wispId: "" });
+        }
+        try {
+          if (!(window.firebase && firebase.firestore)) { fallback(); return; }
+          firebase.firestore().collection("users").doc(target).get().then(function (snap) {
+            if (done) return;
+            var d = null;
+            try { d = snap && snap.exists ? snap.data() : null; } catch (e) {}
+            if (!d) { fallback(); return; }
+            done = true;
+            var fetched = {
+              uid: target, name: d.name || t("noName"), role: d.role || "",
+              verified: (d.verified === "gold" ? "gold" : (d.verified === "blue" || d.verified === true ? "blue" : null)),
+              username: d.username || "", address: d.address || "", hours: d.hours || "",
+              bio: d.bio || "", photo: safePhoto(d.photo), banned: !!d.banned,
+              wispId: d.wispId || "", online: !!d.online, lastSeen: d.lastSeen || 0
+            };
+            realUsers.push(fetched);
+            paintContactProfile(fetched);
+          }).catch(function () { fallback(); });
+          setTimeout(fallback, 5000);
+        } catch (e) { fallback(); }
+      }
+      function paintContactProfile(u) {
+        var target = u.uid;
         contactUid = target;
+        contactUser = u;
         var photo = safePhoto(u.photo);
         var av = $("contactAvatar");
         av.style.background = colorFor(u.uid);
@@ -8132,6 +8186,13 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           (u.username ? "\n@" + u.username : "") +
           (u.hours ? t("contactHoursLabel") + u.hours : "") +
           (u.address ? "\n" + u.address : "");
+        var wid = $("contactWispId");
+        if (wid) {
+          if (u.wispId && typeof wispIdValid === "function" && wispIdValid(u.wispId)) {
+            wid.textContent = t("wispIdPrefix") + wispIdFormat(u.wispId);
+            wid.style.display = "";
+          } else { wid.textContent = ""; wid.style.display = "none"; }
+        }
         $("contactCeoBadge").innerHTML = (isCeoUser(u)
           ? '<span class="ceo-badge">' + t("aboutCeoRole") + ' do WispChat</span>' : "") +
           verifiedBadge(target);
@@ -8141,7 +8202,8 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
         openOverlay("contactOverlay");
       }
       $("contactPrivateBtn").addEventListener("click", function () {
-        var u = userByUid(contactUid);
+        var u = (typeof contactUser !== "undefined" && contactUser && contactUser.uid === contactUid)
+          ? contactUser : userByUid(contactUid);
         if (u) startDirectChat(u);
       });
       $("contactStatusBtn").addEventListener("click", function () {
@@ -8154,7 +8216,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
          opcional. Vai para a coleção "reports" e aparece no painel do CEO,
          que decide banir ou ignorar. O CEO nunca pode ser denunciado. */
       function openReportAccount(uid) {
-        var u = userByUid(uid);
+        var u = userByUid(uid) || ((typeof contactUser !== "undefined" && contactUser && contactUser.uid === uid) ? contactUser : null);
         if (!u || isCeoUser(u)) return;
         var reasons = [t("reportSpam"), t("reportBad"), t("reportFake"), t("reportHarass"), t("reportOther")];
         openHub(t("reportAccount") + " — " + u.name,
@@ -8626,6 +8688,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
       }
       $("statusTextInput").addEventListener("input", paintStatusPreview);
       $("statusPhotoBtn").addEventListener("click", function () { $("statusFileInput").click(); });
+      $("statusVideoPickBtn").addEventListener("click", function () { $("statusVideoInput").click(); });
       $("statusRemovePhotoBtn").addEventListener("click", function () {
         statusPhoto = "";
         paintStatusPreview();
@@ -9307,6 +9370,7 @@ textarea.w35-textprev::placeholder{color:rgba(255,255,255,.72)}
           return {
             uid: session.uid, email: session.email,
             displayName: session.displayName || null,
+            getIdToken: function (force) { return ensureToken(!!force); },
             updateProfile: function (p) {
               return authPost("update", {
                 idToken: session.idToken, displayName: p.displayName,
@@ -13598,7 +13662,7 @@ html[data-theme="light"] .w2-card{background:rgba(0,0,0,.07)}
 <script>
 (function(){
 "use strict";
-var W2_VERSION="3.9";
+var W2_VERSION="4.0";
 window.WISP_VERSION=W2_VERSION;
 var HOSTED_BASE="https://ackerman-chat-9cd5f.web.app";
 var __cv=document.getElementById("creditsVersion");
@@ -13617,22 +13681,78 @@ function fetchHostedVersion(timeoutMs){
    .catch(function(){if(!done){done=true;clearTimeout(timer);resolve(null)}});
  });
 }
-/* Ao abrir: se tem versão mais nova hospedada e internet, carrega o app
-   a partir da URL hospedada (o mesmo arquivo, sempre atualizado). Sem
-   internet, sem versão nova, ou já estando no endereço hospedado,
-   continua na cópia local. A sessão de login é por endereço, então na
-   primeira vez depois da troca pode pedir pra entrar de novo. */
-if(/^https?:$/.test(location.protocol)&&location.hostname!=="ackerman-chat-9cd5f.web.app"&&navigator.onLine!==false){
- try{
-  if(!sessionStorage.getItem("w2AutoUpd")){
-   fetchHostedVersion(3000).then(function(v){
-    if(v&&cmpVer(v,W2_VERSION)>0){
-     try{sessionStorage.setItem("w2AutoUpd","1")}catch(e){}
-     location.replace(HOSTED_BASE+"/");
-    }
+/* ---------- Atualização automática (v4.0) ----------
+   O problema da v3.9: a checagem era uma única tentativa com 3 s de
+   tempo, travada quando o navigator.onLine estava falso na abertura,
+   e a decisão não era guardada em lugar nenhum — então a cada abertura
+   o app frio carregava a cópia velha do APK e, se a rede estivesse
+   lenta na hora, ficava nela até o usuário tocar em Atualizar.
+   Agora: a decisão fica guardada (localStorage, sobrevive a fechar o
+   app), a checagem tenta de novo sozinha (na abertura, depois de 4 s,
+   10 s e 25 s, quando a internet voltar e quando o app voltar pra
+   frente) e não depende de navigator.onLine. Sem internet, ou com o
+   hospedado fora do ar, o app continua na cópia local sem travar.
+   A sessão de login é por endereço, então na primeira vez depois da
+   troca pode pedir pra entrar de novo. */
+var W2_USE_HOSTED_KEY="w2UseHosted";
+function w2WantsHosted(){try{return window.localStorage.getItem(W2_USE_HOSTED_KEY)==="1"}catch(e){return false}}
+function w2RememberHosted(){try{window.localStorage.setItem(W2_USE_HOSTED_KEY,"1")}catch(e){}}
+function w2ForgetHosted(){try{window.localStorage.removeItem(W2_USE_HOSTED_KEY)}catch(e){}}
+function w2IsHosted(){return location.hostname==="ackerman-chat-9cd5f.web.app"}
+/* Decisão pura (testável): v = versão hospedada (ou null se falhou),
+   bundled = versão embutida, wantsHosted = já usa o hospedado. */
+function w2DecideRedirect(v,bundled,wantsHosted){
+ if(!v)return"retry";
+ var c=cmpVer(v,bundled);
+ if(c>0)return"go";
+ if(c<0)return"forget";
+ return wantsHosted?"go":"stay";
+}
+function w2CheckHostedAndGo(){
+ if(w2IsHosted())return;
+ if(!/^https?:$/.test(location.protocol)&&location.protocol!=="file:")return;
+ var tries=0;
+ function attempt(){
+  tries++;
+  fetchHostedVersion(3500).then(function(v){
+   var d=w2DecideRedirect(v,W2_VERSION,w2WantsHosted());
+   if(d==="go"){w2RememberHosted();location.replace(HOSTED_BASE+"/");return}
+   if(d==="forget"){w2ForgetHosted();return}
+   schedule();
+  });
+ }
+ function schedule(){
+  if(tries===1)setTimeout(attempt,4000);
+  else if(tries===2)setTimeout(attempt,10000);
+  else if(tries===3)setTimeout(attempt,25000);
+ }
+ attempt();
+ window.addEventListener("online",function(){if(tries<4)attempt()});
+ document.addEventListener("visibilitychange",function(){if(!document.hidden&&tries<4)attempt()});
+}
+try{w2CheckHostedAndGo()}catch(e){}
+/* Rede de segurança: se o app abriu no endereço hospedado mas não
+   carregou (sem internet depois do redirecionamento, por exemplo),
+   mostra um botão pra voltar pra versão do celular. Só aparece no
+   app instalado (Capacitor) e só quando nada abriu em 20 s. */
+if(w2IsHosted()&&window.Capacitor){
+ setTimeout(function(){
+  try{
+   var booted=document.getElementById("authOverlay")&&document.getElementById("authOverlay").classList.contains("open");
+   var hasChats=document.querySelectorAll("#chatList .chat-item").length>0;
+   var anyOverlay=document.querySelector(".overlay.open");
+   if(booted||hasChats||anyOverlay)return;
+   var bar=document.createElement("div");
+   bar.id="w2StuckBar";
+   bar.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#111b21;color:#fff;padding:12px 14px;text-align:center;font-size:15px";
+   bar.innerHTML='<div>'+esc2(t("updateStuckTitle"))+'</div><button type="button" id="w2StuckBtn" style="margin-top:8px;background:#00a884;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px">'+esc2(t("updateUseLocal"))+'</button>';
+   document.body.appendChild(bar);
+   document.getElementById("w2StuckBtn").addEventListener("click",function(){
+    w2ForgetHosted();
+    location.replace("https://localhost/");
    });
-  }
- }catch(e){}
+  }catch(e){}
+ },20000);
 }
 function el(id){return document.getElementById(id)}
 function esc2(s){return typeof esc==="function"?esc(s):String(s==null?"":s)}
@@ -13687,7 +13807,7 @@ function doUpdate(){
      if(location.hostname==="ackerman-chat-9cd5f.web.app"){
       var u=new URL(location.href);u.searchParams.set("v",Date.now());
       location.replace(u.toString());
-     }else location.replace(HOSTED_BASE+"/");
+     }else{w2RememberHosted();location.replace(HOSTED_BASE+"/");}
     }else if(hostedVer){
      toast2(t("alreadyNewest").replace("{v}", W2_VERSION));
     }else{
@@ -14559,6 +14679,81 @@ if(msgBox&&window.MutationObserver){
   W35.videoTooLong = function (dur) {
     return typeof dur === "number" && dur > W35.STATUS_MAX_VIDEO_SEC;
   };
+  /* Mede a duração de um vídeo escolhido na galeria (que vem sem duração). */
+  W35.probeVideoDuration = function (blob, cb) {
+    var done = false;
+    function finish(d) { if (!done) { done = true; try { cb(d); } catch (e) {} } }
+    try {
+      var url = URL.createObjectURL(blob);
+      var v = document.createElement("video");
+      v.preload = "metadata";
+      v.onloadedmetadata = function () {
+        var d = v.duration || 0;
+        URL.revokeObjectURL(url);
+        if (d === Infinity) {
+          v.addEventListener("durationchange", function () { finish(isFinite(v.duration) ? Math.round(v.duration) : 0); });
+          try { v.currentTime = 1e7; } catch (e) { finish(0); }
+        } else finish(isFinite(d) ? Math.round(d) : 0);
+      };
+      v.onerror = function () { URL.revokeObjectURL(url); finish(0); };
+      setTimeout(function () { finish(0); }, 4000);
+      v.src = url;
+    } catch (e) { finish(0); }
+  };
+  /* Envia um vídeo grande para o Armazenamento do Firebase (REST, com o
+     token de login que o app já usa) e devolve o link. O link é o que
+     fica guardado no documento do status — o documento continua pequeno
+     e o vídeo toca do link. Se o Armazenamento não estiver ativado no
+     projeto, o envio volta 404. */
+  W35.uploadVideoToStorage = function (blob, uid) {
+    return new Promise(function (resolve, reject) {
+      var bucket = "";
+      try { bucket = (typeof fbConfig !== "undefined" && fbConfig.storageBucket) || ""; } catch (e) {}
+      if (!bucket) { reject({ code: "storageNotEnabled" }); return; }
+      var user = null;
+      try { user = (window.firebase && firebase.auth) ? firebase.auth().currentUser : null; } catch (e) {}
+      if (!user || typeof user.getIdToken !== "function") { reject({ code: "auth" }); return; }
+      user.getIdToken(false).then(function (token) {
+        var ext = "mp4";
+        var mt = blob.type || "";
+        if (/webm/.test(mt)) ext = "webm";
+        else if (/quicktime/.test(mt)) ext = "mov";
+        else if (/3gpp/.test(mt)) ext = "3gp";
+        var path = "statuses/" + uid + "/" + Date.now() + "." + ext;
+        var url = "https://firebasestorage.googleapis.com/v0/b/" + encodeURIComponent(bucket) +
+          "/o?uploadType=media&name=" + encodeURIComponent(path);
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Authorization", "Bearer " + token);
+        xhr.setRequestHeader("Content-Type", mt || "video/mp4");
+        xhr.timeout = 180000;
+        xhr.onload = function () {
+          var res = null;
+          try { res = JSON.parse(xhr.responseText || "{}"); } catch (e) {}
+          if (xhr.status >= 200 && xhr.status < 300 && res && res.name) {
+            var tok = (res.downloadTokens || "").split(",")[0] || "";
+            var dl = "https://firebasestorage.googleapis.com/v0/b/" + encodeURIComponent(bucket) +
+              "/o/" + encodeURIComponent(res.name) + "?alt=media&token=" + encodeURIComponent(tok);
+            resolve({ url: dl, size: blob.size });
+          } else if (xhr.status === 404) { reject({ code: "storageNotEnabled", status: 404 }); }
+          else if (xhr.status === 403) { reject({ code: "storageRules", status: 403 }); }
+          else if (xhr.status === 401) { reject({ code: "auth", status: 401 }); }
+          else { reject({ code: "upload", status: xhr.status }); }
+        };
+        xhr.onerror = function () { reject({ code: "network" }); };
+        xhr.ontimeout = function () { reject({ code: "timeout" }); };
+        xhr.send(blob);
+      }).catch(function () { reject({ code: "auth" }); });
+    });
+  };
+  /* Texto do erro de envio de vídeo, conforme a causa. */
+  W35.storageErrorText = function (err) {
+    if (!err) return t("failSendNet");
+    if (err.code === "storageNotEnabled") return t("statusVideoStorageOff");
+    if (err.code === "storageRules") return t("statusVideoStorageRules");
+    if (err.code === "auth") return t("editorLoginFirst");
+    return t("failSendNet");
+  };
 
   /* ---------- Áudio do status ---------- */
   W35.stopStatusAudio = function () {
@@ -15026,7 +15221,7 @@ if(msgBox&&window.MutationObserver){
     }
     if (ed.kind === "video" && ed.video) {
       if (vid.getAttribute("src") !== ed.video) vid.setAttribute("src", ed.video);
-      chip.textContent = fmtClock(ed.videoDur) + " · " + fmtSize(ed.video.length) +
+      chip.textContent = fmtClock(ed.videoDur) + " · " + fmtSize(ed.videoSize || ed.video.length) +
         t("videoNoMusicChip");
     }
     var layer = $("w35eOverlays");
@@ -15152,7 +15347,7 @@ if(msgBox&&window.MutationObserver){
     if (opts.edit) ed.edit = opts.edit;
     if (opts.kind) ed.kind = opts.kind;
     if (opts.photo) { ed.kind = "photo"; ed.photo = opts.photo; }
-    if (opts.video) { ed.kind = "video"; ed.video = opts.video; ed.videoDur = opts.videoDur || 0; }
+    if (opts.video) { ed.kind = "video"; ed.video = opts.video; ed.videoDur = opts.videoDur || 0; ed.videoSize = opts.videoSize || 0; }
     if (opts.audio) { ed.kind = "audio"; ed.audio = opts.audio; }
     if (opts.text) ed.text = opts.text;
     var cap = $("w35eCaption");
@@ -15462,7 +15657,6 @@ if(msgBox&&window.MutationObserver){
       var file = this.files && this.files[0];
       this.value = "";
       if (!file || !ed) return;
-      if (file.size > 700000) { toast("Esse vídeo é grande demais pro status (limite de 700 KB)."); return; }
       var url = URL.createObjectURL(file);
       var v = document.createElement("video");
       v.preload = "metadata";
@@ -15473,11 +15667,28 @@ if(msgBox&&window.MutationObserver){
           toast(t("videoTooLongPick"));
           return;
         }
+        /* Vídeo pequeno vai inteiro no documento, como antes. Vídeo
+           grande vai pro Armazenamento e só o link fica no status. */
+        if (file.size > 700000) {
+          toast(t("statusVideoUploading"));
+          W35.uploadVideoToStorage(file, (typeof fbUser !== "undefined" && fbUser) ? fbUser.uid : "").then(function (up) {
+            if (!ed) return;
+            ed.video = up.url;
+            ed.videoDur = dur;
+            ed.videoSize = up.size;
+            ed.videoName = file.name || "vídeo";
+            ed.kind = "video";
+            paintEditor();
+            toast(t("videoReadyStatus"));
+          }).catch(function (err) { toast(W35.storageErrorText(err)); });
+          return;
+        }
         var reader = new FileReader();
         reader.onload = function () {
           if (!ed) return;
           ed.video = String(reader.result || "");
           ed.videoDur = dur;
+          ed.videoSize = file.size;
           ed.videoName = file.name || "vídeo";
           ed.kind = "video";
           paintEditor();
@@ -16365,22 +16576,35 @@ if(msgBox&&window.MutationObserver){
   W35.camVideoFromCamera = function (blob, dur) {
     try { closeCamera(); } catch (e) {}
     if (!blob) return;
-    if (blob.size > 650000) { toast(t("videoTooBig")); return; }
-    if (W35.videoTooLong(dur || 0)) {
-      toast(t("videoTooLongRecord"));
-      return;
-    }
-    var reader = new FileReader();
-    reader.onload = function () {
-      var dataUrl = String(reader.result || "");
+    function deliver(videoUrl, size) {
       if (mode !== "real") { toast(t("editorLoginFirst")); openAuth(); return; }
       W35.openStatusEditor({
-        kind: "video", video: dataUrl, videoDur: dur || 0,
+        kind: "video", video: videoUrl, videoDur: dur || 0, videoSize: size || 0,
         caption: (typeof camMode !== "undefined" && camMode === "note") ? t("videoMsg") : t("videoStatusTitle")
       });
-    };
-    reader.onerror = function () { toast(t("failReadVideo")); };
-    reader.readAsDataURL(blob);
+    }
+    function afterDuration(d) {
+      dur = d || dur || 0;
+      if (W35.videoTooLong(dur)) {
+        toast(t("videoTooLongRecord"));
+        return;
+      }
+      if (blob.size <= 650000) {
+        var reader = new FileReader();
+        reader.onload = function () { deliver(String(reader.result || ""), blob.size); };
+        reader.onerror = function () { toast(t("failReadVideo")); };
+        reader.readAsDataURL(blob);
+        return;
+      }
+      toast(t("statusVideoUploading"));
+      W35.uploadVideoToStorage(blob, (typeof fbUser !== "undefined" && fbUser) ? fbUser.uid : "").then(function (up) {
+        deliver(up.url, up.size);
+        toast(t("videoReadyStatus"));
+      }).catch(function (err) { toast(W35.storageErrorText(err)); });
+    }
+    if (dur && dur > 0) { afterDuration(dur); return; }
+    /* Vídeo da galeria vem sem duração: mede antes de enviar. */
+    W35.probeVideoDuration(blob, afterDuration);
   };
 
   /* ================= INICIALIZAÇÃO ================= */
